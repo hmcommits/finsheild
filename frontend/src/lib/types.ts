@@ -194,6 +194,7 @@ export interface HealthResponse {
   threshold: number;
   llm_provider: "gemini" | "openai" | "deterministic_fallback" | string;
   llm_model: string;
+  llm_discovery_pending?: boolean;
 }
 
 export interface PredictRequest {

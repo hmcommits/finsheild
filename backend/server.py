@@ -12,6 +12,7 @@ import io
 import json
 import logging
 import math
+import os
 import sys
 from contextlib import asynccontextmanager
 from itertools import combinations
@@ -126,7 +127,7 @@ async def lifespan(_app: FastAPI):
         ss_df = pd.read_csv(SAMPLE_SUB_CSV_PATH)
         state.sample_submission_ids = ss_df["transaction_id"].astype(str).tolist()
 
-    state.copilot = FraudCopilot(state.dashboard_data)
+    state.copilot = FraudCopilot(state.dashboard_data, background_discovery=True)
     logger.info(
         "Loaded v2 bundle (%s, thr=%.3f, flag_rate=%.4f) & dashboard_data.json (%d test rows).",
         state.dashboard_data.get("meta", {}).get("ensemble_label", "XGB+Cat+ET"),
@@ -137,19 +138,31 @@ async def lifespan(_app: FastAPI):
     yield
 
 
+def _build_allowed_origins() -> list[str]:
+    origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+    raw_extra = ",".join(
+        val for val in (os.getenv("ALLOWED_ORIGINS", ""), os.getenv("FRONTEND_URL", "")) if val
+    )
+    for item in raw_extra.split(","):
+        cleaned = item.strip().rstrip("/")
+        if cleaned and cleaned not in origins:
+            origins.append(cleaned)
+    return origins
+
+
 app = FastAPI(
     title="ZERO DAY Fraud Operations & Model-Defense API (v2)",
     version="2.0.0",
     lifespan=lifespan,
 )
 
+_origin_regex = os.getenv("ALLOWED_ORIGIN_REGEX", r"https://.*\.vercel\.app").strip() or None
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
-    allow_credentials=True,
+    allow_origins=_build_allowed_origins(),
+    allow_origin_regex=_origin_regex,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -439,6 +452,15 @@ def _generate_counterfactuals(
 # ---------------------------------------------------------------------------
 # API Endpoints
 # ---------------------------------------------------------------------------
+@app.get("/")
+def root() -> dict[str, str]:
+    return {
+        "service": "ZERO DAY Fraud Operations & Model-Defense API (v2)",
+        "status": "ok",
+        "health": "/api/health",
+    }
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     model_loaded = bool(
@@ -449,6 +471,15 @@ def health() -> dict[str, Any]:
     )
     threshold = float(state.bundle.get("chosen_threshold", 0.172))
     meta = state.dashboard_data.get("meta", {})
+    status_snapshot = (
+        state.copilot.status_snapshot()
+        if state.copilot
+        else {
+            "provider": "deterministic_fallback",
+            "model": "zeroday-grounded-rules-v1",
+            "discovery_pending": False,
+        }
+    )
     return {
         "status": "ok",
         "model_loaded": model_loaded,
@@ -456,8 +487,9 @@ def health() -> dict[str, Any]:
         "ensemble_label": meta.get("ensemble_label", "XGBoost + CatBoost + ExtraTrees"),
         "blend_weights": state.bundle.get("weights", {}),
         "threshold": round(threshold, 4),
-        "llm_provider": state.copilot.provider if state.copilot else "deterministic_fallback",
-        "llm_model": state.copilot.model_name if state.copilot else "zeroday-grounded-rules-v1",
+        "llm_provider": status_snapshot["provider"],
+        "llm_model": status_snapshot["model"],
+        "llm_discovery_pending": status_snapshot["discovery_pending"],
     }
 
 
@@ -658,4 +690,5 @@ def copilot(req: CopilotRequest) -> dict[str, Any]:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("backend.server:app", host="0.0.0.0", port=8000, reload=False)
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("backend.server:app", host="0.0.0.0", port=port, reload=False)

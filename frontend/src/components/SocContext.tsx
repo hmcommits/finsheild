@@ -110,12 +110,19 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let quickTimer: ReturnType<typeof setTimeout> | null = null;
     const poll = () => {
       fetchHealth()
         .then((res) => {
           if (!active) return;
           setHealth(res);
           setBackendOnline(true);
+          if (res.llm_discovery_pending && !quickTimer) {
+            quickTimer = setTimeout(() => {
+              quickTimer = null;
+              if (active) poll();
+            }, 8000);
+          }
         })
         .catch(() => {
           if (!active) return;
@@ -127,6 +134,7 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
       clearInterval(timer);
+      if (quickTimer) clearTimeout(quickTimer);
     };
   }, []);
 

@@ -3,6 +3,8 @@
 .env.*
 backend/.env
 frontend/.env*
+!.env.example
+!frontend/.env.example
 
 # Python caches, environments & CatBoost training logs
 **/__pycache__/

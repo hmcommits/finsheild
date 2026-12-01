@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 import os
 import re
+import threading
 import time
 from typing import Any
 
@@ -117,7 +118,11 @@ def _score_openai_model(model_id: str) -> tuple[float, int, int, int, str]:
 class FraudCopilot:
     """Grounded Fraud Operations Copilot with dynamic LLM discovery and deterministic fallback."""
 
-    def __init__(self, dashboard_data: dict[str, Any]) -> None:
+    def __init__(
+        self,
+        dashboard_data: dict[str, Any],
+        background_discovery: bool = False,
+    ) -> None:
         self.dashboard_data = dashboard_data
         self.tx_by_id: dict[str, dict[str, Any]] = {
             str(row["transaction_id"]).upper(): row
@@ -128,6 +133,8 @@ class FraudCopilot:
             key=lambda r: int(r.get("rank", 999999)),
         )[:5]
 
+        self._lock = threading.Lock()
+        self._discovery_done = threading.Event()
         self.provider: str = "deterministic_fallback"
         self.model_name: str = "zeroday-grounded-rules-v1"
         self._gemini_client: Any = None
@@ -138,33 +145,60 @@ class FraudCopilot:
         self._openai_api_key: str | None = None
         self._openai_model: str | None = None
 
-        self._discover_provider()
+        if background_discovery:
+            threading.Thread(
+                target=self._run_discovery_safe,
+                daemon=True,
+                name="copilot-llm-discovery",
+            ).start()
+        else:
+            self._run_discovery_safe()
+
+    def _run_discovery_safe(self) -> None:
+        try:
+            self._discover_provider()
+        except Exception as exc:
+            logger.warning("Copilot background discovery failed (%s); staying on grounded rules.", exc)
+        finally:
+            self._discovery_done.set()
+
+    def status_snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            return {
+                "provider": self.provider,
+                "model": self.model_name,
+                "discovery_pending": not self._discovery_done.is_set(),
+            }
 
     def _discover_provider(self) -> None:
         gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         openai_key = os.getenv("OPENAI_API_KEY", "").strip()
 
-        if gemini_key:
-            self._gemini_model = self._discover_gemini(gemini_key)
+        found_gemini = self._discover_gemini(gemini_key) if gemini_key else None
+        found_openai: str | None = None
         if openai_key:
-            self._openai_api_key = openai_key
-            self._openai_model = self._discover_openai(openai_key)
+            with self._lock:
+                self._openai_api_key = openai_key
+            found_openai = self._discover_openai(openai_key)
 
-        if self._gemini_model:
-            self.provider = "gemini"
-            self.model_name = self._gemini_model
-            logger.info("Copilot LLM selected: provider=gemini model=%s (openai_fallback=%s)", self.model_name, self._openai_model)
-            return
+        with self._lock:
+            self._gemini_model = found_gemini
+            self._openai_model = found_openai
+            if found_gemini:
+                self.provider = "gemini"
+                self.model_name = found_gemini
+                logger.info("Copilot LLM selected: provider=gemini model=%s (openai_fallback=%s)", found_gemini, found_openai)
+                return
 
-        if self._openai_model:
-            self.provider = "openai"
-            self.model_name = self._openai_model
-            logger.info("Copilot LLM selected: provider=openai model=%s", self.model_name)
-            return
+            if found_openai:
+                self.provider = "openai"
+                self.model_name = found_openai
+                logger.info("Copilot LLM selected: provider=openai model=%s", found_openai)
+                return
 
-        self.provider = "deterministic_fallback"
-        self.model_name = "zeroday-grounded-rules-v1"
-        logger.info("Copilot running in deterministic_fallback mode (%s)", self.model_name)
+            self.provider = "deterministic_fallback"
+            self.model_name = "zeroday-grounded-rules-v1"
+            logger.info("Copilot running in deterministic_fallback mode (%s)", self.model_name)
 
     def _discover_gemini(self, api_key: str) -> str | None:
         try:
@@ -210,6 +244,7 @@ class FraudCopilot:
 
             # Probe ranked candidates with a realistic short instruction to skip 429/503/slow preview models
             slow_fallback: str | None = None
+            probes_after_slow = 0
             for cand in candidates[:25]:
                 t_probe = time.perf_counter()
                 try:
@@ -231,8 +266,13 @@ class FraudCopilot:
                             slow_fallback = cand
                             logger.info("Gemini candidate %s responded slowly (%.1fs); preferring faster model if available.", cand, elapsed)
                 except Exception as exc:
-                    self._bad_gemini_models.add(cand)
+                    with self._lock:
+                        self._bad_gemini_models.add(cand)
                     logger.info("Skipping Gemini candidate %s during startup probe: %s", cand, str(exc)[:120])
+                if slow_fallback is not None:
+                    probes_after_slow += 1
+                    if probes_after_slow >= 2:
+                        return slow_fallback
             if slow_fallback is not None:
                 return slow_fallback
             logger.warning("No Gemini candidate succeeded during startup probe; checking next fallback.")
@@ -585,10 +625,17 @@ class FraudCopilot:
         context_txs = self._resolve_referenced_transactions(message, selected_tx_id)
         grounded_id = context_txs[0]["transaction_id"] if context_txs else None
 
-        if self._gemini_model and self._gemini_client is not None:
+        with self._lock:
+            gemini_model = self._gemini_model
+            gemini_client = self._gemini_client
+            bad_models = set(self._bad_gemini_models)
+            gemini_candidates = list(self._gemini_candidates)
+            openai_model = self._openai_model
+
+        if gemini_model and gemini_client is not None:
             system_prompt = self._build_system_prompt(context_txs, active_screen)
-            ordered = [self._gemini_model] + [
-                c for c in self._gemini_candidates if c != self._gemini_model and c not in self._bad_gemini_models
+            ordered = [gemini_model] + [
+                c for c in gemini_candidates if c != gemini_model and c not in bad_models
             ]
             # Keep unique candidates preserving order; max 8 attempts so live UI remains responsive
             seen_cand: set[str] = set()
@@ -602,8 +649,10 @@ class FraudCopilot:
             for cand in tried:
                 try:
                     reply = self._call_gemini(system_prompt, message, history or [], model_name=cand)
-                    self._gemini_model = cand
-                    self.model_name = cand
+                    with self._lock:
+                        self._gemini_model = cand
+                        self.provider = "gemini"
+                        self.model_name = cand
                     return {
                         "reply": reply,
                         "provider": "gemini",
@@ -613,17 +662,18 @@ class FraudCopilot:
                 except Exception as exc:
                     err_s = str(exc)
                     if any(code in err_s for code in ("429", "404", "400", "RESOURCE_EXHAUSTED", "NOT_FOUND")):
-                        self._bad_gemini_models.add(cand)
+                        with self._lock:
+                            self._bad_gemini_models.add(cand)
                     logger.warning("Gemini call failed on %s (%s); trying next fallback.", cand, err_s[:120])
 
-        if self._openai_model:
+        if openai_model:
             system_prompt = self._build_system_prompt(context_txs, active_screen)
             try:
-                reply = self._call_openai(system_prompt, message, history or [], model_name=self._openai_model)
+                reply = self._call_openai(system_prompt, message, history or [], model_name=openai_model)
                 return {
                     "reply": reply,
                     "provider": "openai",
-                    "model": self._openai_model,
+                    "model": openai_model,
                     "grounded_transaction_id": grounded_id,
                 }
             except Exception as exc:
