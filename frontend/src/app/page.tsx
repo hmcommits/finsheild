@@ -52,7 +52,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
     },
     {
       step: "02",
-      title: "v2 Feature Engine",
+      title: "Feature Engine",
       sub: "27 One-Hot + 20 CatBoost",
       href: "/defense",
       icon: Layers,

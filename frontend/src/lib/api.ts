@@ -27,7 +27,17 @@ export function fetchDashboardData(): Promise<DashboardData> {
           `Failed to load dashboard_data.json (${res.status} ${res.statusText})`
         );
       }
-      return (await res.json()) as DashboardData;
+      const data = (await res.json()) as DashboardData;
+      return {
+        ...data,
+        model_comparison: data.model_comparison.map((row) => ({
+          ...row,
+          name: row.name
+            .replace(/Zero Day\s*v2/gi, "FINSHEILD")
+            .replace(/\bv2\s+/gi, "")
+            .replace(/\s+\bv2\b/gi, ""),
+        })),
+      };
     });
   }
   return cachedDashboardPromise;

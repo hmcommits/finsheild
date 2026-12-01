@@ -1,5 +1,5 @@
 """
-FINSHEILD — Fraud Intelligence | AI Fraud Analyst & Model-Defense Copilot (v2)
+FINSHEILD — Fraud Intelligence | AI Fraud Analyst & Model-Defense Copilot
 ========================================================================
 Handles:
   1. Dynamic Gemini / OpenAI model discovery at startup (never hardcodes deprecated models).
@@ -378,7 +378,7 @@ class FraudCopilot:
             "- Primary metric: F1 Score (predicting all 0s gives 90.27% accuracy and 0.00 F1).\n"
             "- Tie-breakers: #1 Recall, #2 Precision, #3 Earliest valid final submission.\n"
             "- Contract: transaction_id,fraud; exact 2,000 rows; 0 nulls; 0/1 ints; 100% ID match.\n\n"
-            "V2 ENSEMBLE & VALIDATED RUN METRICS:\n"
+            "ENSEMBLE & VALIDATED RUN METRICS:\n"
             f"- Train: {meta.get('train_rows')} rows ({meta.get('train_fraud_count')} frauds = "
             f"{meta.get('train_fraud_rate', 0) * 100:.3f}%). Test: {meta.get('test_rows')} rows.\n"
             f"- Ensemble: {meta.get('ensemble_label', 'XGBoost + CatBoost + ExtraTrees')} "
@@ -543,7 +543,7 @@ class FraudCopilot:
                 f"{meta.get('train_fraud_rate', 0)*100:.2f}% fraud) has noisy additive risk drivers. Unregularized deep trees overfit noise, "
                 f"whereas shallow `XGBoost(max_depth=2)`, `CatBoost(depth=3)` with native categorical splits, and `ExtraTrees(min_samples_leaf=20)` generalize cleanly.\n"
                 f"2. **OOF CV Showdown:** At default `0.50`, **Raw Random Forest** collapses to {rf_line} and **Raw HistGBM** gets {hgb_line}. "
-                f"Our **FINSHEILD v2 Ensemble** achieves {ours_line}.\n"
+                f"Our **FINSHEILD Ensemble** achieves {ours_line}.\n"
                 f"3. **Native TreeSHAP XAI:** Every transaction receives exact additive log-odds explanations via `XGBoost pred_contribs=True` and `CatBoost ShapValues`."
             )
 
@@ -561,7 +561,7 @@ class FraudCopilot:
             checks = meta.get("validation_checks", {})
             passed = sum(1 for v in checks.values() if v)
             return (
-                f"**How FINSHEILD v2 Maximizes F1 and Precision/Recall Balance:**\n\n"
+                f"**How FINSHEILD Maximizes F1 and Precision/Recall Balance:**\n\n"
                 f"* **Primary Metric — `F1 Score = {float(oof.get('f1', 0)):.4f}`:** Up from `0.0498` (default RF) via `{ens_label}` + Top-K plateau calibration (`{thr:.3f}`).\n"
                 f"* **Tie-Breaker #1 — `Recall = {float(oof.get('recall', 0))*100:.1f}%`:** Captures ~{float(oof.get('recall', 0))*100:.0f}% of frauds instead of collapsing at `0.50`.\n"
                 f"* **Tie-Breaker #2 — `Precision = {float(oof.get('precision', 0))*100:.1f}%`:** Maintains high precision (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
@@ -585,7 +585,7 @@ class FraudCopilot:
             return self._format_transaction_answer(context_txs[0], meta)
 
         return (
-            f"**FINSHEILD v2 Intelligence Summary** (Active Screen: `{active_screen or 'Command Center'}`):\n\n"
+            f"**FINSHEILD Intelligence Summary** (Active Screen: `{active_screen or 'Command Center'}`):\n\n"
             f"* **Ensemble:** `{ens_label}`, validated across 3-seed × 5-fold Stratified OOF CV (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
             f"* **Threshold & Tie-Breakers:** Plateau cutoff **`{thr:.3f}`** → **`OOF F1 = {float(oof.get('f1', 0)):.4f}`**, **`Recall = {float(oof.get('recall', 0))*100:.1f}%`**, **`Precision = {float(oof.get('precision', 0))*100:.1f}%`**.\n"
             f"* **Submission Proof:** `{meta.get('source_predictions_mode')}` flags **`{meta.get('flagged_count_active')}` / `{meta.get('test_rows')}`** rows (`6/6` contract checks passed, TreeSHAP XAI active).\n\n"

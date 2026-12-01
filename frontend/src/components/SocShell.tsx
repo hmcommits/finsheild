@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bot,
-  Compass,
   Download,
   FileCheck2,
   FlaskConical,
@@ -17,7 +16,6 @@ import {
 } from "lucide-react";
 import { useSoc } from "./SocContext";
 import { CopilotDrawer } from "./CopilotDrawer";
-import { JudgeTourBar } from "./JudgeTourBar";
 import { BrandLogo } from "./BrandLogo";
 import { getDownloadPredictionsUrl } from "@/lib/api";
 
@@ -32,23 +30,7 @@ const NAV_ITEMS = [
 export function SocShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const {
-    data,
-    health,
-    backendOnline,
-    openCopilot,
-    tourOpen,
-    setTourOpen,
-  } = useSoc();
-
-  const checksObj = data?.meta.validation_checks;
-  const passedChecks = checksObj
-    ? Object.values(checksObj).filter(Boolean).length
-    : 0;
-  const totalChecks = checksObj ? Object.keys(checksObj).length : 6;
-  const allChecksValid = checksObj
-    ? Object.values(checksObj).every(Boolean)
-    : false;
+  const { data, health, backendOnline, openCopilot } = useSoc();
 
   const activeNav = (
     <div className="flex h-full flex-col justify-between p-4">
@@ -57,7 +39,10 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="mb-6 flex items-center gap-3 px-2 pt-1">
           <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
           <div>
-            <div className="text-base tracking-wider text-[#000000]" style={{ fontFamily: "var(--font-righteous), sans-serif" }}>
+            <div
+              className="text-base tracking-wider text-[#000000]"
+              style={{ fontFamily: "var(--font-righteous), sans-serif" }}
+            >
               FINSHEILD
             </div>
             <div className="tabular-mono text-[10px] font-bold tracking-wider text-[#E85002] uppercase">
@@ -111,7 +96,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold tracking-wider text-[#646464] uppercase">
-            Active v2 Model
+            Active Model
           </span>
           <span className="tabular-mono rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-2 py-0.5 text-[10px] font-bold text-[#E85002]">
             XGB + Cat + ET
@@ -178,38 +163,46 @@ export function SocShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-64">
-        {/* Top Status Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/90 px-3 py-2.5 backdrop-blur-md sm:px-6 sm:py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        {/* Top Header Bar */}
+        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/90 px-4 py-2.5 backdrop-blur-md sm:px-6">
+          <div className="flex h-9 items-center justify-between gap-3 lg:justify-end">
+            {/* Mobile Brand */}
+            <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(true)}
-                className="shrink-0 rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-2 text-[#111111] lg:hidden"
+                className="shrink-0 rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-1.5 text-[#111111]"
                 aria-label="Open menu"
               >
                 <Menu className="h-4 w-4" />
               </button>
-              <div className="flex min-w-0 items-center gap-2">
-                <BrandLogo size="sm" className="lg:hidden" />
-                <span className="truncate text-xs font-semibold tracking-wider text-[#646464] uppercase sm:text-sm">
-                  <span className="text-sm font-normal text-[#000000] sm:text-base" style={{ fontFamily: "var(--font-righteous), sans-serif" }}>FINSHEILD</span>
-                  <span className="hidden font-semibold text-[#646464] sm:inline">
-                    {" // Fraud Intelligence"}
-                  </span>
+
+              <Link
+                href="/"
+                className="flex min-w-0 items-center gap-2"
+              >
+                <BrandLogo size="sm" />
+                <span
+                  className="truncate text-sm tracking-wider text-[#000000]"
+                  style={{ fontFamily: "var(--font-righteous), sans-serif" }}
+                >
+                  FINSHEILD
                 </span>
-                <span className="hidden rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-[10px] font-semibold text-[#646464] sm:inline-block">
-                  v2 Ensemble
-                </span>
-              </div>
+              </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              {/* Live FastAPI + LLM Status Pill */}
+            {/* Right: Single-row compact controls */}
+            <div className="flex shrink-0 items-center gap-2">
+              {/* Compact API Health Indicator */}
               <div
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] font-semibold sm:px-2.5 sm:text-[11px] ${
+                title={
                   backendOnline
-                    ? "border-[#EAECEF] bg-[#F9F9F9] text-[#111111]"
+                    ? `API Online • ${health?.ensemble_label || "Ensemble"} • Copilot: ${health?.llm_model || "ready"}`
+                    : "API Offline — using static dashboard artifacts"
+                }
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                  backendOnline
+                    ? "border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
                     : "border-[#FFE3B3] bg-[#FFF7EB] text-[#EA6113]"
                 }`}
               >
@@ -218,74 +211,32 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                     backendOnline ? "bg-[#10B981]" : "bg-[#F88F22]"
                   }`}
                 />
-                <span className="tabular-mono sm:hidden">
-                  {backendOnline
-                    ? `API · ${health?.llm_provider || "ready"}`
-                    : "API OFFLINE"}
+                <span className="hidden sm:inline">
+                  {backendOnline ? "API Live" : "API Offline"}
                 </span>
-                <span className="tabular-mono hidden sm:inline">
-                  {backendOnline
-                    ? `API ONLINE • ${health?.llm_provider || "ready"}`
-                    : "API OFFLINE (Static Artifacts)"}
+                <span className="sm:hidden">
+                  {backendOnline ? "Live" : "Offline"}
                 </span>
               </div>
 
-              {/* Submission Contract Pill */}
-              <div
-                className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold xl:inline-flex ${
-                  allChecksValid
-                    ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#15803D]"
-                    : "border-[#EAECEF] bg-[#F9F9F9] text-[#646464]"
-                }`}
-              >
-                <span className="relative flex h-2 w-2">
-                  {allChecksValid && (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                  )}
-                  <span
-                    className={`relative inline-flex h-2 w-2 rounded-full ${
-                      allChecksValid ? "bg-[#10B981]" : "bg-[#A7A7A7]"
-                    }`}
-                  />
-                </span>
-                <span className="tabular-mono">
-                  {data
-                    ? `predictions.csv VALIDATED • ${passedChecks}/${totalChecks} Checks`
-                    : "Loading Contract..."}
-                </span>
-              </div>
-
-              {/* Download predictions.csv */}
+              {/* Export predictions.csv */}
               <a
                 href={getDownloadPredictionsUrl()}
                 download="predictions.csv"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85002] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#C10801] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85002] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801]"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Download predictions.csv</span>
+                <span className="hidden sm:inline">Export CSV</span>
                 <span className="sm:hidden">CSV</span>
               </a>
 
-              {/* 60-Second Judge Tour Toggle */}
-              <button
-                type="button"
-                onClick={() => setTourOpen(!tourOpen)}
-                className={`inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#141414] sm:px-3.5 sm:text-xs ${
-                  tourOpen ? "ring-2 ring-[#E85002] ring-offset-1" : ""
-                }`}
-              >
-                <Compass className="h-3.5 w-3.5 text-[#F88F22]" />
-                <span className="hidden md:inline">60-Second Judge Tour</span>
-                <span className="md:hidden">Tour</span>
-              </button>
-
-              {/* AI Copilot Button */}
+              {/* Primary Action: AI Copilot */}
               <button
                 type="button"
                 onClick={() => openCopilot()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-1.5 text-[11px] font-semibold text-[#C10801] transition hover:bg-[#FFE3B3]/70 sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000]"
               >
-                <Bot className="h-3.5 w-3.5 text-[#E85002]" />
+                <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
                 <span className="hidden sm:inline">AI Copilot</span>
                 <span className="sm:hidden">Copilot</span>
               </button>
@@ -294,17 +245,10 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page Body */}
-        <main
-          className={`flex-1 p-3.5 sm:p-6 ${
-            tourOpen ? "pb-44 sm:pb-28" : "pb-10"
-          }`}
-        >
-          {children}
-        </main>
+        <main className="flex-1 p-3.5 pb-10 sm:p-6">{children}</main>
       </div>
 
       <CopilotDrawer />
-      <JudgeTourBar />
     </div>
   );
 }

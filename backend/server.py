@@ -133,7 +133,7 @@ async def lifespan(_app: FastAPI):
 
     state.copilot = FraudCopilot(state.dashboard_data, background_discovery=True)
     logger.info(
-        "Loaded v2 bundle (%s, thr=%.3f, flag_rate=%.4f) & dashboard_data.json (%d test rows).",
+        "Loaded model bundle (%s, thr=%.3f, flag_rate=%.4f) & dashboard_data.json (%d test rows).",
         state.dashboard_data.get("meta", {}).get("ensemble_label", "XGB+Cat+ET"),
         float(state.bundle["chosen_threshold"]),
         float(state.bundle["flag_rate"]),
@@ -155,7 +155,7 @@ def _build_allowed_origins() -> list[str]:
 
 
 app = FastAPI(
-    title="FINSHEILD Fraud Intelligence & Model-Defense API (v2)",
+    title="FINSHEILD Fraud Intelligence & Model-Defense API",
     version="2.0.0",
     lifespan=lifespan,
 )
@@ -459,7 +459,7 @@ def _generate_counterfactuals(
 @app.get("/")
 def root() -> dict[str, str]:
     return {
-        "service": "FINSHEILD Fraud Intelligence & Model-Defense API (v2)",
+        "service": "FINSHEILD Fraud Intelligence & Model-Defense API",
         "status": "ok",
         "health": "/api/health",
     }
