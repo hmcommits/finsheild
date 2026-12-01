@@ -101,7 +101,7 @@ export function CopilotDrawer() {
 
   const providerBadge = backendOnline
     ? `${health?.llm_provider || "deterministic_fallback"} · ${
-        health?.llm_model || "zeroday-grounded-rules-v1"
+        health?.llm_model || "finsheild-grounded-rules-v1"
       }`
     : "backend offline";
 
@@ -205,7 +205,7 @@ export function CopilotDrawer() {
           {copilotMessages.length === 0 ? (
             <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-4 text-xs leading-relaxed text-[#646464]">
               <p className="font-bold text-[#000000]">
-                Grounded to real Zero Day CV &amp; Test Artifacts
+                Grounded to real FINSHEILD CV &amp; Test Artifacts
               </p>
               <p className="mt-1.5">
                 Ask any modeling, threshold, tie-breaker, or transaction-level

@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Activity,
   Bot,
   Compass,
   Download,
@@ -19,6 +18,7 @@ import {
 import { useSoc } from "./SocContext";
 import { CopilotDrawer } from "./CopilotDrawer";
 import { JudgeTourBar } from "./JudgeTourBar";
+import { BrandLogo } from "./BrandLogo";
 import { getDownloadPredictionsUrl } from "@/lib/api";
 
 const NAV_ITEMS = [
@@ -54,19 +54,17 @@ export function SocShell({ children }: { children: React.ReactNode }) {
     <div className="flex h-full flex-col justify-between p-4">
       <div>
         {/* Brand */}
-        <div className="mb-6 flex items-center gap-3 px-2 pt-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E85002] shadow-md shadow-[#E85002]/20">
-            <Activity className="h-5 w-5 text-white" />
-          </div>
+        <Link href="/" className="mb-6 flex items-center gap-3 px-2 pt-1">
+          <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
           <div>
             <div className="text-sm font-extrabold tracking-wide text-[#000000]">
-              ZERO DAY
+              FINSHEILD
             </div>
             <div className="tabular-mono text-[10px] font-bold tracking-wider text-[#E85002] uppercase">
-              Fraud Ops SOC
+              Fraud Intelligence
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Navigation Links */}
         <nav className="space-y-1.5" aria-label="Primary Navigation">
@@ -193,12 +191,15 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                 <Menu className="h-4 w-4" />
               </button>
               <div className="flex min-w-0 items-center gap-2">
+                <BrandLogo size="sm" className="lg:hidden" />
                 <span className="truncate text-xs font-extrabold tracking-wider text-[#000000] uppercase sm:text-sm">
-                  ZERO DAY
-                  <span className="hidden sm:inline">{" // FRAUD SOC"}</span>
+                  FINSHEILD
+                  <span className="hidden font-semibold text-[#646464] sm:inline">
+                    {" // Fraud Intelligence"}
+                  </span>
                 </span>
                 <span className="hidden rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-[10px] font-semibold text-[#646464] sm:inline-block">
-                  Quantum Hack 2026
+                  v2 Ensemble
                 </span>
               </div>
             </div>

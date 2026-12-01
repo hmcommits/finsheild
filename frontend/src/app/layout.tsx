@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ZERO DAY // Fraud Operations & Model-Defense Platform",
+  title: "FINSHEILD // Fraud Intelligence & Model-Defense Platform",
   description:
-    "Quantum Hack 2026 AI/ML Fraud Transaction Detection SOC — XGBoost + CatBoost + ExtraTrees Ensemble & TreeSHAP Platform",
+    "FINSHEILD AI/ML Fraud Transaction Detection Platform — XGBoost + CatBoost + ExtraTrees Ensemble & TreeSHAP Explainability",
 };
 
 export default function RootLayout({

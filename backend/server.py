@@ -1,5 +1,5 @@
 """
-ZERO DAY — Quantum Hack 2026 | FastAPI Live Scoring, TreeSHAP XAI, Counterfactual & Copilot Backend
+FINSHEILD — Fraud Intelligence | FastAPI Live Scoring, TreeSHAP XAI, Counterfactual & Copilot Backend
 ====================================================================================================
 Runs the `solution_v2.py` CPU ensemble (XGBoost + CatBoost + ExtraTrees) with native TreeSHAP XAI.
 Run from project root:
@@ -49,7 +49,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("zeroday.server")
+logger = logging.getLogger("finsheild.server")
 
 load_dotenv(PROJECT_ROOT / ".env")
 load_dotenv(BACKEND_DIR / ".env")
@@ -113,6 +113,10 @@ async def lifespan(_app: FastAPI):
     for m in bundle.get("et_models", []):
         if hasattr(m, "named_steps") and "extratreesclassifier" in m.named_steps:
             m.named_steps["extratreesclassifier"].n_jobs = 1
+        if hasattr(m, "named_steps") and "simpleimputer" in m.named_steps:
+            imp = m.named_steps["simpleimputer"]
+            if not hasattr(imp, "_fill_dtype") and hasattr(imp, "_fit_dtype"):
+                imp._fill_dtype = imp._fit_dtype
     for m in bundle.get("xgb_models", []):
         m.set_params(device="cpu", n_jobs=1)
 
@@ -151,7 +155,7 @@ def _build_allowed_origins() -> list[str]:
 
 
 app = FastAPI(
-    title="ZERO DAY Fraud Operations & Model-Defense API (v2)",
+    title="FINSHEILD Fraud Intelligence & Model-Defense API (v2)",
     version="2.0.0",
     lifespan=lifespan,
 )
@@ -455,7 +459,7 @@ def _generate_counterfactuals(
 @app.get("/")
 def root() -> dict[str, str]:
     return {
-        "service": "ZERO DAY Fraud Operations & Model-Defense API (v2)",
+        "service": "FINSHEILD Fraud Intelligence & Model-Defense API (v2)",
         "status": "ok",
         "health": "/api/health",
     }
@@ -476,7 +480,7 @@ def health() -> dict[str, Any]:
         if state.copilot
         else {
             "provider": "deterministic_fallback",
-            "model": "zeroday-grounded-rules-v1",
+            "model": "finsheild-grounded-rules-v1",
             "discovery_pending": False,
         }
     )

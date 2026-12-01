@@ -1,5 +1,5 @@
 """
-ZERO DAY — Quantum Hack 2026 | AI Fraud Analyst & Judge Q&A Copilot (v2)
+FINSHEILD — Fraud Intelligence | AI Fraud Analyst & Model-Defense Copilot (v2)
 ========================================================================
 Handles:
   1. Dynamic Gemini / OpenAI model discovery at startup (never hardcodes deprecated models).
@@ -20,7 +20,7 @@ from typing import Any
 
 import httpx
 
-logger = logging.getLogger("zeroday.copilot")
+logger = logging.getLogger("finsheild.copilot")
 
 TX_ID_PATTERN = re.compile(r"\b(ZD\d{5})\b", re.IGNORECASE)
 
@@ -136,7 +136,7 @@ class FraudCopilot:
         self._lock = threading.Lock()
         self._discovery_done = threading.Event()
         self.provider: str = "deterministic_fallback"
-        self.model_name: str = "zeroday-grounded-rules-v1"
+        self.model_name: str = "finsheild-grounded-rules-v1"
         self._gemini_client: Any = None
         self._gemini_model: str | None = None
         self._gemini_candidates: list[str] = []
@@ -197,7 +197,7 @@ class FraudCopilot:
                 return
 
             self.provider = "deterministic_fallback"
-            self.model_name = "zeroday-grounded-rules-v1"
+            self.model_name = "finsheild-grounded-rules-v1"
             logger.info("Copilot running in deterministic_fallback mode (%s)", self.model_name)
 
     def _discover_gemini(self, api_key: str) -> str | None:
@@ -370,7 +370,7 @@ class FraudCopilot:
             tx_detail_block = "\n\nSELECTED / REFERENCED TRANSACTIONS:\n" + "\n".join(parts)
 
         return (
-            "You are the ZERO DAY Fraud Operations & Model-Defense Copilot for Quantum Hack 2026.\n"
+            "You are the FINSHEILD Fraud Intelligence & Model-Defense Copilot.\n"
             "Answer strictly using the verified run facts below. Be concise, quantitative, and judge-ready.\n"
             "Never invent metrics or transaction attributes outside this context.\n\n"
             f"ACTIVE UI SCREEN: {active_screen or 'Command Center'}\n\n"
@@ -543,7 +543,7 @@ class FraudCopilot:
                 f"{meta.get('train_fraud_rate', 0)*100:.2f}% fraud) has noisy additive risk drivers. Unregularized deep trees overfit noise, "
                 f"whereas shallow `XGBoost(max_depth=2)`, `CatBoost(depth=3)` with native categorical splits, and `ExtraTrees(min_samples_leaf=20)` generalize cleanly.\n"
                 f"2. **OOF CV Showdown:** At default `0.50`, **Raw Random Forest** collapses to {rf_line} and **Raw HistGBM** gets {hgb_line}. "
-                f"Our **Zero Day v2 Ensemble** achieves {ours_line}.\n"
+                f"Our **FINSHEILD v2 Ensemble** achieves {ours_line}.\n"
                 f"3. **Native TreeSHAP XAI:** Every transaction receives exact additive log-odds explanations via `XGBoost pred_contribs=True` and `CatBoost ShapValues`."
             )
 
@@ -561,7 +561,7 @@ class FraudCopilot:
             checks = meta.get("validation_checks", {})
             passed = sum(1 for v in checks.values() if v)
             return (
-                f"**How Zero Day v2 Maximizes F1 and Wins Hackathon Tie-Breakers:**\n\n"
+                f"**How FINSHEILD v2 Maximizes F1 and Precision/Recall Balance:**\n\n"
                 f"* **Primary Metric — `F1 Score = {float(oof.get('f1', 0)):.4f}`:** Up from `0.0498` (default RF) via `{ens_label}` + Top-K plateau calibration (`{thr:.3f}`).\n"
                 f"* **Tie-Breaker #1 — `Recall = {float(oof.get('recall', 0))*100:.1f}%`:** Captures ~{float(oof.get('recall', 0))*100:.0f}% of frauds instead of collapsing at `0.50`.\n"
                 f"* **Tie-Breaker #2 — `Precision = {float(oof.get('precision', 0))*100:.1f}%`:** Maintains high precision (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
@@ -585,7 +585,7 @@ class FraudCopilot:
             return self._format_transaction_answer(context_txs[0], meta)
 
         return (
-            f"**ZERO DAY v2 Fraud Ops Summary** (Active Screen: `{active_screen or 'Command Center'}`):\n\n"
+            f"**FINSHEILD v2 Intelligence Summary** (Active Screen: `{active_screen or 'Command Center'}`):\n\n"
             f"* **Ensemble:** `{ens_label}`, validated across 3-seed × 5-fold Stratified OOF CV (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
             f"* **Threshold & Tie-Breakers:** Plateau cutoff **`{thr:.3f}`** → **`OOF F1 = {float(oof.get('f1', 0)):.4f}`**, **`Recall = {float(oof.get('recall', 0))*100:.1f}%`**, **`Precision = {float(oof.get('precision', 0))*100:.1f}%`**.\n"
             f"* **Submission Proof:** `{meta.get('source_predictions_mode')}` flags **`{meta.get('flagged_count_active')}` / `{meta.get('test_rows')}`** rows (`6/6` contract checks passed, TreeSHAP XAI active).\n\n"
@@ -683,6 +683,6 @@ class FraudCopilot:
         return {
             "reply": reply,
             "provider": "deterministic_fallback",
-            "model": "zeroday-grounded-rules-v1",
+            "model": "finsheild-grounded-rules-v1",
             "grounded_transaction_id": grounded_id,
         }
