@@ -1,0 +1,27 @@
+# Environment secrets (keep local API keys out of git)
+.env
+.env.*
+backend/.env
+frontend/.env*
+
+# Python caches, environments & CatBoost training logs
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+catboost_info/
+
+# Frontend dependencies & Next.js build artifacts
+**/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS & debug logs
+*.log
+.DS_Store
+Thumbs.db
