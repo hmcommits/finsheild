@@ -117,8 +117,8 @@ export function XaiForensicDrawer({
       />
       <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[#EAECEF] bg-[#FFFFFF] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#EAECEF] px-6 py-4">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[#EAECEF] px-4 py-3.5 sm:items-center sm:px-6 sm:py-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="tabular-mono text-lg font-extrabold text-[#000000]">
               {transaction.transaction_id}
             </span>
@@ -148,7 +148,7 @@ export function XaiForensicDrawer({
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5">
           {/* Gauge & Ensemble Split */}
           <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-4 sm:grid-cols-2">
             <div className="flex items-center justify-center">
@@ -294,11 +294,11 @@ export function XaiForensicDrawer({
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAECEF] bg-[#F9F9F9] px-6 py-4">
+        <div className="flex flex-col gap-2.5 border-t border-[#EAECEF] bg-[#F9F9F9] px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
           <button
             type="button"
             onClick={handleAskCopilot}
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition hover:border-[#F88F22] hover:bg-[#FFF3E8]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111111] transition hover:border-[#F88F22] hover:bg-[#FFF3E8] sm:w-auto sm:py-2"
           >
             <Bot className="h-4 w-4 text-[#E85002]" />
             Ask Copilot About This Transaction
@@ -306,7 +306,7 @@ export function XaiForensicDrawer({
           <button
             type="button"
             onClick={handleOpenSandbox}
-            className="inline-flex items-center gap-2 rounded-full bg-[#E85002] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C10801]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E85002] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C10801] sm:w-auto sm:py-2"
           >
             <FlaskConical className="h-4 w-4" />
             Open in Sandbox →

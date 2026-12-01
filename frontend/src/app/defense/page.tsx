@@ -18,7 +18,7 @@ import {
 import { ShieldCheck, SlidersHorizontal, TrendingUp } from "lucide-react";
 import { DataGuard } from "@/components/DataGuard";
 import { fmtPct } from "@/lib/format";
-import { useIsClient } from "@/lib/useIsClient";
+import { useIsClient, useIsMobile } from "@/lib/useIsClient";
 import type { DashboardData, RiskHeatmapCell } from "@/lib/types";
 
 const HEATMAP_BINS = ["0-25", "25-50", "50-75", "75-100"] as const;
@@ -48,6 +48,7 @@ function heatCellColors(rate: number): {
 
 function DefenseContent({ data }: { data: DashboardData }) {
   const mounted = useIsClient();
+  const isMobile = useIsMobile();
   const [selectedThr, setSelectedThr] = useState<number>(
     data.meta.chosen_threshold
   );
@@ -105,7 +106,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
       </div>
 
       {/* Section 1: Interactive Threshold Lab */}
-      <section className="soc-card space-y-5 p-5">
+      <section className="soc-card space-y-5 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="flex items-center gap-2 text-sm font-bold text-[#000000]">
@@ -126,11 +127,11 @@ function DefenseContent({ data }: { data: DashboardData }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => setSelectedThr(0.5)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
                 isTrap
                   ? "border-[#C10801] bg-[#C10801] text-white"
                   : "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801] hover:bg-[#FFE3D8]"
@@ -141,7 +142,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(meta.chosen_threshold)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
                 isOptimal
                   ? "border-[#E85002] bg-[#E85002] text-white shadow-xs"
                   : "border-[#FFE3B3] bg-[#FFF3E8] text-[#E85002] hover:bg-[#FFE3B3]"
@@ -153,7 +154,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Slider Control + Live KPI Readout */}
-        <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-4">
+        <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="text-xs font-semibold text-[#646464]">
@@ -174,7 +175,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
               )}
             </div>
 
-            <div className="tabular-mono flex flex-wrap gap-4 text-xs">
+            <div className="tabular-mono grid w-full grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:flex sm:w-auto sm:flex-wrap sm:gap-4">
               <div>
                 <span className="text-[#646464]">OOF F1: </span>
                 <strong className="text-[#000000]">
@@ -229,20 +230,26 @@ function DefenseContent({ data }: { data: DashboardData }) {
               <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <LineChart
                   data={threshold_curve}
-                  margin={{ top: 18, right: 20, left: 0, bottom: 8 }}
+                  margin={{
+                    top: 18,
+                    right: isMobile ? 10 : 20,
+                    left: 0,
+                    bottom: 8,
+                  }}
                 >
                   <CartesianGrid stroke="#EFEFEF" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="thr"
                     type="number"
                     domain={[0.05, 0.5]}
-                    tick={{ fill: "#646464", fontSize: 11 }}
+                    tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
                     tickFormatter={(v: number) => v.toFixed(2)}
                     axisLine={{ stroke: "#E5E7EB" }}
                   />
                   <YAxis
+                    width={isMobile ? 32 : 40}
                     domain={[0, 1]}
-                    tick={{ fill: "#646464", fontSize: 11 }}
+                    tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
                     tickFormatter={(v: number) => v.toFixed(1)}
                     axisLine={{ stroke: "#E5E7EB" }}
                   />
@@ -399,7 +406,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
 
       {/* Section 2: Model Showdown + Top Global TreeSHAP Importances */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="soc-card p-5">
+        <div className="soc-card p-4 sm:p-5">
           <div className="mb-3">
             <h2 className="text-sm font-bold text-[#000000]">
               CV Model Showdown (F1 &amp; ROC-AUC)
@@ -419,7 +426,12 @@ function DefenseContent({ data }: { data: DashboardData }) {
                 <BarChart
                   data={model_comparison}
                   layout="vertical"
-                  margin={{ top: 6, right: 20, left: 12, bottom: 6 }}
+                  margin={{
+                    top: 6,
+                    right: isMobile ? 10 : 20,
+                    left: isMobile ? 0 : 12,
+                    bottom: 6,
+                  }}
                 >
                   <CartesianGrid
                     stroke="#EFEFEF"
@@ -429,14 +441,21 @@ function DefenseContent({ data }: { data: DashboardData }) {
                   <XAxis
                     type="number"
                     domain={[0, 0.85]}
-                    tick={{ fill: "#646464", fontSize: 11 }}
+                    tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
                     axisLine={{ stroke: "#E5E7EB" }}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
-                    width={178}
-                    tick={{ fill: "#333333", fontSize: 11, fontWeight: 500 }}
+                    width={isMobile ? 112 : 178}
+                    tick={{
+                      fill: "#333333",
+                      fontSize: isMobile ? 10 : 11,
+                      fontWeight: 500,
+                    }}
+                    tickFormatter={(v: string) =>
+                      isMobile && v.length > 16 ? `${v.slice(0, 15)}…` : v
+                    }
                     axisLine={false}
                     tickLine={false}
                   />
@@ -497,7 +516,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Global TreeSHAP Importances */}
-        <div className="soc-card p-5">
+        <div className="soc-card p-4 sm:p-5">
           <div className="mb-3">
             <h2 className="text-sm font-bold text-[#000000]">
               Top Global TreeSHAP Importances (XGBoost + CatBoost)
@@ -515,7 +534,12 @@ function DefenseContent({ data }: { data: DashboardData }) {
                 <BarChart
                   data={feature_importance.slice(0, 10)}
                   layout="vertical"
-                  margin={{ top: 6, right: 20, left: 10, bottom: 6 }}
+                  margin={{
+                    top: 6,
+                    right: isMobile ? 10 : 20,
+                    left: isMobile ? 0 : 10,
+                    bottom: 6,
+                  }}
                 >
                   <CartesianGrid
                     stroke="#EFEFEF"
@@ -524,14 +548,21 @@ function DefenseContent({ data }: { data: DashboardData }) {
                   />
                   <XAxis
                     type="number"
-                    tick={{ fill: "#646464", fontSize: 11 }}
+                    tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
                     axisLine={{ stroke: "#E5E7EB" }}
                   />
                   <YAxis
                     type="category"
                     dataKey="label"
-                    width={165}
-                    tick={{ fill: "#333333", fontSize: 11, fontWeight: 500 }}
+                    width={isMobile ? 108 : 165}
+                    tick={{
+                      fill: "#333333",
+                      fontSize: isMobile ? 10 : 11,
+                      fontWeight: 500,
+                    }}
+                    tickFormatter={(v: string) =>
+                      isMobile && v.length > 15 ? `${v.slice(0, 14)}…` : v
+                    }
                     axisLine={false}
                     tickLine={false}
                   />
@@ -587,7 +618,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Forensic 1: Hourly Fraud Rate */}
-          <div className="soc-card p-5">
+          <div className="soc-card p-4 sm:p-5">
             <div className="mb-3">
               <h3 className="text-sm font-bold text-[#000000]">
                 1. Fraud Rate by Hour (00:00–23:00)
@@ -629,7 +660,8 @@ function DefenseContent({ data }: { data: DashboardData }) {
                       axisLine={{ stroke: "#E5E7EB" }}
                     />
                     <YAxis
-                      tick={{ fill: "#646464", fontSize: 11 }}
+                      width={isMobile ? 34 : 42}
+                      tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
                       tickFormatter={(v: number) => `${v}%`}
                       axisLine={false}
                     />
@@ -678,7 +710,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
           </div>
 
           {/* Forensic 2: Spend Ratio Cliff */}
-          <div className="soc-card p-5">
+          <div className="soc-card p-4 sm:p-5">
             <div className="mb-3">
               <h3 className="text-sm font-bold text-[#000000]">
                 2. Spend-to-Average Ratio Cliff
@@ -717,7 +749,8 @@ function DefenseContent({ data }: { data: DashboardData }) {
                       axisLine={{ stroke: "#E5E7EB" }}
                     />
                     <YAxis
-                      tick={{ fill: "#646464", fontSize: 11 }}
+                      width={isMobile ? 34 : 42}
+                      tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
                       tickFormatter={(v: number) => `${v}%`}
                       axisLine={false}
                     />
@@ -767,7 +800,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Forensic 3: 4x4 Location Risk x Merchant Risk Heatmap */}
-        <div className="soc-card p-5">
+        <div className="soc-card p-4 sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-[#000000]">
@@ -776,6 +809,9 @@ function DefenseContent({ data }: { data: DashboardData }) {
               <p className="text-xs text-[#646464]">
                 Additive compound risk across quartiles in{" "}
                 <span className="tabular-mono font-mono">train.csv</span>
+                <span className="ml-1.5 text-[11px] text-[#EA6113] sm:hidden">
+                  (Tap cell · swipe →)
+                </span>
               </p>
             </div>
             {hoveredCell && (
@@ -790,7 +826,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[540px] border-separate border-spacing-2 text-center text-xs">
+            <table className="w-full min-w-[430px] border-separate border-spacing-1.5 text-center text-xs sm:min-w-[540px] sm:border-spacing-2">
               <thead>
                 <tr>
                   <th className="px-2 py-1 text-left text-[11px] font-bold text-[#646464]">
@@ -818,7 +854,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                         return (
                           <td
                             key={mBin}
-                            className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 text-[#A7A7A7]"
+                            className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-2 text-[#A7A7A7] sm:p-3"
                           >
                             —
                           </td>
@@ -828,6 +864,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                       return (
                         <td
                           key={mBin}
+                          onClick={() => setHoveredCell(cell)}
                           onMouseEnter={() => setHoveredCell(cell)}
                           onMouseLeave={() => setHoveredCell(null)}
                           style={{
@@ -835,9 +872,9 @@ function DefenseContent({ data }: { data: DashboardData }) {
                             borderColor: palette.border,
                             color: palette.text,
                           }}
-                          className="rounded-xl border p-3 transition hover:scale-[1.02]"
+                          className="cursor-pointer rounded-xl border p-2 transition hover:scale-[1.02] sm:p-3"
                         >
-                          <div className="tabular-mono text-base font-extrabold">
+                          <div className="tabular-mono text-sm font-extrabold sm:text-base">
                             {cell.fraud_rate.toFixed(2)}%
                           </div>
                           <div className="tabular-mono mt-0.5 text-[10px] opacity-85">

@@ -136,7 +136,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
           type="button"
           disabled={loading}
           onClick={handleStressBatch}
-          className="inline-flex items-center gap-2 rounded-full bg-[#E85002] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C10801] disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E85002] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C10801] disabled:opacity-50 sm:w-auto sm:py-2"
         >
           <Play className="h-3.5 w-3.5" />
           Run Live Test on Sample 25-Row Stress Batch
@@ -235,7 +235,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={handleDownloadScoredCsv}
-              className="inline-flex items-center gap-2 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold text-[#15803D] transition hover:bg-[#D1FAE5]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold text-[#15803D] transition hover:bg-[#D1FAE5] sm:w-auto"
             >
               <Download className="h-4 w-4" />
               Download Fresh Scored CSV
@@ -265,7 +265,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
 
           {/* Top 50 Preview Table */}
           <div className="soc-card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#EAECEF] px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAECEF] px-4 py-3.5 sm:px-5">
               <div className="flex items-center gap-2 text-sm font-bold text-[#000000]">
                 <FileSpreadsheet className="h-4 w-4 text-[#E85002]" />
                 Scored Preview (Top {result.preview_rows.length} Ranked Rows)
@@ -274,7 +274,56 @@ function VerifyContent({ data }: { data: DashboardData }) {
                 File: {fileName}
               </span>
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Mobile Preview Cards */}
+            <div className="divide-y divide-[#EAECEF] md:hidden">
+              {result.preview_rows.map((row) => (
+                <div key={row.transaction_id} className="space-y-2 px-4 py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="tabular-mono text-xs text-[#646464]">
+                        #{row.rank}
+                      </span>
+                      <span className="tabular-mono text-sm font-bold text-[#000000]">
+                        {row.transaction_id}
+                      </span>
+                    </div>
+                    {row.fraud === 1 ? (
+                      <span className="tabular-mono rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                        FRAUD (1) • {fmtPct(row.p_blend)}
+                      </span>
+                    ) : (
+                      <span className="tabular-mono rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                        SAFE (0) • {fmtPct(row.p_blend)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="tabular-mono flex items-center justify-between text-[11px] text-[#646464]">
+                    <span>
+                      X {fmtPct(row.p_xgb, 0)} / C {fmtPct(row.p_cat, 0)} / E{" "}
+                      {fmtPct(row.p_et, 0)}
+                    </span>
+                    <span className="font-semibold text-[#111111]">
+                      {fmtCurrency(row.amount)} • {fmtHour(row.transaction_hour)}
+                    </span>
+                  </div>
+                  {row.triggers.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {row.triggers.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#F9F9F9]">
                   <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider text-[#646464] uppercase">

@@ -147,9 +147,9 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
       </div>
 
       {/* 4 Hero KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {/* Hero Card 1: Branding Gradient */}
-        <div className="brand-gradient-card rounded-2xl p-5 text-white">
+        <div className="brand-gradient-card rounded-2xl p-4 text-white sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-white/85">
               Primary Metric — OOF F1
@@ -158,7 +158,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               Primary
             </span>
           </div>
-          <div className="tabular-mono mt-3 text-3xl font-extrabold text-white">
+          <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-white sm:mt-3 sm:text-3xl">
             {oof.f1.toFixed(4)}
           </div>
           <div className="mt-2 text-xs text-white/90">
@@ -172,7 +172,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           </div>
         </div>
 
-        <div className="soc-card p-5">
+        <div className="soc-card p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#646464]">
               OOF Recall
@@ -181,7 +181,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               Tie-Breaker #1
             </span>
           </div>
-          <div className="tabular-mono mt-3 text-3xl font-extrabold text-[#000000]">
+          <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#000000] sm:mt-3 sm:text-3xl">
             {fmtPct(oof.recall)}
           </div>
           <div className="mt-2 text-xs text-[#646464]">
@@ -192,7 +192,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           </div>
         </div>
 
-        <div className="soc-card p-5">
+        <div className="soc-card p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#646464]">
               OOF Precision
@@ -201,7 +201,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               Tie-Breaker #2
             </span>
           </div>
-          <div className="tabular-mono mt-3 text-3xl font-extrabold text-[#000000]">
+          <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#000000] sm:mt-3 sm:text-3xl">
             {fmtPct(oof.precision)}
           </div>
           <div className="tabular-mono mt-2 text-xs text-[#646464]">
@@ -209,7 +209,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           </div>
         </div>
 
-        <div className="soc-card p-5">
+        <div className="soc-card p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#646464]">
               Final Test Output
@@ -218,9 +218,9 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               {meta.source_predictions_mode}
             </span>
           </div>
-          <div className="tabular-mono mt-3 text-3xl font-extrabold text-[#C10801]">
+          <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#C10801] sm:mt-3 sm:text-3xl">
             {meta.flagged_count_active}
-            <span className="text-lg font-semibold text-[#646464]">
+            <span className="text-base font-semibold text-[#646464] sm:text-lg">
               {" "}
               / {meta.test_rows.toLocaleString()}
             </span>
@@ -244,7 +244,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             {meta.adversarial_auc.toFixed(4)}
           </span>
         </div>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {pipelineNodes.map((node, idx) => {
             const Icon = node.icon;
             return (
@@ -278,7 +278,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
 
       {/* Histogram + Contract Audit */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="soc-card p-5 lg:col-span-2">
+        <div className="soc-card p-4 sm:p-5 lg:col-span-2">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-[#000000]">
@@ -306,7 +306,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Submission Contract Audit */}
-        <div className="soc-card flex flex-col justify-between p-5">
+        <div className="soc-card flex flex-col justify-between p-4 sm:p-5">
           <div>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-sm font-bold text-[#000000]">
@@ -363,7 +363,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
       </section>
 
       {/* Top 6 Highest-Risk Alerts */}
-      <section className="soc-card p-5">
+      <section className="soc-card p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="flex items-center gap-2 text-sm font-bold text-[#000000]">
@@ -371,7 +371,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               Top 6 Critical Risk Alerts
             </h2>
             <p className="text-xs text-[#646464]">
-              Click any alert row to open the slide-over XAI Forensic Waterfall
+              Tap any alert row to open the slide-over XAI Forensic Waterfall
               Drawer
             </p>
           </div>
@@ -383,7 +383,69 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           </Link>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Alert Cards */}
+        <div className="space-y-2.5 md:hidden">
+          {top6Alerts.map((tx) => (
+            <button
+              key={tx.transaction_id}
+              type="button"
+              onClick={() => setSelectedTx(tx)}
+              className="w-full rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 text-left transition hover:border-[#F88F22]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="tabular-mono text-xs font-semibold text-[#646464]">
+                    #{tx.rank}
+                  </span>
+                  <span className="tabular-mono text-sm font-extrabold text-[#000000]">
+                    {tx.transaction_id}
+                  </span>
+                </div>
+                <span className="tabular-mono text-sm font-extrabold text-[#C10801]">
+                  {fmtPct(tx.p_blend)}
+                </span>
+              </div>
+
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EFEFEF]">
+                <div
+                  className="sunset-gradient h-full rounded-full"
+                  style={{ width: `${Math.min(100, tx.p_blend * 100)}%` }}
+                />
+              </div>
+
+              <div className="tabular-mono mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#333333]">
+                <span>
+                  X {fmtPct(tx.p_xgb, 0)} / C {fmtPct(tx.p_cat, 0)} / E{" "}
+                  {fmtPct(tx.p_et, 0)}
+                </span>
+                <span className="font-semibold text-[#111111]">
+                  {fmtCurrency(tx.amount)}
+                  {tx.amt_ratio !== null ? ` (${tx.amt_ratio}×)` : ""} •{" "}
+                  {fmtHour(tx.transaction_hour)}
+                </span>
+              </div>
+
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1">
+                  {tx.triggers.slice(0, 2).map((trig) => (
+                    <span
+                      key={trig}
+                      className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-semibold text-[#C10801]"
+                    >
+                      {trig}
+                    </span>
+                  ))}
+                </div>
+                <span className="shrink-0 text-[11px] font-bold text-[#E85002]">
+                  Inspect XAI →
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-[#EAECEF] bg-[#F9F9F9] text-[11px] font-bold tracking-wider text-[#646464] uppercase">

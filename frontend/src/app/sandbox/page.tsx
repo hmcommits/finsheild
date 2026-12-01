@@ -255,7 +255,7 @@ function SandboxWorkspace({
           </div>
 
           {/* 13 Feature Controls */}
-          <div className="soc-card space-y-5 p-5">
+          <div className="soc-card space-y-5 p-4 sm:p-5">
             {/* Group A: Amount & Spend */}
             <div>
               <h2 className="mb-3 text-xs font-bold tracking-wider text-[#E85002] uppercase">
@@ -668,7 +668,7 @@ function SandboxWorkspace({
         {/* Right Panel: Live Prediction, Waterfall & Counterfactual Engine */}
         <div className="space-y-5 xl:col-span-6">
           {/* Verdict & Gauge */}
-          <div className="soc-card p-5">
+          <div className="soc-card p-4 sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold tracking-wider text-[#646464] uppercase">
@@ -798,7 +798,7 @@ function SandboxWorkspace({
           </div>
 
           {/* Live XAI Waterfall */}
-          <div className="soc-card p-5">
+          <div className="soc-card p-4 sm:p-5">
             <div className="mb-2 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-bold text-[#000000]">
@@ -816,7 +816,7 @@ function SandboxWorkspace({
           </div>
 
           {/* Counterfactual Flip Engine */}
-          <div className="soc-card p-5">
+          <div className="soc-card p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between">
               <div>
                 <h2 className="flex items-center gap-2 text-sm font-bold text-[#000000]">
@@ -879,7 +879,7 @@ function SandboxWorkspace({
                         onClick={() =>
                           applyCounterfactualPatch(cf.title, cf.patch)
                         }
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E85002] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801]"
+                        className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#E85002] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:w-auto sm:py-1.5"
                       >
                         Apply Patch &amp; Flip Verdict
                         <ArrowRight className="h-3.5 w-3.5" />

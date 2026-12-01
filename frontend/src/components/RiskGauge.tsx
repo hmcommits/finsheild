@@ -47,7 +47,11 @@ export function RiskGauge({
       : "url(#gaugeSafe)";
 
   const widthClass =
-    size === "lg" ? "w-64" : size === "sm" ? "w-44" : "w-56";
+    size === "lg"
+      ? "w-64 max-w-full"
+      : size === "sm"
+        ? "w-44 max-w-full"
+        : "w-56 max-w-full";
 
   return (
     <div className={`relative flex flex-col items-center ${widthClass}`}>

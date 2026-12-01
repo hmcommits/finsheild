@@ -151,7 +151,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="soc-ambient-bg min-h-screen text-[#111111]">
+    <div className="soc-ambient-bg min-h-screen overflow-x-clip text-[#111111]">
       {/* Desktop Left Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-[#EAECEF] bg-[#FFFFFF] lg:block">
         {activeNav}
@@ -164,11 +164,11 @@ export function SocShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-black/30 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 h-full w-64 border-r border-[#EAECEF] bg-[#FFFFFF]">
+          <aside className="relative z-10 h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-[#EAECEF] bg-[#FFFFFF]">
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
-              className="absolute top-3 right-3 rounded-lg p-1 text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
+              className="absolute top-3.5 right-3.5 rounded-lg p-1.5 text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -181,20 +181,21 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top Status Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/90 px-4 py-3 backdrop-blur-md sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/90 px-3 py-2.5 backdrop-blur-md sm:px-6 sm:py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(true)}
-                className="rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-2 text-[#111111] lg:hidden"
+                className="shrink-0 rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-2 text-[#111111] lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-4 w-4" />
               </button>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-extrabold tracking-wider text-[#000000] uppercase sm:text-sm">
-                  ZERO DAY // FRAUD SOC
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="truncate text-xs font-extrabold tracking-wider text-[#000000] uppercase sm:text-sm">
+                  ZERO DAY
+                  <span className="hidden sm:inline">{" // FRAUD SOC"}</span>
                 </span>
                 <span className="hidden rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-[10px] font-semibold text-[#646464] sm:inline-block">
                   Quantum Hack 2026
@@ -202,21 +203,26 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {/* Live FastAPI + LLM Status Pill */}
               <div
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] font-semibold sm:px-2.5 sm:text-[11px] ${
                   backendOnline
                     ? "border-[#EAECEF] bg-[#F9F9F9] text-[#111111]"
                     : "border-[#FFE3B3] bg-[#FFF7EB] text-[#EA6113]"
                 }`}
               >
                 <span
-                  className={`h-2 w-2 rounded-full ${
+                  className={`h-2 w-2 shrink-0 rounded-full ${
                     backendOnline ? "bg-[#10B981]" : "bg-[#F88F22]"
                   }`}
                 />
-                <span className="tabular-mono">
+                <span className="tabular-mono sm:hidden">
+                  {backendOnline
+                    ? `API · ${health?.llm_provider || "ready"}`
+                    : "API OFFLINE"}
+                </span>
+                <span className="tabular-mono hidden sm:inline">
                   {backendOnline
                     ? `API ONLINE • ${health?.llm_provider || "ready"}`
                     : "API OFFLINE (Static Artifacts)"}
@@ -252,7 +258,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               <a
                 href={getDownloadPredictionsUrl()}
                 download="predictions.csv"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85002] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C10801]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85002] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#C10801] sm:px-3.5 sm:text-xs"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Download predictions.csv</span>
@@ -263,7 +269,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setTourOpen(!tourOpen)}
-                className={`inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#141414] ${
+                className={`inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#141414] sm:px-3.5 sm:text-xs ${
                   tourOpen ? "ring-2 ring-[#E85002] ring-offset-1" : ""
                 }`}
               >
@@ -276,17 +282,22 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => openCopilot()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-3.5 py-1.5 text-xs font-semibold text-[#C10801] transition hover:bg-[#FFE3B3]/70"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-1.5 text-[11px] font-semibold text-[#C10801] transition hover:bg-[#FFE3B3]/70 sm:px-3.5 sm:text-xs"
               >
                 <Bot className="h-3.5 w-3.5 text-[#E85002]" />
-                <span>AI Copilot</span>
+                <span className="hidden sm:inline">AI Copilot</span>
+                <span className="sm:hidden">Copilot</span>
               </button>
             </div>
           </div>
         </header>
 
         {/* Page Body */}
-        <main className={`flex-1 p-4 sm:p-6 ${tourOpen ? "pb-28" : "pb-10"}`}>
+        <main
+          className={`flex-1 p-3.5 sm:p-6 ${
+            tourOpen ? "pb-44 sm:pb-28" : "pb-10"
+          }`}
+        >
           {children}
         </main>
       </div>

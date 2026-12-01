@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useIsClient } from "@/lib/useIsClient";
+import { useIsClient, useIsMobile } from "@/lib/useIsClient";
 import type { RiskHistogramBin } from "@/lib/types";
 
 interface RiskHistogramChartProps {
@@ -25,6 +25,7 @@ export function RiskHistogramChart({
   threshold,
 }: RiskHistogramChartProps) {
   const mounted = useIsClient();
+  const isMobile = useIsMobile();
 
   const cutoffBucket =
     bins.find((b) => threshold >= b.min && threshold < b.max)?.bucket ||
@@ -38,7 +39,12 @@ export function RiskHistogramChart({
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <BarChart
             data={bins}
-            margin={{ top: 22, right: 16, left: 0, bottom: 8 }}
+            margin={{
+              top: 22,
+              right: isMobile ? 8 : 16,
+              left: 0,
+              bottom: 8,
+            }}
           >
             <defs>
               <linearGradient id="histSunsetGrad" x1="0" y1="0" x2="0" y2="1">
@@ -54,12 +60,14 @@ export function RiskHistogramChart({
             />
             <XAxis
               dataKey="bucket"
-              tick={{ fill: "#646464", fontSize: 11 }}
+              interval={isMobile ? 1 : 0}
+              tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
               axisLine={{ stroke: "#E5E7EB" }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: "#646464", fontSize: 11 }}
+              width={isMobile ? 36 : 44}
+              tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
               axisLine={false}
               tickLine={false}
             />

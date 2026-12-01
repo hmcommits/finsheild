@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useIsClient } from "@/lib/useIsClient";
+import { useIsClient, useIsMobile } from "@/lib/useIsClient";
 import type { XaiContribution } from "@/lib/types";
 
 interface XaiWaterfallChartProps {
@@ -25,6 +25,7 @@ export function XaiWaterfallChart({
   heightClass = "h-[260px]",
 }: XaiWaterfallChartProps) {
   const mounted = useIsClient();
+  const isMobile = useIsMobile();
 
   if (!contributions || contributions.length === 0) {
     return (
@@ -51,7 +52,12 @@ export function XaiWaterfallChart({
           <BarChart
             data={contributions}
             layout="vertical"
-            margin={{ top: 6, right: 24, left: 8, bottom: 6 }}
+            margin={{
+              top: 6,
+              right: isMobile ? 10 : 24,
+              left: isMobile ? 0 : 8,
+              bottom: 6,
+            }}
           >
             <CartesianGrid
               stroke="#EFEFEF"
@@ -61,7 +67,7 @@ export function XaiWaterfallChart({
             <XAxis
               type="number"
               domain={[-domainLimit, domainLimit]}
-              tick={{ fill: "#646464", fontSize: 11 }}
+              tick={{ fill: "#646464", fontSize: isMobile ? 10 : 11 }}
               tickFormatter={(v: number) =>
                 v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2)
               }
@@ -71,8 +77,15 @@ export function XaiWaterfallChart({
             <YAxis
               type="category"
               dataKey="label"
-              width={158}
-              tick={{ fill: "#333333", fontSize: 11, fontWeight: 500 }}
+              width={isMobile ? 108 : 158}
+              tick={{
+                fill: "#333333",
+                fontSize: isMobile ? 10 : 11,
+                fontWeight: 500,
+              }}
+              tickFormatter={(v: string) =>
+                isMobile && v.length > 15 ? `${v.slice(0, 14)}…` : v
+              }
               axisLine={false}
               tickLine={false}
             />

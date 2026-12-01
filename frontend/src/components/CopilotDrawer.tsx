@@ -114,23 +114,25 @@ export function CopilotDrawer() {
       />
       <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#EAECEF] bg-[#FFFFFF] shadow-2xl">
         {/* Header */}
-        <div className="border-b border-[#EAECEF] px-5 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#FFE3B3] bg-[#FFF3E8] text-[#E85002]">
+        <div className="border-b border-[#EAECEF] px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#FFE3B3] bg-[#FFF3E8] text-[#E85002]">
                 <Bot className="h-4 w-4" />
               </div>
-              <div>
-                <h2 className="text-sm font-bold text-[#000000]">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold text-[#000000]">
                   AI Fraud Analyst Copilot
                 </h2>
                 <div className="tabular-mono mt-0.5 flex items-center gap-1.5 text-[10px] text-[#646464]">
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                       backendOnline ? "bg-[#10B981]" : "bg-[#E85002]"
                     }`}
                   />
-                  <span className="max-w-[230px] truncate">{providerBadge}</span>
+                  <span className="max-w-[165px] truncate sm:max-w-[230px]">
+                    {providerBadge}
+                  </span>
                 </div>
               </div>
             </div>
@@ -178,7 +180,7 @@ export function CopilotDrawer() {
         </div>
 
         {/* Starter Prompts */}
-        <div className="border-b border-[#EAECEF] bg-[#F9F9F9] px-5 py-3">
+        <div className="border-b border-[#EAECEF] bg-[#F9F9F9] px-4 py-2.5 sm:px-5 sm:py-3">
           <div className="mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-[#646464] uppercase">
             <Sparkles className="h-3 w-3 text-[#E85002]" />
             Judge Defense Prompts
@@ -199,7 +201,7 @@ export function CopilotDrawer() {
         </div>
 
         {/* Messages */}
-        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3.5 sm:px-5 sm:py-4">
           {copilotMessages.length === 0 ? (
             <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-4 text-xs leading-relaxed text-[#646464]">
               <p className="font-bold text-[#000000]">
@@ -227,7 +229,7 @@ export function CopilotDrawer() {
                 }`}
               >
                 <div
-                  className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 ${
+                  className={`max-w-[92%] break-words rounded-2xl px-3.5 py-2.5 ${
                     msg.role === "user"
                       ? "bg-[#141414] text-xs font-medium text-white shadow-sm"
                       : "border border-[#EAECEF] bg-[#F9F9F9] text-[#111111]"
@@ -266,7 +268,7 @@ export function CopilotDrawer() {
         {/* Input */}
         <form
           onSubmit={handleSubmit}
-          className="border-t border-[#EAECEF] bg-[#F9F9F9] p-4"
+          className="border-t border-[#EAECEF] bg-[#F9F9F9] p-3 sm:p-4"
         >
           <div className="flex items-center gap-2">
             <input
@@ -274,12 +276,12 @@ export function CopilotDrawer() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about F1, cutoff, or ZD00811..."
-              className="flex-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs text-[#111111] placeholder-[#A7A7A7] focus:border-[#E85002] focus:outline-none"
+              className="flex-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-[13px] text-[#111111] placeholder-[#A7A7A7] focus:border-[#E85002] focus:outline-none sm:py-2 sm:text-xs"
             />
             <button
               type="submit"
               disabled={!input.trim() || copilotLoading}
-              className="inline-flex h-9 items-center justify-center rounded-xl bg-[#E85002] px-3.5 text-white transition hover:bg-[#C10801] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl bg-[#E85002] px-3.5 text-white transition hover:bg-[#C10801] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
               aria-label="Send message"
             >
               <Send className="h-3.5 w-3.5" />

@@ -63,13 +63,17 @@ export function JudgeTourBar() {
   };
 
   return (
-    <div className="fixed right-4 bottom-4 left-4 z-40 mx-auto max-w-4xl lg:left-[272px]">
-      <div className="rounded-2xl border border-[#EAECEF] bg-[#FFFFFF] px-4 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
+    <div className="fixed right-3 bottom-3 left-3 z-40 mx-auto max-w-4xl sm:right-4 sm:bottom-4 sm:left-4 lg:left-[272px]">
+      <div className="rounded-2xl border border-[#EAECEF] bg-[#FFFFFF] px-3.5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:px-4 sm:py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-2.5 py-0.5 text-[11px] font-bold text-[#E85002]">
               <Compass className="h-3.5 w-3.5" />
-              60-Second Judge Tour
+              <span className="hidden sm:inline">60-Second Judge Tour</span>
+              <span className="sm:hidden">Judge Tour</span>
+            </span>
+            <span className="tabular-mono rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-bold text-[#333333] sm:hidden">
+              {activeIdx + 1} / {TOUR_STOPS.length}
             </span>
             <div className="hidden items-center gap-1 sm:flex">
               {TOUR_STOPS.map((stop, idx) => (
