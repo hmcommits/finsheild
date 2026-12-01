@@ -178,25 +178,25 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top Header Bar */}
         <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/95 backdrop-blur-md">
-          <div className="relative flex h-14 items-center justify-between px-4 sm:px-6 lg:justify-end">
+          <div className="relative flex h-16 items-center justify-between px-4 sm:px-6 lg:h-14 lg:justify-end">
             {/* Mobile Left: Menu Trigger */}
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="-ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
+              className="-ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
               aria-label="Open menu"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-6 w-6" />
             </button>
 
             {/* Mobile Center: Symmetrical Brand */}
             <Link
               href="/"
-              className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 lg:hidden"
+              className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2.5 lg:hidden"
             >
-              <BrandLogo size="sm" />
+              <BrandLogo size="md" />
               <span
-                className="text-[15px] tracking-wider text-[#000000]"
+                className="text-[17px] tracking-wider text-[#000000]"
                 style={{ fontFamily: "var(--font-righteous), sans-serif" }}
               >
                 FINSHEILD
@@ -229,11 +229,13 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => openCopilot()}
-                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] px-3 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:px-3.5"
+                aria-label="Open AI Copilot"
+                title="Open AI Copilot"
+                className="inline-flex h-10 w-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:h-9 sm:w-auto sm:px-3.5"
               >
-                <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
+                <Bot className="h-5 w-5 text-[#F88F22] sm:h-3.5 sm:w-3.5" />
                 <span className="hidden sm:inline">AI Copilot</span>
-                <span className="sm:hidden">Copilot</span>
+
               </button>
             </div>
           </div>
