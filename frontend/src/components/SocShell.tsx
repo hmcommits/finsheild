@@ -92,8 +92,20 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      {/* Model Signature Footer */}
-      <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 text-xs">
+      <div className="space-y-3">
+        {/* Mobile-only quick CSV export inside drawer */}
+        <a
+          href={getDownloadPredictionsUrl()}
+          download="predictions.csv"
+          onClick={() => setMobileNavOpen(false)}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E85002] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] lg:hidden"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Export predictions.csv
+        </a>
+
+        {/* Model Signature Footer */}
+        <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold tracking-wider text-[#646464] uppercase">
             Active Model
@@ -127,6 +139,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                 ? `${data.meta.flagged_count_active} / ${data.meta.test_rows.toLocaleString()}`
                 : "—"}
             </span>
+          </div>
           </div>
         </div>
       </div>
@@ -164,63 +177,59 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/90 px-4 py-2.5 backdrop-blur-md sm:px-6">
-          <div className="flex h-9 items-center justify-between gap-3 lg:justify-end">
-            {/* Mobile Brand */}
-            <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-              <button
-                type="button"
-                onClick={() => setMobileNavOpen(true)}
-                className="shrink-0 rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-1.5 text-[#111111]"
-                aria-label="Open menu"
-              >
-                <Menu className="h-4 w-4" />
-              </button>
+        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/95 backdrop-blur-md">
+          <div className="relative flex h-14 items-center justify-between px-4 sm:px-6 lg:justify-end">
+            {/* Mobile Left: Menu Trigger */}
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className="-ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
 
-              <Link
-                href="/"
-                className="flex min-w-0 items-center gap-2"
+            {/* Mobile Center: Symmetrical Brand */}
+            <Link
+              href="/"
+              className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 lg:hidden"
+            >
+              <BrandLogo size="sm" />
+              <span
+                className="text-[15px] tracking-wider text-[#000000]"
+                style={{ fontFamily: "var(--font-righteous), sans-serif" }}
               >
-                <BrandLogo size="sm" />
-                <span
-                  className="truncate text-sm tracking-wider text-[#000000]"
-                  style={{ fontFamily: "var(--font-righteous), sans-serif" }}
-                >
-                  FINSHEILD
-                </span>
-              </Link>
-            </div>
+                FINSHEILD
+              </span>
+            </Link>
 
-            {/* Right: Single-row compact controls */}
+            {/* Right Controls */}
             <div className="flex shrink-0 items-center gap-2">
-              {/* Show status indicator only if backend is unreachable */}
               {healthChecked && !backendOnline && (
                 <div
                   title="Backend API Offline — live sandbox & CSV scoring unavailable"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 py-1 text-[11px] font-semibold text-[#EA6113]"
+                  className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 text-[11px] font-semibold text-[#EA6113] sm:inline-flex"
                 >
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[#F88F22]" />
-                  <span className="hidden sm:inline">API Offline</span>
-                  <span className="sm:hidden">Offline</span>
+                  API Offline
                 </div>
               )}
 
-              {/* Export predictions.csv */}
+              {/* Export CSV on Tablet/Desktop (lives inside mobile drawer on phones) */}
               <a
                 href={getDownloadPredictionsUrl()}
                 download="predictions.csv"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85002] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801]"
+                className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:inline-flex"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Export CSV</span>
-                <span className="sm:hidden">CSV</span>
+                Export CSV
               </a>
 
               {/* Primary Action: AI Copilot */}
               <button
                 type="button"
                 onClick={() => openCopilot()}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000]"
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] px-3 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:px-3.5"
               >
                 <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
                 <span className="hidden sm:inline">AI Copilot</span>
@@ -228,6 +237,14 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
           </div>
+
+          {/* Mobile-only unobtrusive offline bar (only renders if API unreachable) */}
+          {healthChecked && !backendOnline && (
+            <div className="flex items-center justify-center gap-1.5 border-t border-[#FFE3B3] bg-[#FFF7EB] px-4 py-1 text-[11px] font-medium text-[#EA6113] sm:hidden">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F88F22]" />
+              Offline mode — static dashboard metrics active
+            </div>
+          )}
         </header>
 
         {/* Page Body */}

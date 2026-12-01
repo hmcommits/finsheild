@@ -69,7 +69,7 @@ export function FlipKpiCard({
       >
         {/* Front Face */}
         <div
-          className={`${cardSurface} relative h-full p-4 sm:p-5 ${
+          className={`${cardSurface} relative h-full min-h-[132px] p-4 sm:min-h-[140px] sm:p-5 ${
             flipped ? "pointer-events-none" : ""
           }`}
           style={{
@@ -87,7 +87,7 @@ export function FlipKpiCard({
             }}
             aria-label={`Explain ${backTitle}`}
             aria-expanded={flipped}
-            className={`absolute right-2.5 bottom-2 z-10 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:scale-110 focus:outline-none ${infoBtnTone}`}
+            className={`absolute right-1.5 bottom-1.5 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:scale-110 focus:outline-none ${infoBtnTone}`}
           >
             <Info className="h-3.5 w-3.5" />
           </button>

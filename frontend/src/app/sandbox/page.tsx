@@ -141,12 +141,12 @@ function SandboxWorkspace({
   const isFraud = prediction ? prediction.fraud === 1 : false;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
-            <FlaskConical className="h-5 w-5 text-[#E85002]" />
+            <FlaskConical className="h-5 w-5 shrink-0 text-[#E85002]" />
             Live Fraud Sandbox &amp; Counterfactual Flip Engine
           </h1>
           <p className="mt-1 text-xs text-[#646464] sm:text-sm">
@@ -173,9 +173,9 @@ function SandboxWorkspace({
       {/* Offline Banner */}
       {(predictError || !backendOnline) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FFE3B3] bg-[#FFF7EB] px-4 py-3 text-xs text-[#EA6113]">
-          <div className="flex items-center gap-2">
-            <WifiOff className="h-4 w-4 shrink-0 text-[#E85002]" />
-            <span>
+          <div className="flex min-w-0 items-start gap-2 sm:items-center">
+            <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-[#E85002] sm:mt-0" />
+            <span className="min-w-0 break-words">
               <strong>Live FastAPI Offline:</strong>{" "}
               {predictError ||
                 "Start the backend (`python -m uvicorn backend.server:app --port 8000`) to score custom perturbations and compute counterfactual flips."}
@@ -185,9 +185,9 @@ function SandboxWorkspace({
       )}
 
       {/* Main 2-Column Split */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-12">
         {/* Left Panel: Presets & 13 Interactive Inputs */}
-        <div className="space-y-5 xl:col-span-6">
+        <div className="min-w-0 space-y-4 sm:space-y-5 xl:col-span-6">
           {/* Presets */}
           <div className="soc-card p-4">
             <div className="mb-3 flex items-center justify-between">
@@ -364,7 +364,7 @@ function SandboxWorkspace({
               <h2 className="mb-3 text-xs font-bold tracking-wider text-[#E85002] uppercase">
                 Timing, Channel &amp; Device
               </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4">
                 <div>
                   <div className="mb-1 flex justify-between text-xs">
                     <label htmlFor="sb-hour" className="font-medium text-[#333333]">
@@ -666,7 +666,7 @@ function SandboxWorkspace({
         </div>
 
         {/* Right Panel: Live Prediction, Waterfall & Counterfactual Engine */}
-        <div className="space-y-5 xl:col-span-6">
+        <div className="min-w-0 space-y-4 sm:space-y-5 xl:col-span-6">
           {/* Verdict & Gauge */}
           <div className="soc-card p-4 sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">

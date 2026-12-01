@@ -121,7 +121,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Page Title */}
       <div>
         <h1 className="text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
@@ -138,8 +138,9 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
       </div>
 
       {/* 4 Hero KPI Cards */}
-      <section className="relative z-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <section className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {/* Hero Card 1: Branding Gradient */}
+        <div className="col-span-2 xl:col-span-1">
         <FlipKpiCard
           variant="brand"
           backTitle="What is OOF F1?"
@@ -166,24 +167,29 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             )}
           </div>
         </FlipKpiCard>
+        </div>
 
         <FlipKpiCard
           backTitle="What is OOF Recall?"
           backDescription="The share of all actual fraud transactions that the ensemble successfully caught at the chosen threshold."
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#646464]">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate text-xs font-semibold text-[#646464]">
               OOF Recall
             </span>
-            <span className="rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 py-0.5 text-[10px] font-bold text-[#EA6113]">
-              Tie-Breaker #1
+            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2 py-0.5 text-[10px] font-bold text-[#EA6113] sm:px-2.5">
+              <span className="sm:hidden">#1</span>
+              <span className="hidden sm:inline">Tie-Breaker #1</span>
             </span>
           </div>
           <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#000000] sm:mt-3 sm:text-3xl">
             {fmtPct(oof.recall)}
           </div>
-          <div className="mt-2 text-xs text-[#646464]">
-            Captures {(oof.recall * 100).toFixed(1)}% of frauds at{" "}
+          <div className="mt-2 text-[11px] text-[#646464] sm:text-xs">
+            <span className="hidden sm:inline">
+              Captures {(oof.recall * 100).toFixed(1)}% of frauds at{" "}
+            </span>
+            <span className="sm:hidden">Cutoff </span>
             <span className="tabular-mono font-semibold text-[#111111]">
               THR {meta.chosen_threshold.toFixed(3)}
             </span>
@@ -194,22 +200,27 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           backTitle="What is OOF Precision?"
           backDescription="Out of all transactions flagged as fraud, the percentage that were truly fraudulent rather than false alarms."
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#646464]">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate text-xs font-semibold text-[#646464]">
               OOF Precision
             </span>
-            <span className="rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-[10px] font-bold text-[#333333]">
-              Tie-Breaker #2
+            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-bold text-[#333333] sm:px-2.5">
+              <span className="sm:hidden">#2</span>
+              <span className="hidden sm:inline">Tie-Breaker #2</span>
             </span>
           </div>
           <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#000000] sm:mt-3 sm:text-3xl">
             {fmtPct(oof.precision)}
           </div>
-          <div className="tabular-mono mt-2 text-xs text-[#646464]">
-            ROC-AUC {oof.roc_auc.toFixed(4)} • PR-AUC {oof.pr_auc.toFixed(4)}
+          <div className="tabular-mono mt-2 text-[11px] text-[#646464] sm:text-xs">
+            <span className="sm:hidden">AUC {oof.roc_auc.toFixed(3)}</span>
+            <span className="hidden sm:inline">
+              ROC-AUC {oof.roc_auc.toFixed(4)} • PR-AUC {oof.pr_auc.toFixed(4)}
+            </span>
           </div>
         </FlipKpiCard>
 
+        <div className="col-span-2 xl:col-span-1">
         <FlipKpiCard
           backTitle="What is Final Test Output?"
           backDescription="Total transactions flagged as fraud out of 2,000 test rows using the calibrated Top-K / probability cutoff."
@@ -235,13 +246,17 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             {(meta.rule_agreement * 100).toFixed(1)}% agree)
           </div>
         </FlipKpiCard>
+        </div>
       </section>
 
       {/* Interactive 6-Node ML Pipeline Flow Strip */}
       <section className="soc-card p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xs font-bold tracking-wider text-[#646464] uppercase">
-            End-to-End ML Pipeline Architecture (Click Any Stage to Inspect)
+            ML Pipeline Architecture{" "}
+            <span className="hidden font-semibold text-[#A7A7A7] sm:inline">
+              (Click Any Stage to Inspect)
+            </span>
           </h2>
           <span className="tabular-mono text-[11px] font-semibold text-[#E85002]">
             Brier {oof.brier_score.toFixed(4)} • Adversarial AUC{" "}
@@ -285,7 +300,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
       </section>
 
       {/* Histogram + Contract Audit */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
         <div className="soc-card p-4 sm:p-5 lg:col-span-2">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -438,13 +453,13 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                   {tx.triggers.slice(0, 2).map((trig) => (
                     <span
                       key={trig}
-                      className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-semibold text-[#C10801]"
+                      className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-semibold text-[#C10801]"
                     >
                       {trig}
                     </span>
                   ))}
                 </div>
-                <span className="shrink-0 text-[11px] font-bold text-[#E85002]">
+                <span className="shrink-0 whitespace-nowrap text-[11px] font-bold text-[#E85002]">
                   Inspect XAI →
                 </span>
               </div>

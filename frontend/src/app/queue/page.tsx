@@ -104,7 +104,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Header */}
       <div>
         <h1 className="text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">

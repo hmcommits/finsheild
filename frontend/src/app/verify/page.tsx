@@ -166,7 +166,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
     : [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header */}
       <div>
         <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
@@ -207,13 +207,13 @@ function VerifyContent({ data }: { data: DashboardData }) {
       {result && activeEntry && (
         <div className="space-y-6">
           {/* Summary KPIs + Download */}
-          <div className="soc-card flex flex-wrap items-center justify-between gap-4 p-5">
-            <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="soc-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
+            <div className="grid w-full flex-1 grid-cols-2 gap-3 sm:w-auto sm:grid-cols-4 sm:gap-4">
               <div>
                 <div className="text-[11px] font-semibold text-[#646464] uppercase">
                   Rows Scored
                 </div>
-                <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#000000]">
+                <div className="tabular-mono mt-1 text-xl font-extrabold text-[#000000] sm:text-2xl">
                   {result.summary.rows_scored.toLocaleString()}
                 </div>
               </div>
@@ -221,7 +221,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
                 <div className="text-[11px] font-semibold text-[#646464] uppercase">
                   Flagged Frauds
                 </div>
-                <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#C10801]">
+                <div className="tabular-mono mt-1 text-xl font-extrabold text-[#C10801] sm:text-2xl">
                   {result.summary.flagged_count.toLocaleString()}
                 </div>
               </div>
@@ -229,7 +229,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
                 <div className="text-[11px] font-semibold text-[#646464] uppercase">
                   Flag Rate
                 </div>
-                <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#E85002]">
+                <div className="tabular-mono mt-1 text-xl font-extrabold text-[#E85002] sm:text-2xl">
                   {fmtPct(result.summary.flagged_rate)}
                 </div>
               </div>

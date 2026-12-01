@@ -118,7 +118,7 @@ export function XaiForensicDrawer({
       <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[#EAECEF] bg-[#FFFFFF] shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#EAECEF] px-4 py-3.5 sm:items-center sm:px-6 sm:py-4">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
             <span className="tabular-mono text-lg font-extrabold text-[#000000]">
               {transaction.transaction_id}
             </span>
@@ -140,7 +140,7 @@ export function XaiForensicDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-1.5 text-[#646464] transition hover:bg-[#F3F4F6] hover:text-[#000000]"
+            className="shrink-0 rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-1.5 text-[#646464] transition hover:bg-[#F3F4F6] hover:text-[#000000]"
             aria-label="Close drawer"
           >
             <X className="h-4 w-4" />
@@ -271,15 +271,15 @@ export function XaiForensicDrawer({
             <h3 className="mb-3 text-xs font-bold tracking-wider text-[#646464] uppercase">
               Raw Transaction Features
             </h3>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
               {telemetryRows.map((row) => (
                 <div
                   key={row.label}
-                  className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] px-3 py-2"
+                  className="min-w-0 rounded-xl border border-[#EAECEF] bg-[#F9F9F9] px-2.5 py-2 sm:px-3"
                 >
                   <div className="text-[11px] text-[#646464]">{row.label}</div>
                   <div
-                    className={`tabular-mono mt-0.5 text-xs font-bold ${
+                    className={`tabular-mono mt-0.5 truncate text-xs font-bold ${
                       row.value === "Missing"
                         ? "text-[#EA6113]"
                         : "text-[#111111]"

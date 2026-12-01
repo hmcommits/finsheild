@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useId } from "react";
 
 interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
@@ -13,6 +15,9 @@ const SIZE_MAP = {
 
 export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
   const px = SIZE_MAP[size];
+  const uid = useId().replace(/:/g, "");
+  const bgGradId = `finsheild-bg-${uid}`;
+  const accentGradId = `finsheild-accent-${uid}`;
 
   return (
     <svg
@@ -26,7 +31,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
     >
       <defs>
         <linearGradient
-          id="finsheild-bg-grad"
+          id={bgGradId}
           x1="4"
           y1="2"
           x2="38"
@@ -38,7 +43,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
           <stop offset="100%" stopColor="#C10801" />
         </linearGradient>
         <linearGradient
-          id="finsheild-accent-grad"
+          id={accentGradId}
           x1="11"
           y1="12"
           x2="29"
@@ -51,7 +56,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
       </defs>
 
       {/* Rounded squircle badge */}
-      <rect width="40" height="40" rx="11" fill="url(#finsheild-bg-grad)" />
+      <rect width="40" height="40" rx="11" fill={`url(#${bgGradId})`} />
       <rect
         x="0.75"
         y="0.75"
@@ -66,7 +71,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
       <path
         d="M20 7.5L30.5 11.6V19.7C30.5 26.2 26.05 31.35 20 33.2C13.95 31.35 9.5 26.2 9.5 19.7V11.6L20 7.5Z"
         fill="rgba(255,255,255,0.16)"
-        stroke="url(#finsheild-accent-grad)"
+        stroke={`url(#${accentGradId})`}
         strokeWidth="2"
         strokeLinejoin="round"
       />
