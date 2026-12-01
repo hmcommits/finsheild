@@ -252,33 +252,37 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             {meta.adversarial_auc.toFixed(4)}
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:flex lg:items-stretch lg:gap-1.5">
           {pipelineNodes.map((node, idx) => {
             const Icon = node.icon;
             return (
-              <Link
-                key={node.step}
-                href={node.href}
-                className="group relative flex flex-col justify-between rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 transition hover:border-[#F88F22] hover:bg-[#FFF3E8]/60"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="tabular-mono text-[10px] font-extrabold text-[#E85002]">
-                    {node.step}
-                  </span>
-                  <Icon className="h-4 w-4 text-[#737373] transition group-hover:text-[#E85002]" />
-                </div>
-                <div className="mt-2">
-                  <div className="text-xs font-bold text-[#111111] group-hover:text-[#C10801]">
-                    {node.title}
+              <React.Fragment key={node.step}>
+                <Link
+                  href={node.href}
+                  className="group flex flex-col justify-start rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 transition hover:border-[#F88F22] hover:bg-[#FFF3E8]/60 lg:min-w-0 lg:flex-1"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="tabular-mono text-[10px] font-extrabold text-[#E85002]">
+                      {node.step}
+                    </span>
+                    <Icon className="h-4 w-4 text-[#737373] transition group-hover:text-[#E85002]" />
                   </div>
-                  <div className="tabular-mono mt-0.5 text-[11px] text-[#646464]">
-                    {node.sub}
+                  <div className="mt-3">
+                    <div className="text-xs font-bold leading-snug text-[#111111] group-hover:text-[#C10801]">
+                      {node.title}
+                    </div>
+                    <div className="tabular-mono mt-1 text-[11px] leading-snug text-[#646464]">
+                      {node.sub}
+                    </div>
                   </div>
-                </div>
+                </Link>
                 {idx < pipelineNodes.length - 1 && (
-                  <ChevronRight className="absolute top-1/2 -right-2 hidden h-4 w-4 -translate-y-1/2 text-[#A7A7A7] lg:block" />
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="hidden h-3.5 w-3.5 shrink-0 self-center text-[#A7A7A7] lg:block"
+                  />
                 )}
-              </Link>
+              </React.Fragment>
             );
           })}
         </div>
