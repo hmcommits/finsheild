@@ -169,7 +169,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                 key={pill.key}
                 type="button"
                 onClick={() => handleFilterChange(pill.key)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
                   active
                     ? "border-[#000000] bg-[#000000] text-white"
                     : "border-[#EAECEF] bg-[#F9F9F9] text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
@@ -232,11 +232,11 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                       </span>
                     </div>
                     {isFraud ? (
-                      <span className="tabular-mono rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                      <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
                         FRAUD (1)
                       </span>
                     ) : (
-                      <span className="tabular-mono rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                      <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
                         SAFE (0)
                       </span>
                     )}
@@ -257,18 +257,18 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                   </div>
 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                    <div className="tabular-mono flex items-center gap-1 text-[10px]">
-                      <span className="rounded-md border border-[#FFE3B3] bg-[#FFF3E8] px-1.5 py-0.5 font-semibold text-[#C10801]">
+                    <div className="tabular-mono flex flex-wrap items-center gap-1 text-[10px]">
+                      <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#FFE3B3] bg-[#FFF3E8] px-1.5 py-0.5 font-semibold text-[#C10801]">
                         X {fmtPct(tx.p_xgb, 0)}
                       </span>
-                      <span className="rounded-md border border-[#EAECEF] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
+                      <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#EAECEF] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
                         C {fmtPct(tx.p_cat, 0)}
                       </span>
-                      <span className="rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#15803D]">
+                      <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#15803D]">
                         E {fmtPct(tx.p_et, 0)}
                       </span>
                       {tx.model_gap > 0.1 && (
-                        <span className="rounded-md border border-[#FFE3B3] bg-[#FFF7EB] px-1 py-0.5 font-bold text-[#EA6113]">
+                        <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#FFE3B3] bg-[#FFF7EB] px-1 py-0.5 font-bold text-[#EA6113]">
                           Δ{fmtPct(tx.model_gap, 0)}
                         </span>
                       )}
@@ -285,7 +285,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                       {tx.triggers.slice(0, 3).map((trig) => (
                         <span
                           key={trig}
-                          className="rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                         >
                           {trig}
                         </span>
@@ -302,15 +302,15 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F9F9F9]">
-              <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider text-[#646464] uppercase">
-                <th className="py-3 pr-3 pl-4">Rank</th>
-                <th className="px-3 py-3">Transaction ID</th>
-                <th className="px-3 py-3">Blended Risk %</th>
-                <th className="px-3 py-3">XGB / Cat / ET</th>
-                <th className="px-3 py-3">Verdict</th>
-                <th className="px-3 py-3">Amount (× Avg)</th>
-                <th className="px-3 py-3">Hour</th>
-                <th className="py-3 pr-4 pl-3">Triggers</th>
+              <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
+                <th className="py-3 pr-2 pl-4">Rank</th>
+                <th className="px-2.5 py-3">Tx ID</th>
+                <th className="px-2.5 py-3">Risk %</th>
+                <th className="px-2.5 py-3">XGB / Cat / ET</th>
+                <th className="px-2.5 py-3">Verdict</th>
+                <th className="px-2.5 py-3">Amount</th>
+                <th className="px-2.5 py-3">Hour</th>
+                <th className="py-3 pr-4 pl-2.5">Triggers</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EAECEF]">
@@ -346,15 +346,15 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                       onClick={() => setSelectedTx(tx)}
                       className="cursor-pointer transition hover:bg-[#F5F5F7]"
                     >
-                      <td className="tabular-mono py-2.5 pr-3 pl-4 font-semibold text-[#646464]">
+                      <td className="tabular-mono py-2.5 pr-3 pl-4 whitespace-nowrap font-semibold text-[#646464]">
                         #{tx.rank}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 font-bold text-[#000000]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap font-bold text-[#000000]">
                         {tx.transaction_id}
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <div className="h-2 w-20 overflow-hidden rounded-full bg-[#EFEFEF]">
+                          <div className="h-2 w-20 shrink-0 overflow-hidden rounded-full bg-[#EFEFEF]">
                             <div
                               className={`h-full rounded-full ${barColor}`}
                               style={{
@@ -367,39 +367,39 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                           </span>
                         </div>
                       </td>
-                      <td className="px-3 py-2.5">
-                        <div className="tabular-mono flex items-center gap-1 text-[11px]">
-                          <span className="rounded-md border border-[#FFE3B3] bg-[#FFF3E8] px-1.5 py-0.5 font-semibold text-[#C10801]">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
+                        <div className="tabular-mono flex items-center gap-1 whitespace-nowrap text-[11px]">
+                          <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#FFE3B3] bg-[#FFF3E8] px-1.5 py-0.5 font-semibold text-[#C10801]">
                             X {fmtPct(tx.p_xgb, 0)}
                           </span>
-                          <span className="rounded-md border border-[#EAECEF] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
+                          <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#EAECEF] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
                             C {fmtPct(tx.p_cat, 0)}
                           </span>
-                          <span className="rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#15803D]">
+                          <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#15803D]">
                             E {fmtPct(tx.p_et, 0)}
                           </span>
                           {tx.model_gap > 0.1 && (
                             <span
                               title={`Model spread ${fmtPct(tx.model_gap)}`}
-                              className="rounded-md border border-[#FFE3B3] bg-[#FFF7EB] px-1 py-0.5 text-[10px] font-bold text-[#EA6113]"
+                              className="inline-flex items-center whitespace-nowrap rounded-md border border-[#FFE3B3] bg-[#FFF7EB] px-1.5 py-0.5 text-[10px] font-bold text-[#EA6113]"
                             >
                               Δ{fmtPct(tx.model_gap, 0)}
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {isFraud ? (
-                          <span className="tabular-mono rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                          <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
                             FRAUD (1)
                           </span>
                         ) : (
-                          <span className="tabular-mono rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                          <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
                             SAFE (0)
                           </span>
                         )}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 font-medium text-[#111111]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap font-medium text-[#111111]">
                         {fmtCurrency(tx.amount)}
                         {tx.amt_ratio !== null && (
                           <span className="ml-1 text-[10px] text-[#646464]">
@@ -407,7 +407,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                           </span>
                         )}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 text-[#646464]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap text-[#646464]">
                         {fmtHour(tx.transaction_hour)}
                       </td>
                       <td className="py-2.5 pr-4 pl-3">
@@ -418,7 +418,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                             tx.triggers.slice(0, 3).map((trig) => (
                               <span
                                 key={trig}
-                                className="rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                                className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                               >
                                 {trig}
                               </span>

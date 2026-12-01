@@ -122,16 +122,16 @@ export function XaiForensicDrawer({
             <span className="tabular-mono text-lg font-extrabold text-[#000000]">
               {transaction.transaction_id}
             </span>
-            <span className="tabular-mono rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-xs font-semibold text-[#333333]">
+            <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-xs font-semibold text-[#333333]">
               Rank #{transaction.rank} of 2,000
             </span>
             {isFraud ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-3 py-0.5 text-xs font-bold text-[#C10801]">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-3 py-0.5 text-xs font-bold text-[#C10801]">
                 <ShieldAlert className="h-3.5 w-3.5" />
                 FLAGGED: FRAUD (1)
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3 py-0.5 text-xs font-bold text-[#15803D]">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3 py-0.5 text-xs font-bold text-[#15803D]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 CLEARED: SAFE (0)
               </span>
@@ -239,7 +239,7 @@ export function XaiForensicDrawer({
                 {transaction.triggers.map((trig) => (
                   <span
                     key={trig}
-                    className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#C10801]"
+                    className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#C10801]"
                   >
                     {trig}
                   </span>

@@ -96,7 +96,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             Threshold Lab, Model Showdown &amp; Data Forensics
           </h1>
           <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-            Judge defense evidence computed directly from OOF validation and{" "}
+            Out-of-fold validation evidence computed directly from training and{" "}
             <span className="tabular-mono font-mono font-semibold text-[#111111]">
               train.csv
             </span>{" "}
@@ -131,7 +131,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(0.5)}
-              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
+              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 isTrap
                   ? "border-[#C10801] bg-[#C10801] text-white"
                   : "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801] hover:bg-[#FFE3D8]"
@@ -142,7 +142,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(meta.chosen_threshold)}
-              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
+              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 isOptimal
                   ? "border-[#E85002] bg-[#E85002] text-white shadow-xs"
                   : "border-[#FFE3B3] bg-[#FFF3E8] text-[#E85002] hover:bg-[#FFE3B3]"
@@ -164,12 +164,12 @@ function DefenseContent({ data }: { data: DashboardData }) {
                 {activePoint.thr.toFixed(3)}
               </span>
               {isOptimal && (
-                <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
                   Smoothed OOF Peak
                 </span>
               )}
               {isTrap && (
-                <span className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
                   0.50 Collapse Zone
                 </span>
               )}
@@ -815,7 +815,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
               </p>
             </div>
             {hoveredCell && (
-              <div className="tabular-mono rounded-full border border-[#2A2A2A] bg-[#141414] px-3.5 py-1.5 text-xs text-white shadow-md">
+              <div className="tabular-mono inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#2A2A2A] bg-[#141414] px-3.5 py-1.5 text-xs text-white shadow-md">
                 Loc {hoveredCell.loc_bin} × Merch {hoveredCell.merch_bin}:{" "}
                 <strong className="text-[#F88F22]">
                   {hoveredCell.fraud_rate}%

@@ -124,7 +124,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
             <span className="tabular-mono font-mono font-semibold text-[#111111]">
               test.csv
             </span>{" "}
-            or any judge CSV to{" "}
+            or any transaction CSV to{" "}
             <span className="tabular-mono font-mono font-semibold text-[#E85002]">
               POST /api/score-csv
             </span>{" "}
@@ -289,11 +289,11 @@ function VerifyContent({ data }: { data: DashboardData }) {
                       </span>
                     </div>
                     {row.fraud === 1 ? (
-                      <span className="tabular-mono rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                      <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
                         FRAUD (1) • {fmtPct(row.p_blend)}
                       </span>
                     ) : (
-                      <span className="tabular-mono rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                      <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
                         SAFE (0) • {fmtPct(row.p_blend)}
                       </span>
                     )}
@@ -312,7 +312,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
                       {row.triggers.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                         >
                           {t}
                         </span>
@@ -326,7 +326,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#F9F9F9]">
-                  <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider text-[#646464] uppercase">
+                  <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
                     <th className="py-2.5 pr-3 pl-4">Rank</th>
                     <th className="px-3 py-2.5">Tx ID</th>
                     <th className="px-3 py-2.5">Blended Risk</th>
@@ -340,34 +340,34 @@ function VerifyContent({ data }: { data: DashboardData }) {
                 <tbody className="divide-y divide-[#EAECEF]">
                   {result.preview_rows.map((row) => (
                     <tr key={row.transaction_id} className="hover:bg-[#F5F5F7]">
-                      <td className="tabular-mono py-2.5 pr-3 pl-4 text-[#646464]">
+                      <td className="tabular-mono py-2.5 pr-3 pl-4 whitespace-nowrap text-[#646464]">
                         #{row.rank}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 font-bold text-[#000000]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap font-bold text-[#000000]">
                         {row.transaction_id}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 font-bold text-[#111111]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap font-bold text-[#111111]">
                         {fmtPct(row.p_blend)}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 text-[#646464]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap text-[#646464]">
                         {fmtPct(row.p_xgb, 0)} / {fmtPct(row.p_cat, 0)} /{" "}
                         {fmtPct(row.p_et, 0)}
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {row.fraud === 1 ? (
-                          <span className="tabular-mono rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                          <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
                             FRAUD (1)
                           </span>
                         ) : (
-                          <span className="tabular-mono rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                          <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
                             SAFE (0)
                           </span>
                         )}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 font-medium text-[#111111]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap font-medium text-[#111111]">
                         {fmtCurrency(row.amount)}
                       </td>
-                      <td className="tabular-mono px-3 py-2.5 text-[#646464]">
+                      <td className="tabular-mono px-3 py-2.5 whitespace-nowrap text-[#646464]">
                         {fmtHour(row.transaction_hour)}
                       </td>
                       <td className="py-2.5 pr-4 pl-3">
@@ -375,7 +375,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
                           {row.triggers.slice(0, 3).map((t) => (
                             <span
                               key={t}
-                              className="rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                              className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                             >
                               {t}
                             </span>

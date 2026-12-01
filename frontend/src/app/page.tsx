@@ -326,12 +326,12 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
         {/* Submission Contract Audit */}
         <div className="soc-card flex flex-col justify-between p-4 sm:p-5">
           <div>
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-[#000000]">
                 Submission Contract Audit
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
-                <Activity className="h-3 w-3" />
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                <Activity className="h-3 w-3 shrink-0" />
                 6/6 Verified
               </span>
             </div>
@@ -340,7 +340,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               {checkRows.map((chk) => (
                 <li
                   key={chk.key}
-                  className="flex items-center justify-between rounded-xl border border-[#EAECEF] bg-[#F9F9F9] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2.5 rounded-xl border border-[#EAECEF] bg-[#F9F9F9] px-3 py-2 text-xs"
                 >
                   <span className="font-medium text-[#333333]">{chk.label}</span>
                   <CheckCircle2
@@ -395,7 +395,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           </div>
           <Link
             href="/queue"
-            className="text-xs font-semibold text-[#E85002] hover:text-[#C10801]"
+            className="inline-flex shrink-0 items-center whitespace-nowrap text-xs font-semibold text-[#E85002] hover:text-[#C10801]"
           >
             View All {meta.test_rows.toLocaleString()} Rows →
           </Link>
@@ -466,7 +466,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#EAECEF] bg-[#F9F9F9] text-[11px] font-bold tracking-wider text-[#646464] uppercase">
+              <tr className="border-b border-[#EAECEF] bg-[#F9F9F9] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
                 <th className="py-2.5 pr-3 pl-3">Rank</th>
                 <th className="px-3 py-2.5">Tx ID</th>
                 <th className="px-3 py-2.5">Blended Risk</th>
@@ -474,7 +474,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                 <th className="px-3 py-2.5">Amount</th>
                 <th className="px-3 py-2.5">Hour</th>
                 <th className="px-3 py-2.5">Primary Triggers</th>
-                <th className="pr-3 pl-3 py-2.5 text-right">Action</th>
+                <th className="py-2.5 pr-3 pl-3 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EAECEF]">
@@ -484,15 +484,15 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                   onClick={() => setSelectedTx(tx)}
                   className="cursor-pointer transition hover:bg-[#F5F5F7]"
                 >
-                  <td className="tabular-mono py-3 pr-3 pl-3 font-semibold text-[#646464]">
+                  <td className="tabular-mono py-3 pr-3 pl-3 whitespace-nowrap font-semibold text-[#646464]">
                     #{tx.rank}
                   </td>
-                  <td className="tabular-mono px-3 py-3 font-bold text-[#000000]">
+                  <td className="tabular-mono px-3 py-3 whitespace-nowrap font-bold text-[#000000]">
                     {tx.transaction_id}
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="px-3 py-3 whitespace-nowrap">
                     <div className="flex items-center gap-2">
-                      <div className="h-2 w-20 overflow-hidden rounded-full bg-[#EFEFEF]">
+                      <div className="h-2 w-20 shrink-0 overflow-hidden rounded-full bg-[#EFEFEF]">
                         <div
                           className="sunset-gradient h-full rounded-full"
                           style={{ width: `${Math.min(100, tx.p_blend * 100)}%` }}
@@ -503,7 +503,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                       </span>
                     </div>
                   </td>
-                  <td className="tabular-mono px-3 py-3 text-[#333333]">
+                  <td className="tabular-mono px-3 py-3 whitespace-nowrap text-[#333333]">
                     <span className="font-semibold text-[#E85002]">
                       {fmtPct(tx.p_xgb, 0)}
                     </span>
@@ -516,7 +516,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                       {fmtPct(tx.p_et, 0)}
                     </span>
                   </td>
-                  <td className="tabular-mono px-3 py-3 font-medium text-[#111111]">
+                  <td className="tabular-mono px-3 py-3 whitespace-nowrap font-medium text-[#111111]">
                     {fmtCurrency(tx.amount)}
                     {tx.amt_ratio !== null && (
                       <span className="ml-1.5 text-[10px] font-semibold text-[#EA6113]">
@@ -524,7 +524,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                       </span>
                     )}
                   </td>
-                  <td className="tabular-mono px-3 py-3 text-[#646464]">
+                  <td className="tabular-mono px-3 py-3 whitespace-nowrap text-[#646464]">
                     {fmtHour(tx.transaction_hour)}
                   </td>
                   <td className="px-3 py-3">
@@ -532,15 +532,15 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                       {tx.triggers.slice(0, 3).map((trig) => (
                         <span
                           key={trig}
-                          className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-semibold text-[#C10801]"
+                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-semibold text-[#C10801]"
                         >
                           {trig}
                         </span>
                       ))}
                     </div>
                   </td>
-                  <td className="pr-3 pl-3 py-3 text-right">
-                    <span className="text-[11px] font-bold text-[#E85002]">
+                  <td className="py-3 pr-3 pl-3 text-right whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-[#E85002]">
                       Inspect XAI →
                     </span>
                   </td>
