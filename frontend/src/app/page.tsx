@@ -15,6 +15,7 @@ import {
   ShieldAlert,
   Target,
 } from "lucide-react";
+import { CardInfoHint } from "@/components/CardInfoHint";
 import { DataGuard } from "@/components/DataGuard";
 import { RiskHistogramChart } from "@/components/RiskHistogramChart";
 import { XaiForensicDrawer } from "@/components/XaiForensicDrawer";
@@ -149,7 +150,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
       {/* 4 Hero KPI Cards */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {/* Hero Card 1: Branding Gradient */}
-        <div className="brand-gradient-card rounded-2xl p-4 text-white sm:p-5">
+        <div className="brand-gradient-card relative rounded-2xl p-4 text-white sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-white/85">
               Primary Metric — OOF F1
@@ -170,9 +171,13 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               <span>Smoothed OOF Peak @ {meta.chosen_threshold.toFixed(3)}</span>
             )}
           </div>
+          <CardInfoHint
+            variant="light"
+            text="Balances fraud catches and false alarms into one score; higher is better."
+          />
         </div>
 
-        <div className="soc-card p-4 sm:p-5">
+        <div className="soc-card relative p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#646464]">
               OOF Recall
@@ -190,9 +195,10 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               THR {meta.chosen_threshold.toFixed(3)}
             </span>
           </div>
+          <CardInfoHint text="Percentage of all actual frauds successfully caught by the model." />
         </div>
 
-        <div className="soc-card p-4 sm:p-5">
+        <div className="soc-card relative p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#646464]">
               OOF Precision
@@ -204,12 +210,13 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#000000] sm:mt-3 sm:text-3xl">
             {fmtPct(oof.precision)}
           </div>
-          <div className="tabular-mono mt-2 text-xs text-[#646464]">
+          <div className="tabular-mono mt-2 pr-6 text-xs text-[#646464]">
             ROC-AUC {oof.roc_auc.toFixed(4)} • PR-AUC {oof.pr_auc.toFixed(4)}
           </div>
+          <CardInfoHint text="Percentage of flagged alerts that turned out to be real fraud." />
         </div>
 
-        <div className="soc-card p-4 sm:p-5">
+        <div className="soc-card relative p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#646464]">
               Final Test Output
@@ -225,11 +232,12 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               / {meta.test_rows.toLocaleString()}
             </span>
           </div>
-          <div className="tabular-mono mt-2 text-[11px] text-[#646464]">
+          <div className="tabular-mono mt-2 pr-6 text-[11px] text-[#646464]">
             {(meta.flagged_rate_active * 100).toFixed(1)}% active • Top-K{" "}
             {meta.flagged_count_topk} / Prob {meta.flagged_count_prob} (
             {(meta.rule_agreement * 100).toFixed(1)}% agree)
           </div>
+          <CardInfoHint text="Total transactions flagged as fraud out of 2,000 test rows." />
         </div>
       </section>
 
