@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
-  ArrowRight,
   CheckCircle2,
   ChevronRight,
   Cpu,
@@ -124,27 +123,18 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
   return (
     <div className="space-y-6">
       {/* Page Title */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
-            Command Center &amp; Submission Proof
-          </h1>
-          <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-            Real out-of-fold validation metrics, test probability distribution,
-            and active{" "}
-            <span className="tabular-mono font-semibold text-[#E85002]">
-              {meta.source_predictions_mode}
-            </span>{" "}
-            contract verification.
-          </p>
-        </div>
-        <Link
-          href="/queue"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#EAECEF] bg-white px-4 py-2 text-xs font-semibold text-[#111111] shadow-xs transition hover:border-[#E85002] hover:text-[#E85002]"
-        >
-          Open 2,000-Row Audit Queue
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+      <div>
+        <h1 className="text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
+          Command Center &amp; Submission Proof
+        </h1>
+        <p className="mt-1 text-xs text-[#646464] sm:text-sm">
+          Real out-of-fold validation metrics, test probability distribution,
+          and active{" "}
+          <span className="tabular-mono font-semibold text-[#E85002]">
+            {meta.source_predictions_mode}
+          </span>{" "}
+          contract verification.
+        </p>
       </div>
 
       {/* 4 Hero KPI Cards */}

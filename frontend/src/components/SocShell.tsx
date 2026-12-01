@@ -30,7 +30,7 @@ const NAV_ITEMS = [
 export function SocShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { data, health, backendOnline, openCopilot } = useSoc();
+  const { data, backendOnline, healthChecked, openCopilot } = useSoc();
 
   const activeNav = (
     <div className="flex h-full flex-col justify-between p-4">
@@ -193,31 +193,17 @@ export function SocShell({ children }: { children: React.ReactNode }) {
 
             {/* Right: Single-row compact controls */}
             <div className="flex shrink-0 items-center gap-2">
-              {/* Compact API Health Indicator */}
-              <div
-                title={
-                  backendOnline
-                    ? `API Online • ${health?.ensemble_label || "Ensemble"} • Copilot: ${health?.llm_model || "ready"}`
-                    : "API Offline — using static dashboard artifacts"
-                }
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                  backendOnline
-                    ? "border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
-                    : "border-[#FFE3B3] bg-[#FFF7EB] text-[#EA6113]"
-                }`}
-              >
-                <span
-                  className={`h-2 w-2 shrink-0 rounded-full ${
-                    backendOnline ? "bg-[#10B981]" : "bg-[#F88F22]"
-                  }`}
-                />
-                <span className="hidden sm:inline">
-                  {backendOnline ? "API Live" : "API Offline"}
-                </span>
-                <span className="sm:hidden">
-                  {backendOnline ? "Live" : "Offline"}
-                </span>
-              </div>
+              {/* Show status indicator only if backend is unreachable */}
+              {healthChecked && !backendOnline && (
+                <div
+                  title="Backend API Offline — live sandbox & CSV scoring unavailable"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 py-1 text-[11px] font-semibold text-[#EA6113]"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F88F22]" />
+                  <span className="hidden sm:inline">API Offline</span>
+                  <span className="sm:hidden">Offline</span>
+                </div>
+              )}
 
               {/* Export predictions.csv */}
               <a
