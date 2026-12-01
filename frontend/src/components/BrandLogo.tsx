@@ -33,9 +33,9 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
           y2="38"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#141414" />
-          <stop offset="52%" stopColor="#C10801" />
-          <stop offset="100%" stopColor="#E85002" />
+          <stop offset="0%" stopColor="#FBB931" />
+          <stop offset="48%" stopColor="#E85002" />
+          <stop offset="100%" stopColor="#C10801" />
         </linearGradient>
         <linearGradient
           id="finsheild-accent-grad"
@@ -58,14 +58,14 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
         width="38.5"
         height="38.5"
         rx="10.25"
-        stroke="rgba(255,255,255,0.16)"
+        stroke="rgba(255,255,255,0.28)"
         strokeWidth="1.5"
       />
 
       {/* Geometric Shield Silhouette */}
       <path
         d="M20 7.5L30.5 11.6V19.7C30.5 26.2 26.05 31.35 20 33.2C13.95 31.35 9.5 26.2 9.5 19.7V11.6L20 7.5Z"
-        fill="rgba(255,255,255,0.1)"
+        fill="rgba(255,255,255,0.16)"
         stroke="url(#finsheild-accent-grad)"
         strokeWidth="2"
         strokeLinejoin="round"
@@ -74,7 +74,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
       {/* Inner Fin-Pulse / Fraud Check Vector */}
       <path
         d="M14.2 20.2H17.1L19.1 15.8L21.5 23.6L23.3 18.8H26"
-        stroke="#FBB931"
+        stroke="#FFFFFF"
         strokeWidth="2.1"
         strokeLinecap="round"
         strokeLinejoin="round"
