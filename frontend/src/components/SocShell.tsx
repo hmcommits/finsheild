@@ -30,7 +30,7 @@ const NAV_ITEMS = [
 export function SocShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { data, backendOnline, healthChecked, openCopilot } = useSoc();
+  const { data, backendOnline, healthChecked, copilotOpen, openCopilot } = useSoc();
 
   const activeNav = (
     <div className="flex h-full flex-col justify-between p-4">
@@ -225,17 +225,16 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                 Export CSV
               </a>
 
-              {/* Primary Action: AI Copilot */}
+              {/* Primary Action: AI Copilot (Tablet/Desktop top bar; floating FAB on Mobile) */}
               <button
                 type="button"
                 onClick={() => openCopilot()}
                 aria-label="Open AI Copilot"
                 title="Open AI Copilot"
-                className="inline-flex h-10 w-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:h-9 sm:w-auto sm:px-3.5"
+                className="hidden h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:inline-flex"
               >
-                <Bot className="h-5 w-5 text-[#F88F22] sm:h-3.5 sm:w-3.5" />
-                <span className="hidden sm:inline">AI Copilot</span>
-
+                <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
+                AI Copilot
               </button>
             </div>
           </div>
@@ -250,8 +249,21 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-3.5 pb-10 sm:p-6">{children}</main>
+        <main className="flex-1 p-3.5 pb-24 sm:p-6 sm:pb-10">{children}</main>
       </div>
+
+      {/* Mobile Floating Copilot FAB (bottom-right thumb zone) */}
+      {!copilotOpen && (
+        <button
+          type="button"
+          onClick={() => openCopilot()}
+          aria-label="Open AI Copilot"
+          title="Ask AI Copilot"
+          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#111111] text-white shadow-[0_10px_28px_rgba(0,0,0,0.24)] ring-1 ring-white/15 transition-all duration-200 hover:scale-105 hover:bg-[#000000] active:scale-95 sm:hidden"
+        >
+          <Bot className="h-6 w-6 text-[#F88F22]" />
+        </button>
+      )}
 
       <CopilotDrawer />
     </div>
