@@ -57,7 +57,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="mb-6 flex items-center gap-3 px-2 pt-1">
           <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
           <div>
-            <div className="text-sm font-extrabold tracking-wide text-[#000000]">
+            <div className="text-base tracking-wider text-[#000000]" style={{ fontFamily: "var(--font-righteous), sans-serif" }}>
               FINSHEILD
             </div>
             <div className="tabular-mono text-[10px] font-bold tracking-wider text-[#E85002] uppercase">
@@ -192,8 +192,8 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               </button>
               <div className="flex min-w-0 items-center gap-2">
                 <BrandLogo size="sm" className="lg:hidden" />
-                <span className="truncate text-xs font-extrabold tracking-wider text-[#000000] uppercase sm:text-sm">
-                  FINSHEILD
+                <span className="truncate text-xs font-semibold tracking-wider text-[#646464] uppercase sm:text-sm">
+                  <span className="text-sm font-normal text-[#000000] sm:text-base" style={{ fontFamily: "var(--font-righteous), sans-serif" }}>FINSHEILD</span>
                   <span className="hidden font-semibold text-[#646464] sm:inline">
                     {" // Fraud Intelligence"}
                   </span>
