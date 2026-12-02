@@ -515,10 +515,10 @@ class FraudCopilot:
             if tx:
                 return self._format_transaction_answer(tx, meta)
             return (
-                f"Transaction `{explicit_ids[0]}` was not found in the 2,000-row `test.csv` scoring queue. "
-                f"Try searching `ZD00811` (Rank #1, {top1['p_blend']*100:.1f}% risk) in the Audit Queue."
+                f"Transaction `{explicit_ids[0]}` was not found in the active evaluation batch (2,000 transactions). "
+                f"Try searching `{top1['transaction_id']}` (Rank #1, {top1['p_blend']*100:.1f}% risk) in the Audit Queue."
                 if top1
-                else f"Transaction `{explicit_ids[0]}` was not found in `test.csv`."
+                else f"Transaction `{explicit_ids[0]}` was not found in the active evaluation batch (2,000 transactions)."
             )
 
         if context_txs and any(
@@ -530,7 +530,7 @@ class FraudCopilot:
             rf = next((m for m in models if "random forest" in m["name"].lower()), None)
             hgb_def = next((m for m in models if "histgbm (th=0.50)" in m["name"].lower()), None)
             ours = next((m for m in models if m.get("highlight")), None)
-            rf_line = f"`{rf['f1']:.4f}` F1 (Recall `{rf['recall']*100:.1f}%`)" if rf else "collapsed F1"
+            rf_line = f"`{rf['f1']:.4f}` F1 (Fraud Capture Rate (Recall) `{rf['recall']*100:.1f}%`)" if rf else "collapsed F1"
             hgb_line = f"`{hgb_def['f1']:.4f}` F1" if hgb_def else "low F1"
             ours_line = (
                 f"`{ours['f1']:.4f}` F1 (`ROC-AUC {ours['auc']:.4f}`, `PR-AUC {ours['pr_auc']:.4f}`)"
@@ -538,34 +538,34 @@ class FraudCopilot:
                 else f"`{float(oof.get('f1', 0)):.4f}` F1"
             )
             return (
-                f"**Why the `{ens_label}` Ensemble beats Default Random Forest & HistGBM:**\n\n"
-                f"1. **Shallow Regularized Trees + Native Categoricals:** `train.csv` ({meta.get('train_rows', 8000):,} rows, "
+                f"**Why the FINSHEILD Ensemble Engine (`{ens_label}`) beats Default Random Forest & HistGBM:**\n\n"
+                f"1. **Shallow Regularized Trees + Native Categoricals:** The historical training baseline (8,000 transactions, "
                 f"{meta.get('train_fraud_rate', 0)*100:.2f}% fraud) has noisy additive risk drivers. Unregularized deep trees overfit noise, "
                 f"whereas shallow `XGBoost(max_depth=2)`, `CatBoost(depth=3)` with native categorical splits, and `ExtraTrees(min_samples_leaf=20)` generalize cleanly.\n"
-                f"2. **OOF CV Showdown:** At default `0.50`, **Raw Random Forest** collapses to {rf_line} and **Raw HistGBM** gets {hgb_line}. "
-                f"Our **FINSHEILD Ensemble** achieves {ours_line}.\n"
-                f"3. **Native TreeSHAP XAI:** Every transaction receives exact additive log-odds explanations via `XGBoost pred_contribs=True` and `CatBoost ShapValues`."
+                f"2. **Out-of-Fold Validation Showdown:** At default `0.50`, **Raw Random Forest** collapses to {rf_line} and **Raw HistGBM** gets {hgb_line}. "
+                f"The **FINSHEILD Ensemble Engine** achieves {ours_line}.\n"
+                f"3. **Native TreeSHAP XAI:** Every transaction receives exact additive log-odds explanations via XGBoost `pred_contribs` and CatBoost `ShapValues`."
             )
 
         if any(k in msg for k in ("0.17", "0.18", "0.50", "threshold", "cutoff", "top-k", "topk", "flag rate", "plateau", "calibration")):
             return (
                 f"**Why Threshold `{thr:.3f}` (and Top-K Plateau) Instead of `0.50`:**\n\n"
                 f"1. **Base-Rate Imbalance (`{meta.get('train_fraud_rate', 0)*100:.2f}%` fraud):** Well-calibrated tree probabilities rarely cross `0.50`—defaulting to `0.50` misses >92% of frauds and drops F1 below `0.14`.\n"
-                f"2. **Smoothed Top-K F1 Plateau (`f1_plateau`):** Across 3-seed × 5-fold OOF curves, we sweep flag-rate quantiles and smooth F1 with a 5-point window. "
-                f"The plateau peaks at flagging **`{meta.get('flag_rate', 0)*100:.1f}%`** (score cut-off **`{thr:.3f}`**), yielding **`F1 = {float(oof.get('f1', 0)):.4f}`**, **`Recall = {float(oof.get('recall', 0))*100:.1f}%`**, and **`Precision = {float(oof.get('precision', 0))*100:.1f}%`**.\n"
-                f"3. **Top-K Consistency:** Top-K flags **`{meta.get('flagged_count_topk')}`** test rows vs **`{meta.get('flagged_count_prob')}`** via score cutoff (`{meta.get('rule_agreement', 0)*100:.1f}%` agreement). "
-                f"The active submission (`{meta.get('source_predictions_mode')}`) flags **`{meta.get('flagged_count_active')}` / `{meta.get('test_rows')}`** (`{meta.get('flagged_rate_active', 0)*100:.2f}%`)."
+                f"2. **Smoothed Top-K F1 Plateau:** Across 3-seed × 5-fold out-of-fold validation curves, we sweep flag-rate quantiles and smooth F1 with a 5-point window. "
+                f"The plateau peaks at flagging **`{meta.get('flag_rate', 0)*100:.1f}%`** (score cut-off **`{thr:.3f}`**), yielding **`F1 = {float(oof.get('f1', 0)):.4f}`**, **`Fraud Capture Rate (Recall) = {float(oof.get('recall', 0))*100:.1f}%`**, and **`Alert Precision = {float(oof.get('precision', 0))*100:.1f}%`**.\n"
+                f"3. **Top-K Consistency:** Top-K flags **`{meta.get('flagged_count_topk')}`** evaluation transactions vs **`{meta.get('flagged_count_prob')}`** via score cutoff (`{meta.get('rule_agreement', 0)*100:.1f}%` agreement). "
+                f"The active evaluation batch (2,000 transactions) flags **`{meta.get('flagged_count_active')}` / `{meta.get('test_rows')}`** (`{meta.get('flagged_rate_active', 0)*100:.2f}%`)."
             )
 
-        if any(k in msg for k in ("tie", "breaker", "recall", "precision", "f1", "metric", "win", "score", "contract", "submission")):
+        if any(k in msg for k in ("tie", "breaker", "recall", "precision", "f1", "metric", "win", "score", "contract", "submission", "balance", "guardrail")):
             checks = meta.get("validation_checks", {})
             passed = sum(1 for v in checks.values() if v)
             return (
-                f"**How FINSHEILD Maximizes F1 and Precision/Recall Balance:**\n\n"
+                f"**FINSHEILD Ensemble Engine — Risk Threshold & Guardrail Optimization:**\n\n"
                 f"* **Primary Metric — `F1 Score = {float(oof.get('f1', 0)):.4f}`:** Up from `0.0498` (default RF) via `{ens_label}` + Top-K plateau calibration (`{thr:.3f}`).\n"
-                f"* **Tie-Breaker #1 — `Recall = {float(oof.get('recall', 0))*100:.1f}%`:** Captures ~{float(oof.get('recall', 0))*100:.0f}% of frauds instead of collapsing at `0.50`.\n"
-                f"* **Tie-Breaker #2 — `Precision = {float(oof.get('precision', 0))*100:.1f}%`:** Maintains high precision (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
-                f"* **Strict Format Contract (`{passed}/{len(checks)}` Checks Passed):** `{meta.get('test_rows')}` rows, `0` nulls, binary `0/1`, 100% `transaction_id` alignment with `sample_submission.csv`, and adversarial AUC = `{meta.get('adversarial_auc')}`."
+                f"* **Fraud Capture Rate (Recall) = `{float(oof.get('recall', 0))*100:.1f}%`:** Captures ~{float(oof.get('recall', 0))*100:.0f}% of frauds instead of collapsing at `0.50`.\n"
+                f"* **Alert Precision = `{float(oof.get('precision', 0))*100:.1f}%`:** Maintains strong alert precision (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
+                f"* **Production Output Schema Guardrails (`{passed}/{len(checks)}` Checks Passed):** `{meta.get('test_rows')}` rows, `0` nulls, binary `0/1`, 100% `transaction_id` alignment with the production output schema, and adversarial AUC = `{meta.get('adversarial_auc')}`."
             )
 
         if any(k in msg for k in ("eda", "forensic", "driver", "feature", "night", "hour", "spend", "ratio", "drift", "missing", "mcar", "heatmap", "shap")):
@@ -575,21 +575,21 @@ class FraudCopilot:
                 for d in lifts
             )
             return (
-                f"**Forensic Fraud Drivers in `train.csv` (Baseline `{eda.get('baseline_fraud_rate')}%`):**\n\n"
+                f"**Forensic Fraud Drivers in Historical Training Baseline (8,000 transactions, Baseline `{eda.get('baseline_fraud_rate')}%`):**\n\n"
                 f"{lift_bullets}\n\n"
-                f"Additionally, `train.csv` vs `test.csv` has an **Adversarial AUC of `{meta.get('adversarial_auc')}`** (zero drift), "
-                f"and ~1.6%–2.2% MCAR missing values are captured natively by CatBoost/XGBoost splits plus explicit `_na` indicators."
+                f"Additionally, comparing the historical training baseline (8,000 transactions) against the active evaluation batch (2,000 transactions) yields an **Adversarial AUC of `{meta.get('adversarial_auc')}`** (zero drift), "
+                f"and ~1.6%–2.2% MCAR missing values are captured natively by CatBoost/XGBoost splits plus explicit missing-value indicators."
             )
 
         if context_txs:
             return self._format_transaction_answer(context_txs[0], meta)
 
         return (
-            f"**FINSHEILD Intelligence Summary** (Active Screen: `{active_screen or 'Command Center'}`):\n\n"
+            f"**FINSHEILD Ensemble Engine Summary** (Active Screen: `{active_screen or 'Command Center'}`):\n\n"
             f"* **Ensemble:** `{ens_label}`, validated across 3-seed × 5-fold Stratified OOF CV (`ROC-AUC {float(oof.get('roc_auc', 0)):.4f}`, `PR-AUC {float(oof.get('pr_auc', 0)):.4f}`).\n"
-            f"* **Threshold & Tie-Breakers:** Plateau cutoff **`{thr:.3f}`** → **`OOF F1 = {float(oof.get('f1', 0)):.4f}`**, **`Recall = {float(oof.get('recall', 0))*100:.1f}%`**, **`Precision = {float(oof.get('precision', 0))*100:.1f}%`**.\n"
-            f"* **Submission Proof:** `{meta.get('source_predictions_mode')}` flags **`{meta.get('flagged_count_active')}` / `{meta.get('test_rows')}`** rows (`6/6` contract checks passed, TreeSHAP XAI active).\n\n"
-            f"Ask me about **XGBoost + CatBoost + ExtraTrees**, **threshold `{thr:.3f}`**, **tie-breakers**, **TreeSHAP drivers**, or any ID like **`{top1['transaction_id'] if top1 else 'ZD00811'}`**."
+            f"* **Risk Threshold & Guardrail Optimization:** Plateau cutoff **`{thr:.3f}`** → **`OOF F1 = {float(oof.get('f1', 0)):.4f}`**, **`Fraud Capture Rate (Recall) = {float(oof.get('recall', 0))*100:.1f}%`**, **`Alert Precision = {float(oof.get('precision', 0))*100:.1f}%`**.\n"
+            f"* **Production Schema Validation:** Active evaluation batch (2,000 transactions) flags **`{meta.get('flagged_count_active')}` / `{meta.get('test_rows')}`** rows (`6/6` production output schema checks passed, TreeSHAP XAI active).\n\n"
+            f"Ask me about **XGBoost + CatBoost + ExtraTrees**, **threshold `{thr:.3f}`**, **Precision & Recall balance**, **TreeSHAP drivers**, or any ID like **`{top1['transaction_id'] if top1 else 'ZD00811'}`**."
         )
 
     def _format_transaction_answer(self, tx: dict[str, Any], meta: dict[str, Any]) -> str:

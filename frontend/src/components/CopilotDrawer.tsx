@@ -7,8 +7,8 @@ import { useSoc } from "./SocContext";
 const STATIC_STARTER_PROMPTS = [
   "Why XGBoost + CatBoost + ExtraTrees?",
   "Why threshold 0.172 not 0.50?",
-  "Explain top-risk ZD00811",
-  "How do you win tie-breakers?",
+  "Inspect high-risk transaction ZD00811",
+  "How does FINSHEILD balance Precision & Recall?",
 ];
 
 const METRIC_SPLIT_REGEX =
@@ -131,8 +131,8 @@ export function CopilotDrawer() {
     ? [
         "Why XGBoost + CatBoost + ExtraTrees?",
         `Why threshold ${data.meta.chosen_threshold.toFixed(3)} not 0.50?`,
-        "Explain top-risk ZD00811",
-        "How do you win tie-breakers?",
+        "Inspect high-risk transaction ZD00811",
+        "How does FINSHEILD balance Precision & Recall?",
       ]
     : STATIC_STARTER_PROMPTS;
 
