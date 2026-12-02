@@ -105,7 +105,7 @@ export function FlipKpiCard({
             }
           }}
           aria-label={`Flip ${backTitle} card back`}
-          className={`${cardSurface} absolute inset-0 flex h-full cursor-pointer flex-col justify-between p-4 select-none sm:p-5 ${
+          className={`${cardSurface} absolute inset-0 flex h-full cursor-pointer flex-col justify-between gap-1.5 overflow-hidden p-3.5 select-none sm:p-5 ${
             flipped ? "" : "pointer-events-none"
           }`}
           style={{
@@ -117,7 +117,7 @@ export function FlipKpiCard({
           }}
         >
           <span
-            className={`text-[11px] font-bold tracking-wider uppercase ${
+            className={`truncate text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${
               isBrand ? "text-white/80" : "text-[#E85002]"
             }`}
           >
@@ -125,7 +125,7 @@ export function FlipKpiCard({
           </span>
 
           <p
-            className={`my-auto text-xs leading-relaxed font-medium ${
+            className={`my-auto text-[11px] leading-snug font-medium sm:text-xs sm:leading-relaxed ${
               isBrand ? "text-white/95" : "text-[#333333]"
             }`}
           >
