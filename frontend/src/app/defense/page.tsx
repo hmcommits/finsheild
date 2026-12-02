@@ -87,16 +87,16 @@ function DefenseContent({ data }: { data: DashboardData }) {
   const isTrap = Math.abs(activePoint.thr - 0.5) < 0.003;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
-            <ShieldCheck className="h-5 w-5 text-[#E85002]" />
+            <ShieldCheck className="h-5 w-5 shrink-0 text-[#E85002]" />
             Threshold Lab, Model Showdown &amp; Data Forensics
           </h1>
           <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-            Judge defense evidence computed directly from OOF validation and{" "}
+            Out-of-fold validation evidence computed directly from training and{" "}
             <span className="tabular-mono font-mono font-semibold text-[#111111]">
               train.csv
             </span>{" "}
@@ -131,7 +131,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(0.5)}
-              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
+              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 isTrap
                   ? "border-[#C10801] bg-[#C10801] text-white"
                   : "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801] hover:bg-[#FFE3D8]"
@@ -142,7 +142,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(meta.chosen_threshold)}
-              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
+              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 isOptimal
                   ? "border-[#E85002] bg-[#E85002] text-white shadow-xs"
                   : "border-[#FFE3B3] bg-[#FFF3E8] text-[#E85002] hover:bg-[#FFE3B3]"
@@ -164,12 +164,12 @@ function DefenseContent({ data }: { data: DashboardData }) {
                 {activePoint.thr.toFixed(3)}
               </span>
               {isOptimal && (
-                <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
                   Smoothed OOF Peak
                 </span>
               )}
               {isTrap && (
-                <span className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
+                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[10px] font-bold text-[#C10801]">
                   0.50 Collapse Zone
                 </span>
               )}
@@ -222,8 +222,8 @@ function DefenseContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Multi-Line Curve + Live 2x2 Confusion Matrix */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="h-[320px] w-full min-w-0 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
+          <div className="h-[270px] w-full min-w-0 sm:h-[320px] lg:col-span-2">
             {!mounted ? (
               <div className="h-full w-full animate-pulse rounded-xl bg-[#F3F4F6]" />
             ) : (
@@ -295,7 +295,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                       value: `THR ${activePoint.thr.toFixed(3)}`,
                       position: "top",
                       fill: "#C10801",
-                      fontSize: 11,
+                      fontSize: isMobile ? 9 : 11,
                       fontWeight: 700,
                     }}
                   />
@@ -347,12 +347,12 @@ function DefenseContent({ data }: { data: DashboardData }) {
                 Mean counts across CV seeds on 8,000 labeled rows
               </p>
 
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-2.5">
                 <div className="rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] p-3">
                   <div className="text-[10px] font-bold text-[#15803D] uppercase">
                     True Positive (TP)
                   </div>
-                  <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#111111]">
+                  <div className="tabular-mono mt-1 text-xl font-extrabold text-[#111111] sm:text-2xl">
                     {activePoint.tp.toLocaleString()}
                   </div>
                   <div className="text-[10px] font-medium text-[#15803D]">
@@ -364,7 +364,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                   <div className="text-[10px] font-bold text-[#EA6113] uppercase">
                     False Positive (FP)
                   </div>
-                  <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#111111]">
+                  <div className="tabular-mono mt-1 text-xl font-extrabold text-[#111111] sm:text-2xl">
                     {activePoint.fp.toLocaleString()}
                   </div>
                   <div className="text-[10px] font-medium text-[#EA6113]">
@@ -376,7 +376,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                   <div className="text-[10px] font-bold text-[#C10801] uppercase">
                     False Negative (FN)
                   </div>
-                  <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#111111]">
+                  <div className="tabular-mono mt-1 text-xl font-extrabold text-[#111111] sm:text-2xl">
                     {activePoint.fn.toLocaleString()}
                   </div>
                   <div className="text-[10px] font-medium text-[#C10801]">
@@ -388,7 +388,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                   <div className="text-[10px] font-bold text-[#646464] uppercase">
                     True Negative (TN)
                   </div>
-                  <div className="tabular-mono mt-1 text-2xl font-extrabold text-[#111111]">
+                  <div className="tabular-mono mt-1 text-xl font-extrabold text-[#111111] sm:text-2xl">
                     {activePoint.tn.toLocaleString()}
                   </div>
                   <div className="text-[10px] text-[#737373]">Cleared Safe</div>
@@ -396,7 +396,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
               </div>
             </div>
 
-            <div className="tabular-mono mt-4 flex justify-between border-t border-[#EAECEF] pt-3 text-[11px] font-medium text-[#646464]">
+            <div className="tabular-mono mt-4 flex flex-wrap justify-between gap-2 border-t border-[#EAECEF] pt-3 text-[11px] font-medium text-[#646464]">
               <span>OOF Flag Rate: {fmtPct(activePoint.oof_flag_rate)}</span>
               <span>Test Flagged: {activePoint.test_flagged}</span>
             </div>
@@ -405,7 +405,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
       </section>
 
       {/* Section 2: Model Showdown + Top Global TreeSHAP Importances */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
         <div className="soc-card p-4 sm:p-5">
           <div className="mb-3">
             <h2 className="text-sm font-bold text-[#000000]">
@@ -616,7 +616,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
           {/* Forensic 1: Hourly Fraud Rate */}
           <div className="soc-card p-4 sm:p-5">
             <div className="mb-3">
@@ -815,7 +815,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
               </p>
             </div>
             {hoveredCell && (
-              <div className="tabular-mono rounded-full border border-[#2A2A2A] bg-[#141414] px-3.5 py-1.5 text-xs text-white shadow-md">
+              <div className="tabular-mono inline-flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-[#2A2A2A] bg-[#141414] px-3 py-1.5 text-[11px] text-white shadow-md sm:rounded-full sm:px-3.5 sm:text-xs">
                 Loc {hoveredCell.loc_bin} × Merch {hoveredCell.merch_bin}:{" "}
                 <strong className="text-[#F88F22]">
                   {hoveredCell.fraud_rate}%

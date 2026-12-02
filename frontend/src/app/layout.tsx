@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Righteous } from "next/font/google";
 import "./globals.css";
 import { SocProvider } from "@/components/SocContext";
 import { SocShell } from "@/components/SocShell";
@@ -15,10 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const righteous = Righteous({ variable: "--font-righteous", subsets: ["latin"], weight: "400" });
+
 export const metadata: Metadata = {
-  title: "ZERO DAY // Fraud Operations & Model-Defense Platform",
+  title: "FINSHEILD // Fraud Intelligence & Model-Defense Platform",
   description:
-    "Quantum Hack 2026 AI/ML Fraud Transaction Detection SOC — XGBoost + CatBoost + ExtraTrees Ensemble & TreeSHAP Platform",
+    "FINSHEILD AI/ML Fraud Transaction Detection Platform — XGBoost + CatBoost + ExtraTrees Ensemble & TreeSHAP Explainability",
 };
 
 export default function RootLayout({
@@ -29,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${righteous.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#F5F5F7] text-[#111111]">
         <SocProvider>

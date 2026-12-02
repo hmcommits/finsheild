@@ -101,7 +101,7 @@ export function CopilotDrawer() {
 
   const providerBadge = backendOnline
     ? `${health?.llm_provider || "deterministic_fallback"} · ${
-        health?.llm_model || "zeroday-grounded-rules-v1"
+        health?.llm_model || "finsheild-grounded-rules-v1"
       }`
     : "backend offline";
 
@@ -183,7 +183,7 @@ export function CopilotDrawer() {
         <div className="border-b border-[#EAECEF] bg-[#F9F9F9] px-4 py-2.5 sm:px-5 sm:py-3">
           <div className="mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-[#646464] uppercase">
             <Sparkles className="h-3 w-3 text-[#E85002]" />
-            Judge Defense Prompts
+            Quick Analysis Prompts
           </div>
           <div className="flex flex-wrap gap-1.5">
             {starterPrompts.map((prompt) => (
@@ -205,7 +205,7 @@ export function CopilotDrawer() {
           {copilotMessages.length === 0 ? (
             <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-4 text-xs leading-relaxed text-[#646464]">
               <p className="font-bold text-[#000000]">
-                Grounded to real Zero Day CV &amp; Test Artifacts
+                Grounded to real FINSHEILD CV &amp; Test Artifacts
               </p>
               <p className="mt-1.5">
                 Ask any modeling, threshold, tie-breaker, or transaction-level
@@ -268,7 +268,7 @@ export function CopilotDrawer() {
         {/* Input */}
         <form
           onSubmit={handleSubmit}
-          className="border-t border-[#EAECEF] bg-[#F9F9F9] p-3 sm:p-4"
+          className="border-t border-[#EAECEF] bg-[#F9F9F9] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4"
         >
           <div className="flex items-center gap-2">
             <input

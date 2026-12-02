@@ -141,12 +141,12 @@ function SandboxWorkspace({
   const isFraud = prediction ? prediction.fraud === 1 : false;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
-            <FlaskConical className="h-5 w-5 text-[#E85002]" />
+            <FlaskConical className="h-5 w-5 shrink-0 text-[#E85002]" />
             Live Fraud Sandbox &amp; Counterfactual Flip Engine
           </h1>
           <p className="mt-1 text-xs text-[#646464] sm:text-sm">
@@ -160,12 +160,12 @@ function SandboxWorkspace({
 
         <div className="flex flex-wrap items-center gap-2">
           {loadedFromTx && (
-            <span className="tabular-mono rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-3 py-1 text-xs font-bold text-[#E85002]">
-              Pre-loaded from Queue: {loadedFromTx}
+            <span className="tabular-mono inline-flex items-center whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-3 py-1 text-xs font-bold text-[#E85002]">
+              Pre-loaded: {loadedFromTx}
             </span>
           )}
-          <span className="rounded-full border border-[#EAECEF] bg-white px-3 py-1 text-xs text-[#646464]">
-            Profile: <strong className="text-[#000000]">{activePresetLabel}</strong>
+          <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full border border-[#EAECEF] bg-white px-3 py-1 text-xs text-[#646464]">
+            Profile: <strong className="truncate text-[#000000]">{activePresetLabel}</strong>
           </span>
         </div>
       </div>
@@ -173,9 +173,9 @@ function SandboxWorkspace({
       {/* Offline Banner */}
       {(predictError || !backendOnline) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FFE3B3] bg-[#FFF7EB] px-4 py-3 text-xs text-[#EA6113]">
-          <div className="flex items-center gap-2">
-            <WifiOff className="h-4 w-4 shrink-0 text-[#E85002]" />
-            <span>
+          <div className="flex min-w-0 items-start gap-2 sm:items-center">
+            <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-[#E85002] sm:mt-0" />
+            <span className="min-w-0 break-words">
               <strong>Live FastAPI Offline:</strong>{" "}
               {predictError ||
                 "Start the backend (`python -m uvicorn backend.server:app --port 8000`) to score custom perturbations and compute counterfactual flips."}
@@ -185,14 +185,14 @@ function SandboxWorkspace({
       )}
 
       {/* Main 2-Column Split */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-12">
         {/* Left Panel: Presets & 13 Interactive Inputs */}
-        <div className="space-y-5 xl:col-span-6">
+        <div className="min-w-0 space-y-4 sm:space-y-5 xl:col-span-6">
           {/* Presets */}
           <div className="soc-card p-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-xs font-bold tracking-wider text-[#646464] uppercase">
-                1. Judge Presets
+                1. Quick Presets
               </span>
               <button
                 type="button"
@@ -216,7 +216,7 @@ function SandboxWorkspace({
                     key={preset.id}
                     type="button"
                     onClick={() => applyPreset(preset.id)}
-                    className={`rounded-xl border p-3 text-left transition hover:shadow-xs ${badgeClass}`}
+                    className={`flex flex-col justify-start rounded-xl border p-3 text-left transition hover:shadow-xs ${badgeClass}`}
                   >
                     <div className="text-xs font-bold text-[#000000]">
                       {preset.label}
@@ -233,7 +233,7 @@ function SandboxWorkspace({
           {/* Live Computed Feature Badges */}
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`tabular-mono inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+              className={`tabular-mono inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${
                 spendRatio !== null && spendRatio > 3
                   ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
                   : "border-[#EAECEF] bg-white text-[#333333]"
@@ -243,7 +243,7 @@ function SandboxWorkspace({
               {spendRatio !== null ? `${spendRatio.toFixed(2)}× Avg` : "Null Avg"}
             </span>
             <span
-              className={`tabular-mono inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+              className={`tabular-mono inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${
                 isNightWindow
                   ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
                   : "border-[#EAECEF] bg-white text-[#333333]"
@@ -296,8 +296,8 @@ function SandboxWorkspace({
                 </div>
 
                 <div>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <label htmlFor="sb-avg-amount" className="font-medium text-[#333333]">
+                  <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                    <label htmlFor="sb-avg-amount" className="truncate font-medium text-[#333333]">
                       Avg Tx Spend ($)
                     </label>
                     <button
@@ -308,7 +308,7 @@ function SandboxWorkspace({
                           form.average_transaction_amount === null ? 295.87 : null
                         )
                       }
-                      className={`tabular-mono rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      className={`tabular-mono inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         form.average_transaction_amount === null
                           ? "bg-[#FFF7EB] text-[#EA6113] border border-[#FFE3B3]"
                           : "bg-[#F3F4F6] text-[#646464] hover:text-[#111111]"
@@ -364,7 +364,7 @@ function SandboxWorkspace({
               <h2 className="mb-3 text-xs font-bold tracking-wider text-[#E85002] uppercase">
                 Timing, Channel &amp; Device
               </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4">
                 <div>
                   <div className="mb-1 flex justify-between text-xs">
                     <label htmlFor="sb-hour" className="font-medium text-[#333333]">
@@ -446,14 +446,14 @@ function SandboxWorkspace({
                   onClick={() =>
                     updateField("new_device", form.new_device === 1 ? 0 : 1)
                   }
-                  className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     form.new_device === 1
                       ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
                       : "border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
                   }`}
                 >
-                  <span>New Device Login</span>
-                  <span className="tabular-mono font-bold">
+                  <span className="truncate">New Device Login</span>
+                  <span className="tabular-mono shrink-0 whitespace-nowrap font-bold">
                     {form.new_device === 1 ? "YES (1)" : "NO (0)"}
                   </span>
                 </button>
@@ -472,8 +472,8 @@ function SandboxWorkspace({
                       : "border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
                   }`}
                 >
-                  <span>International Tx</span>
-                  <span className="tabular-mono font-bold">
+                  <span className="truncate">International Tx</span>
+                  <span className="tabular-mono shrink-0 whitespace-nowrap font-bold">
                     {form.international_transaction === 1 ? "YES (1)" : "NO (0)"}
                   </span>
                 </button>
@@ -487,11 +487,11 @@ function SandboxWorkspace({
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <label htmlFor="sb-loc" className="font-medium text-[#333333]">
+                  <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                    <label htmlFor="sb-loc" className="truncate font-medium text-[#333333]">
                       Location Risk (0–100)
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <span className="tabular-mono font-bold text-[#000000]">
                         {form.location_risk !== null
                           ? form.location_risk.toFixed(0)
@@ -505,7 +505,7 @@ function SandboxWorkspace({
                             form.location_risk === null ? 49 : null
                           )
                         }
-                        className="rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
+                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
                       >
                         {form.location_risk === null ? "Set" : "Null"}
                       </button>
@@ -527,11 +527,11 @@ function SandboxWorkspace({
                 </div>
 
                 <div>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <label htmlFor="sb-mer" className="font-medium text-[#333333]">
+                  <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                    <label htmlFor="sb-mer" className="truncate font-medium text-[#333333]">
                       Merchant Risk (0–100)
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <span className="tabular-mono font-bold text-[#000000]">
                         {form.merchant_risk !== null
                           ? form.merchant_risk.toFixed(0)
@@ -545,7 +545,7 @@ function SandboxWorkspace({
                             form.merchant_risk === null ? 50 : null
                           )
                         }
-                        className="rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
+                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
                       >
                         {form.merchant_risk === null ? "Set" : "Null"}
                       </button>
@@ -666,7 +666,7 @@ function SandboxWorkspace({
         </div>
 
         {/* Right Panel: Live Prediction, Waterfall & Counterfactual Engine */}
-        <div className="space-y-5 xl:col-span-6">
+        <div className="min-w-0 space-y-4 sm:space-y-5 xl:col-span-6">
           {/* Verdict & Gauge */}
           <div className="soc-card p-4 sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -685,7 +685,7 @@ function SandboxWorkspace({
                 (isFraud ? (
                   <span
                     data-testid="sandbox-verdict-badge"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#C10801]"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#C10801]"
                   >
                     <ShieldAlert className="h-4 w-4" />
                     FLAGGED: FRAUD (1)
@@ -693,7 +693,7 @@ function SandboxWorkspace({
                 ) : (
                   <span
                     data-testid="sandbox-verdict-badge"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#15803D]"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#15803D]"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     CLEARED: SAFE (0)
@@ -788,7 +788,7 @@ function SandboxWorkspace({
                 {prediction.triggers.map((trig) => (
                   <span
                     key={trig}
-                    className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#C10801]"
+                    className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#C10801]"
                   >
                     {trig}
                   </span>
@@ -863,7 +863,7 @@ function SandboxWorkspace({
                             </strong>
                           </span>
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${
                               flipsToFraud
                                 ? "border border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
                                 : "border border-[#BBF7D0] bg-[#ECFDF5] text-[#15803D]"
@@ -879,7 +879,7 @@ function SandboxWorkspace({
                         onClick={() =>
                           applyCounterfactualPatch(cf.title, cf.patch)
                         }
-                        className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#E85002] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:w-auto sm:py-1.5"
+                        className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:w-auto sm:py-1.5"
                       >
                         Apply Patch &amp; Flip Verdict
                         <ArrowRight className="h-3.5 w-3.5" />

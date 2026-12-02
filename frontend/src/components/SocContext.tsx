@@ -27,6 +27,7 @@ interface SocContextValue {
   dataError: string | null;
   health: HealthResponse | null;
   backendOnline: boolean;
+  healthChecked: boolean;
   refreshHealth: () => Promise<void>;
   copilotOpen: boolean;
   setCopilotOpen: (open: boolean) => void;
@@ -68,6 +69,7 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [backendOnline, setBackendOnline] = useState(false);
+  const [healthChecked, setHealthChecked] = useState(false);
 
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotLoading, setCopilotLoading] = useState(false);
@@ -105,6 +107,8 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
       setBackendOnline(true);
     } catch {
       setBackendOnline(false);
+    } finally {
+      setHealthChecked(true);
     }
   }, []);
 
@@ -127,6 +131,9 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
         .catch(() => {
           if (!active) return;
           setBackendOnline(false);
+        })
+        .finally(() => {
+          if (active) setHealthChecked(true);
         });
     };
     poll();
@@ -231,6 +238,7 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
       dataError,
       health,
       backendOnline,
+      healthChecked,
       refreshHealth,
       copilotOpen,
       setCopilotOpen,
@@ -250,6 +258,7 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
       dataError,
       health,
       backendOnline,
+      healthChecked,
       refreshHealth,
       copilotOpen,
       copilotLoading,

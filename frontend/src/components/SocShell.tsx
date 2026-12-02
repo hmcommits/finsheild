@@ -4,9 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Activity,
   Bot,
-  Compass,
   Download,
   FileCheck2,
   FlaskConical,
@@ -18,7 +16,7 @@ import {
 } from "lucide-react";
 import { useSoc } from "./SocContext";
 import { CopilotDrawer } from "./CopilotDrawer";
-import { JudgeTourBar } from "./JudgeTourBar";
+import { BrandLogo } from "./BrandLogo";
 import { getDownloadPredictionsUrl } from "@/lib/api";
 
 const NAV_ITEMS = [
@@ -32,41 +30,26 @@ const NAV_ITEMS = [
 export function SocShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const {
-    data,
-    health,
-    backendOnline,
-    openCopilot,
-    tourOpen,
-    setTourOpen,
-  } = useSoc();
-
-  const checksObj = data?.meta.validation_checks;
-  const passedChecks = checksObj
-    ? Object.values(checksObj).filter(Boolean).length
-    : 0;
-  const totalChecks = checksObj ? Object.keys(checksObj).length : 6;
-  const allChecksValid = checksObj
-    ? Object.values(checksObj).every(Boolean)
-    : false;
+  const { data, backendOnline, healthChecked, copilotOpen, openCopilot } = useSoc();
 
   const activeNav = (
     <div className="flex h-full flex-col justify-between p-4">
       <div>
         {/* Brand */}
-        <div className="mb-6 flex items-center gap-3 px-2 pt-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E85002] shadow-md shadow-[#E85002]/20">
-            <Activity className="h-5 w-5 text-white" />
-          </div>
+        <Link href="/" className="mb-6 flex items-center gap-3 px-2 pt-1">
+          <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
           <div>
-            <div className="text-sm font-extrabold tracking-wide text-[#000000]">
-              ZERO DAY
+            <div
+              className="text-base tracking-wider text-[#000000]"
+              style={{ fontFamily: "var(--font-righteous), sans-serif" }}
+            >
+              FINSHEILD
             </div>
             <div className="tabular-mono text-[10px] font-bold tracking-wider text-[#E85002] uppercase">
-              Fraud Ops SOC
+              Fraud Intelligence
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Navigation Links */}
         <nav className="space-y-1.5" aria-label="Primary Navigation">
@@ -109,11 +92,23 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      {/* Model Signature Footer */}
-      <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 text-xs">
+      <div className="space-y-3">
+        {/* Mobile-only quick CSV export inside drawer */}
+        <a
+          href={getDownloadPredictionsUrl()}
+          download="predictions.csv"
+          onClick={() => setMobileNavOpen(false)}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E85002] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] lg:hidden"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Export predictions.csv
+        </a>
+
+        {/* Model Signature Footer */}
+        <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold tracking-wider text-[#646464] uppercase">
-            Active v2 Model
+            Active Model
           </span>
           <span className="tabular-mono rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-2 py-0.5 text-[10px] font-bold text-[#E85002]">
             XGB + Cat + ET
@@ -144,6 +139,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                 ? `${data.meta.flagged_count_active} / ${data.meta.test_rows.toLocaleString()}`
                 : "—"}
             </span>
+          </div>
           </div>
         </div>
       </div>
@@ -180,130 +176,96 @@ export function SocShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-64">
-        {/* Top Status Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/90 px-3 py-2.5 backdrop-blur-md sm:px-6 sm:py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => setMobileNavOpen(true)}
-                className="shrink-0 rounded-lg border border-[#EAECEF] bg-[#F9F9F9] p-2 text-[#111111] lg:hidden"
-                aria-label="Open menu"
-              >
-                <Menu className="h-4 w-4" />
-              </button>
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="truncate text-xs font-extrabold tracking-wider text-[#000000] uppercase sm:text-sm">
-                  ZERO DAY
-                  <span className="hidden sm:inline">{" // FRAUD SOC"}</span>
-                </span>
-                <span className="hidden rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2.5 py-0.5 text-[10px] font-semibold text-[#646464] sm:inline-block">
-                  Quantum Hack 2026
-                </span>
-              </div>
-            </div>
+        {/* Top Header Bar */}
+        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/95 backdrop-blur-md">
+          <div className="relative flex h-16 items-center justify-between px-4 sm:px-6 lg:h-14 lg:justify-end">
+            {/* Mobile Left: Menu Trigger */}
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className="-ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
 
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              {/* Live FastAPI + LLM Status Pill */}
-              <div
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] font-semibold sm:px-2.5 sm:text-[11px] ${
-                  backendOnline
-                    ? "border-[#EAECEF] bg-[#F9F9F9] text-[#111111]"
-                    : "border-[#FFE3B3] bg-[#FFF7EB] text-[#EA6113]"
-                }`}
+            {/* Mobile Center: Symmetrical Brand */}
+            <Link
+              href="/"
+              className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2.5 lg:hidden"
+            >
+              <BrandLogo size="md" />
+              <span
+                className="text-[17px] tracking-wider text-[#000000]"
+                style={{ fontFamily: "var(--font-righteous), sans-serif" }}
               >
-                <span
-                  className={`h-2 w-2 shrink-0 rounded-full ${
-                    backendOnline ? "bg-[#10B981]" : "bg-[#F88F22]"
-                  }`}
-                />
-                <span className="tabular-mono sm:hidden">
-                  {backendOnline
-                    ? `API · ${health?.llm_provider || "ready"}`
-                    : "API OFFLINE"}
-                </span>
-                <span className="tabular-mono hidden sm:inline">
-                  {backendOnline
-                    ? `API ONLINE • ${health?.llm_provider || "ready"}`
-                    : "API OFFLINE (Static Artifacts)"}
-                </span>
-              </div>
+                FINSHEILD
+              </span>
+            </Link>
 
-              {/* Submission Contract Pill */}
-              <div
-                className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold xl:inline-flex ${
-                  allChecksValid
-                    ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#15803D]"
-                    : "border-[#EAECEF] bg-[#F9F9F9] text-[#646464]"
-                }`}
-              >
-                <span className="relative flex h-2 w-2">
-                  {allChecksValid && (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                  )}
-                  <span
-                    className={`relative inline-flex h-2 w-2 rounded-full ${
-                      allChecksValid ? "bg-[#10B981]" : "bg-[#A7A7A7]"
-                    }`}
-                  />
-                </span>
-                <span className="tabular-mono">
-                  {data
-                    ? `predictions.csv VALIDATED • ${passedChecks}/${totalChecks} Checks`
-                    : "Loading Contract..."}
-                </span>
-              </div>
+            {/* Right Controls */}
+            <div className="flex shrink-0 items-center gap-2">
+              {healthChecked && !backendOnline && (
+                <div
+                  title="Backend API Offline — live sandbox & CSV scoring unavailable"
+                  className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 text-[11px] font-semibold text-[#EA6113] sm:inline-flex"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F88F22]" />
+                  API Offline
+                </div>
+              )}
 
-              {/* Download predictions.csv */}
+              {/* Export CSV on Tablet/Desktop (lives inside mobile drawer on phones) */}
               <a
                 href={getDownloadPredictionsUrl()}
                 download="predictions.csv"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85002] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#C10801] sm:px-3.5 sm:text-xs"
+                className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:inline-flex"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Download predictions.csv</span>
-                <span className="sm:hidden">CSV</span>
+                Export CSV
               </a>
 
-              {/* 60-Second Judge Tour Toggle */}
-              <button
-                type="button"
-                onClick={() => setTourOpen(!tourOpen)}
-                className={`inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#141414] sm:px-3.5 sm:text-xs ${
-                  tourOpen ? "ring-2 ring-[#E85002] ring-offset-1" : ""
-                }`}
-              >
-                <Compass className="h-3.5 w-3.5 text-[#F88F22]" />
-                <span className="hidden md:inline">60-Second Judge Tour</span>
-                <span className="md:hidden">Tour</span>
-              </button>
-
-              {/* AI Copilot Button */}
+              {/* Primary Action: AI Copilot (Tablet/Desktop top bar; floating FAB on Mobile) */}
               <button
                 type="button"
                 onClick={() => openCopilot()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2.5 py-1.5 text-[11px] font-semibold text-[#C10801] transition hover:bg-[#FFE3B3]/70 sm:px-3.5 sm:text-xs"
+                aria-label="Open AI Copilot"
+                title="Open AI Copilot"
+                className="hidden h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:inline-flex"
               >
-                <Bot className="h-3.5 w-3.5 text-[#E85002]" />
-                <span className="hidden sm:inline">AI Copilot</span>
-                <span className="sm:hidden">Copilot</span>
+                <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
+                AI Copilot
               </button>
             </div>
           </div>
+
+          {/* Mobile-only unobtrusive offline bar (only renders if API unreachable) */}
+          {healthChecked && !backendOnline && (
+            <div className="flex items-center justify-center gap-1.5 border-t border-[#FFE3B3] bg-[#FFF7EB] px-4 py-1 text-[11px] font-medium text-[#EA6113] sm:hidden">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F88F22]" />
+              Offline mode — static dashboard metrics active
+            </div>
+          )}
         </header>
 
         {/* Page Body */}
-        <main
-          className={`flex-1 p-3.5 sm:p-6 ${
-            tourOpen ? "pb-44 sm:pb-28" : "pb-10"
-          }`}
-        >
-          {children}
-        </main>
+        <main className="flex-1 p-3.5 pb-24 sm:p-6 sm:pb-10">{children}</main>
       </div>
 
+      {/* Mobile Floating Copilot FAB (bottom-right thumb zone) */}
+      {!copilotOpen && (
+        <button
+          type="button"
+          onClick={() => openCopilot()}
+          aria-label="Open AI Copilot"
+          title="Ask AI Copilot"
+          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#111111] text-white shadow-[0_10px_28px_rgba(0,0,0,0.24)] ring-1 ring-white/15 transition-all duration-200 hover:scale-105 hover:bg-[#000000] active:scale-95 sm:hidden"
+        >
+          <Bot className="h-6 w-6 text-[#F88F22]" />
+        </button>
+      )}
+
       <CopilotDrawer />
-      <JudgeTourBar />
     </div>
   );
 }
