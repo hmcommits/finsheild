@@ -105,7 +105,7 @@ export const SANDBOX_PRESETS: SandboxPreset[] = [
   {
     id: "top_risk_zd00811",
     label: "Top-Risk Takeover — ZD00811",
-    subtitle: "Rank #1 test row (9.3× spend, 02:00, Intl)",
+    subtitle: "High-Risk Account Takeover (9.3× spend, 02:00, Intl)",
     tone: "fraud",
     payload: {
       amount: 1595.97,

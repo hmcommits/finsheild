@@ -226,7 +226,7 @@ export function CopilotDrawer() {
                     type="button"
                     onClick={clearCopilotChat}
                     aria-label="Clear conversation"
-                    className="rounded-lg border border-[#D1D5DB] bg-[#F9F9F9] p-1.5 text-[#646464] transition hover:bg-[#F3F4F6] hover:text-[#111111]"
+                    className="select-none rounded-lg border border-[#D1D5DB] bg-[#F9F9F9] p-1.5 text-[#646464] transition hover:bg-[#F3F4F6] hover:text-[#111111]"
                   >
                     <Eraser className="h-3.5 w-3.5" />
                   </button>
@@ -241,7 +241,7 @@ export function CopilotDrawer() {
               <button
                 type="button"
                 onClick={() => setCopilotOpen(false)}
-                className="rounded-lg border border-[#D1D5DB] bg-[#F9F9F9] p-1.5 text-[#646464] transition hover:bg-[#F3F4F6] hover:text-[#111111]"
+                className="select-none rounded-lg border border-[#D1D5DB] bg-[#F9F9F9] p-1.5 text-[#646464] transition hover:bg-[#F3F4F6] hover:text-[#111111]"
                 aria-label="Close Copilot"
               >
                 <X className="h-4 w-4" />
@@ -261,7 +261,7 @@ export function CopilotDrawer() {
               <button
                 type="button"
                 onClick={() => setCopilotSelectedTxId(null)}
-                className="text-[11px] font-semibold text-[#E85002] hover:text-[#C10801]"
+                className="select-none text-[11px] font-semibold text-[#E85002] hover:text-[#C10801]"
               >
                 Clear
               </button>
@@ -282,7 +282,7 @@ export function CopilotDrawer() {
                 type="button"
                 disabled={copilotLoading}
                 onClick={() => void sendCopilotMessage(prompt)}
-                className="rounded-full border border-[#CBD5E1] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#333333] transition hover:border-[#F88F22] hover:bg-[#FFF3E8] hover:text-[#C10801] disabled:opacity-50"
+                className="select-none rounded-full border border-[#CBD5E1] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#333333] transition hover:border-[#F88F22] hover:bg-[#FFF3E8] hover:text-[#C10801] disabled:opacity-50"
               >
                 {prompt}
               </button>
@@ -380,7 +380,7 @@ export function CopilotDrawer() {
             <button
               type="submit"
               disabled={!input.trim() || copilotLoading}
-              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl bg-[#E85002] px-3.5 text-white transition hover:bg-[#C10801] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
+              className="inline-flex h-10 shrink-0 select-none items-center justify-center rounded-xl bg-[#E85002] px-3.5 text-white transition hover:bg-[#C10801] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
               aria-label="Send message"
             >
               <Send className="h-3.5 w-3.5" />

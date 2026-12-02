@@ -19,12 +19,12 @@ export function DataGuard({
           {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="h-32 animate-pulse rounded-2xl border border-[#EAECEF] bg-white"
+              className="h-32 animate-pulse rounded-2xl border border-[#D4D4D8] bg-white"
             />
           ))}
         </div>
-        <div className="h-72 animate-pulse rounded-2xl border border-[#EAECEF] bg-white" />
-        <div className="h-72 animate-pulse rounded-2xl border border-[#EAECEF] bg-white" />
+        <div className="h-72 animate-pulse rounded-2xl border border-[#D4D4D8] bg-white" />
+        <div className="h-72 animate-pulse rounded-2xl border border-[#D4D4D8] bg-white" />
       </div>
     );
   }

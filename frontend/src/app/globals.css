@@ -4,7 +4,7 @@
   --soc-canvas: #f5f5f7;
   --soc-surface: #ffffff;
   --soc-subtle: #f9f9f9;
-  --soc-border: #eaecef;
+  --soc-border: #d4d4d8;
   --soc-orange: #e85002;
   --soc-orange-deep: #c10801;
   --soc-sunset-mid: #f88f22;
@@ -47,7 +47,7 @@ body {
 
 .soc-card {
   background-color: #ffffff;
-  border: 1px solid #eaecef;
+  border: 1px solid #d4d4d8;
   border-radius: 1rem;
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.04),

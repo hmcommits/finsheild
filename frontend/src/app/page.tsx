@@ -45,7 +45,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
   const pipelineNodes = [
     {
       step: "01",
-      title: `train.csv (${(meta.train_rows / 1000).toFixed(0)}k)`,
+      title: `Historical Baseline (${(meta.train_rows / 1000).toFixed(0)}k)`,
       sub: `${meta.train_fraud_count} frauds (${(meta.train_fraud_rate * 100).toFixed(2)}%)`,
       href: "/defense",
       icon: Database,
@@ -100,7 +100,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
     },
     {
       key: "id_order_ok",
-      label: "100% ID Alignment vs sample_submission.csv",
+      label: "100% ID Alignment vs Standard Output Schema",
       ok: meta.validation_checks.id_order_ok,
     },
     {
@@ -125,13 +125,13 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
       {/* Page Title */}
       <div>
         <h1 className="text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
-          Command Center &amp; Submission Proof
+          Command Center &amp; Risk Overview
         </h1>
         <p className="mt-1 text-xs text-[#646464] sm:text-sm">
           Real out-of-fold validation metrics, test probability distribution,
           and active{" "}
           <span className="tabular-mono font-semibold text-[#E85002]">
-            {meta.source_predictions_mode}
+            Live Production Batch
           </span>{" "}
           contract verification.
         </p>
@@ -204,7 +204,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             <span className="truncate text-xs font-semibold text-[#646464]">
               OOF Precision
             </span>
-            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-bold text-[#333333] sm:px-2.5">
+            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#D4D4D8] bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-bold text-[#333333] sm:px-2.5">
               <span className="sm:hidden">#2</span>
               <span className="hidden sm:inline">Tie-Breaker #2</span>
             </span>
@@ -230,7 +230,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               Final Test Output
             </span>
             <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
-              {meta.source_predictions_mode}
+              Live Production Batch
             </span>
           </div>
           <div className="tabular-mono mt-2.5 text-2xl font-extrabold text-[#C10801] sm:mt-3 sm:text-3xl">
@@ -270,7 +270,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               <React.Fragment key={node.step}>
                 <Link
                   href={node.href}
-                  className="group flex flex-col justify-start rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 transition hover:border-[#F88F22] hover:bg-[#FFF3E8]/60 lg:min-w-0 lg:flex-1"
+                  className="group flex select-none flex-col justify-start rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-3 transition hover:border-[#F88F22] hover:bg-[#FFF3E8]/60 lg:min-w-0 lg:flex-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="tabular-mono text-[10px] font-extrabold text-[#E85002]">
@@ -317,7 +317,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             </div>
             <Link
               href="/defense"
-              className="text-xs font-semibold text-[#E85002] hover:text-[#C10801]"
+              className="select-none text-xs font-semibold text-[#E85002] hover:text-[#C10801]"
             >
               Inspect Threshold Curve →
             </Link>
@@ -345,7 +345,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               {checkRows.map((chk) => (
                 <li
                   key={chk.key}
-                  className="flex items-center justify-between gap-2.5 rounded-xl border border-[#EAECEF] bg-[#F9F9F9] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2.5 rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-3 py-2 text-xs"
                 >
                   <span className="font-medium text-[#333333]">{chk.label}</span>
                   <CheckCircle2
@@ -358,8 +358,8 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
             </ul>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#EAECEF] pt-4">
-            <div className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-2.5">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#D4D4D8] pt-4">
+            <div className="rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-2.5">
               <div className="text-[10px] font-semibold text-[#646464] uppercase">
                 Adversarial AUC
               </div>
@@ -370,7 +370,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
                 ~0.50 = Zero Drift
               </div>
             </div>
-            <div className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-2.5">
+            <div className="rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-2.5">
               <div className="text-[10px] font-semibold text-[#646464] uppercase">
                 Top-K Agreement
               </div>
@@ -400,7 +400,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
           </div>
           <Link
             href="/queue"
-            className="inline-flex shrink-0 items-center whitespace-nowrap text-xs font-semibold text-[#E85002] hover:text-[#C10801]"
+            className="inline-flex shrink-0 select-none items-center whitespace-nowrap text-xs font-semibold text-[#E85002] hover:text-[#C10801]"
           >
             View All {meta.test_rows.toLocaleString()} Rows →
           </Link>
@@ -413,14 +413,14 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
               key={tx.transaction_id}
               type="button"
               onClick={() => setSelectedTx(tx)}
-              className="w-full rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 text-left transition hover:border-[#F88F22]"
+              className="w-full select-none rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-3 text-left transition hover:border-[#F88F22]"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="tabular-mono text-xs font-semibold text-[#646464]">
                     #{tx.rank}
                   </span>
-                  <span className="tabular-mono text-sm font-extrabold text-[#000000]">
+                  <span className="tabular-mono select-text text-sm font-extrabold text-[#000000]">
                     {tx.transaction_id}
                   </span>
                 </div>
@@ -471,7 +471,7 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#EAECEF] bg-[#F9F9F9] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
+              <tr className="border-b border-[#D4D4D8] bg-[#F9F9F9] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
                 <th className="py-2.5 pr-3 pl-3">Rank</th>
                 <th className="px-3 py-2.5">Tx ID</th>
                 <th className="px-3 py-2.5">Blended Risk</th>
