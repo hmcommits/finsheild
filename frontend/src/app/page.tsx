@@ -170,8 +170,8 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
         </div>
 
         <FlipKpiCard
-          backTitle="What is OOF Recall?"
-          backDescription="The share of all actual fraud transactions that the ensemble successfully caught at the chosen threshold."
+          backTitle="OOF Recall"
+          backDescription="Share of all actual frauds caught by the model."
         >
           <div className="flex items-center justify-between gap-1.5">
             <span className="truncate text-xs font-semibold text-[#646464]">
@@ -197,8 +197,8 @@ function CommandCenterContent({ data }: { data: DashboardData }) {
         </FlipKpiCard>
 
         <FlipKpiCard
-          backTitle="What is OOF Precision?"
-          backDescription="Out of all transactions flagged as fraud, the percentage that were truly fraudulent rather than false alarms."
+          backTitle="OOF Precision"
+          backDescription="Share of flagged alerts that were truly fraud."
         >
           <div className="flex items-center justify-between gap-1.5">
             <span className="truncate text-xs font-semibold text-[#646464]">
