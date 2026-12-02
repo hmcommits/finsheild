@@ -224,18 +224,6 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                 <Download className="h-3.5 w-3.5" />
                 Export CSV
               </a>
-
-              {/* Primary Action: AI Copilot (Tablet/Desktop top bar; floating FAB on Mobile) */}
-              <button
-                type="button"
-                onClick={() => openCopilot()}
-                aria-label="Open AI Copilot"
-                title="Open AI Copilot"
-                className="hidden h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:inline-flex"
-              >
-                <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
-                AI Copilot
-              </button>
             </div>
           </div>
 
@@ -252,16 +240,17 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 p-3.5 pb-24 sm:p-6 sm:pb-10">{children}</main>
       </div>
 
-      {/* Mobile Floating Copilot FAB (bottom-right thumb zone) */}
+      {/* Persistent Floating Bottom-Right AI Copilot Button */}
       {!copilotOpen && (
         <button
           type="button"
           onClick={() => openCopilot()}
           aria-label="Open AI Copilot"
-          title="Ask AI Copilot"
-          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#111111] text-white shadow-[0_10px_28px_rgba(0,0,0,0.24)] ring-1 ring-white/15 transition-all duration-200 hover:scale-105 hover:bg-[#000000] active:scale-95 sm:hidden"
+          title="Open AI Copilot"
+          className="fixed right-6 bottom-6 z-40 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#111111] px-4 py-3 text-xs font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#000000] hover:shadow-xl active:scale-95"
         >
-          <Bot className="h-6 w-6 text-[#F88F22]" />
+          <Bot className="h-4 w-4 text-[#F88F22]" />
+          <span>AI Copilot</span>
         </button>
       )}
 
