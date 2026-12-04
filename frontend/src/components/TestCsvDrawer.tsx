@@ -394,10 +394,99 @@ export function TestCsvDrawer() {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-          {viewMode === "table" ? (
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6">
+          {allRows.length === 0 ? (
+            <div className="space-y-3 rounded-2xl border border-[#D4D4D8] bg-[#F9F9F9] p-5">
+              <div className="h-4 w-48 animate-pulse rounded bg-[#EAECEF]" />
+              <div className="h-24 w-full animate-pulse rounded-xl bg-[#EAECEF]" />
+              <div className="h-24 w-full animate-pulse rounded-xl bg-[#EAECEF]" />
+            </div>
+          ) : viewMode === "table" ? (
             <div className="overflow-hidden rounded-2xl border border-[#D4D4D8] bg-white">
-              <div className="overflow-x-auto">
+              {/* Mobile Cards (<768px) */}
+              <div className="divide-y divide-[#EAECEF] md:hidden">
+                {pageRows.length === 0 ? (
+                  <div className="px-4 py-10 text-center text-xs text-[#646464]">
+                    No rows in test.csv match your filter.
+                  </div>
+                ) : (
+                  pageRows.map((row) => {
+                    const isNight =
+                      row.transaction_hour !== null &&
+                      (row.transaction_hour <= 4 || row.transaction_hour >= 23);
+                    return (
+                      <button
+                        key={`${row.rowIndex}-${row.transaction_id}`}
+                        type="button"
+                        onClick={() => inspectInSandbox(row.transaction_id)}
+                        className="w-full px-3.5 py-3 text-left transition hover:bg-[#FFF3E8]/50"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="tabular-mono text-[11px] font-semibold text-[#737373]">
+                              #{row.rowIndex}
+                            </span>
+                            <span className="tabular-mono text-sm font-extrabold text-[#000000]">
+                              {row.transaction_id}
+                            </span>
+                          </div>
+                          <span className="tabular-mono text-xs font-extrabold text-[#111111]">
+                            {fmtCurrency(row.amount)}
+                          </span>
+                        </div>
+
+                        <div className="tabular-mono mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#646464]">
+                          <span>
+                            Channel:{" "}
+                            <strong className="text-[#111111]">
+                              {row.transaction_type}
+                            </strong>
+                          </span>
+                          <span>
+                            Device:{" "}
+                            <strong
+                              className={
+                                row.device_type ? "text-[#111111]" : "text-[#EA6113]"
+                              }
+                            >
+                              {row.device_type || "Missing"}
+                            </strong>
+                          </span>
+                          <span className={isNight ? "font-bold text-[#C10801]" : ""}>
+                            {fmtHour(row.transaction_hour)}
+                          </span>
+                        </div>
+
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                          <div className="tabular-mono flex flex-wrap gap-1 text-[10px]">
+                            <span className="rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-2 py-0.5 font-semibold text-[#333333]">
+                              Loc {row.location_risk ?? "Null"} / Merch{" "}
+                              {row.merchant_risk ?? "Null"}
+                            </span>
+                            {row.new_device === 1 && (
+                              <span className="rounded-full border border-[#FBCFC2] bg-[#FFF1EC] px-2 py-0.5 font-bold text-[#C10801]">
+                                New Dev
+                              </span>
+                            )}
+                            {row.missingCount > 0 && (
+                              <span className="rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2 py-0.5 font-bold text-[#EA6113]">
+                                {row.missingCount} Null
+                              </span>
+                            )}
+                          </div>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E85002]">
+                            <FlaskConical className="h-3 w-3" />
+                            Simulate
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* Desktop Table (>=768px) */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-xs">
                   <thead className="sticky top-0 bg-[#F9F9F9]">
                     <tr className="border-b border-[#D4D4D8] text-[10px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
