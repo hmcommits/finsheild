@@ -293,3 +293,15 @@ export interface CopilotResponse {
   model: string;
   grounded_transaction_id: string | null;
 }
+
+export type BatchUploadStatus = "uploading" | "completed" | "error";
+
+export interface ScoredBatchEntry {
+  id: string;
+  file: File;
+  progress: number;
+  status: BatchUploadStatus;
+  summaryText?: string;
+  errorText?: string;
+  result?: ScoreCsvResponse;
+}
