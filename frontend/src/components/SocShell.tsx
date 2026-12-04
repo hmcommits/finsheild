@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useSoc } from "./SocContext";
 import { CopilotDrawer } from "./CopilotDrawer";
+import { TestCsvDrawer } from "./TestCsvDrawer";
 import { BrandLogo } from "./BrandLogo";
 import { getDownloadPredictionsUrl } from "@/lib/api";
 
@@ -31,6 +32,8 @@ export function SocShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { data, backendOnline, healthChecked, copilotOpen, openCopilot } = useSoc();
+  const currentNav =
+    NAV_ITEMS.find((item) => item.href === pathname) ?? NAV_ITEMS[0];
 
   const activeNav = (
     <div className="flex h-full flex-col justify-between p-4">
@@ -178,7 +181,25 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top Header Bar */}
         <header className="sticky top-0 z-20 border-b border-[#D4D4D8] bg-[#FFFFFF]/95 backdrop-blur-md">
-          <div className="relative flex h-16 items-center justify-between px-4 sm:px-6 lg:h-14 lg:justify-end">
+          <div className="relative flex h-16 items-center justify-between px-4 sm:px-6 lg:h-15">
+            {/* Desktop Left: Active Section & Ensemble Telemetry */}
+            <div className="hidden items-center gap-3 lg:flex">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] text-[#E85002]">
+                <currentNav.icon className="h-4 w-4" />
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="text-sm font-bold text-[#000000]">
+                  {currentNav.label}
+                </span>
+                {data && (
+                  <span className="tabular-mono rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-2.5 py-0.5 text-[11px] font-semibold text-[#646464]">
+                    THR {data.meta.chosen_threshold.toFixed(3)} •{" "}
+                    {data.meta.flagged_count_active}/{data.meta.test_rows.toLocaleString()} flagged
+                  </span>
+                )}
+              </div>
+            </div>
+
             {/* Mobile Left: Menu Trigger */}
             <button
               type="button"
@@ -255,6 +276,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       )}
 
       <CopilotDrawer />
+      <TestCsvDrawer />
     </div>
   );
 }
