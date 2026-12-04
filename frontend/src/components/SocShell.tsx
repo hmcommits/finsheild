@@ -41,10 +41,13 @@ export function SocShell({ children }: { children: React.ReactNode }) {
     healthChecked,
     copilotOpen,
     openCopilot,
+    testCsvOpen,
     setTestCsvOpen,
     runSampleBatch,
     isBatchScoring,
+    batchEntries,
   } = useSoc();
+  const hasCompletedBatch = batchEntries.some((b) => b.status === "completed");
   const currentNav =
     NAV_ITEMS.find((item) => item.href === pathname) ?? NAV_ITEMS[0];
 
@@ -294,11 +297,17 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               )}
 
               {/* Tablet/Desktop Fintech Action Dock */}
-              <div className="hidden items-center gap-1.5 rounded-full border border-[#D4D4D8] bg-[#F9F9F9] p-1 shadow-xs sm:inline-flex">
+              <div className="soc-action-dock hidden items-center gap-1.5 rounded-full p-1 sm:inline-flex">
                 <button
                   type="button"
                   onClick={() => setTestCsvOpen(true)}
-                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4D4D8] bg-white px-3 text-xs font-semibold text-[#111111] shadow-2xs transition hover:border-[#000000] hover:bg-[#F3F4F6]"
+                  aria-expanded={testCsvOpen}
+                  title="Inspect 2,000 raw input transactions (test.csv)"
+                  className={`inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold shadow-2xs transition ${
+                    testCsvOpen
+                      ? "border-[#E85002] bg-[#FFF3E8] text-[#C10801]"
+                      : "border-[#D4D4D8] bg-white text-[#111111] hover:border-[#000000] hover:bg-[#F3F4F6]"
+                  }`}
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-[#E85002]" />
                   <span>View test.csv</span>
@@ -313,7 +322,8 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   disabled={isBatchScoring || !data}
                   onClick={() => runSampleBatch(true)}
-                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-3 text-xs font-semibold text-[#C10801] transition hover:border-[#F88F22] hover:bg-[#FFE3B3]/80 disabled:opacity-50"
+                  title="Score the 25-row stress batch against POST /api/score-csv"
+                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-3 text-xs font-semibold text-[#C10801] transition hover:border-[#F88F22] hover:bg-[#FFE3B3]/80 active:scale-[0.98] disabled:opacity-50"
                 >
                   {isBatchScoring ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E85002]" />
@@ -321,14 +331,19 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                     <Play className="h-3.5 w-3.5 fill-[#E85002] text-[#E85002]" />
                   )}
                   <span>
-                    {isBatchScoring ? "Scoring 25..." : "Run 25-Row Batch"}
+                    {isBatchScoring
+                      ? "Scoring 25..."
+                      : hasCompletedBatch && pathname === "/verify"
+                        ? "Re-run 25-Row Batch"
+                        : "Run 25-Row Batch"}
                   </span>
                 </button>
 
                 <a
                   href={getDownloadPredictionsUrl()}
                   download="predictions.csv"
-                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#E85002] to-[#C10801] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-110"
+                  title="Download validated predictions.csv (2,000 rows)"
+                  className="soc-btn-primary inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold text-white transition active:scale-[0.98]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export CSV
