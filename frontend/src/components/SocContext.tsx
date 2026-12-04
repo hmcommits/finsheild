@@ -8,9 +8,19 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { usePathname } from "next/navigation";
-import { askCopilot, fetchDashboardData, fetchHealth } from "@/lib/api";
-import type { DashboardData, HealthResponse } from "@/lib/types";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  askCopilot,
+  fetchDashboardData,
+  fetchHealth,
+  scoreCsvFile,
+} from "@/lib/api";
+import { buildStressBatchCsv, fmtPct } from "@/lib/format";
+import type {
+  DashboardData,
+  HealthResponse,
+  ScoredBatchEntry,
+} from "@/lib/types";
 
 export interface CopilotChatEntry {
   id: string;
@@ -40,6 +50,17 @@ interface SocContextValue {
   clearCopilotChat: () => void;
   tourOpen: boolean;
   setTourOpen: (open: boolean) => void;
+  testCsvOpen: boolean;
+  setTestCsvOpen: (open: boolean) => void;
+  batchEntries: ScoredBatchEntry[];
+  activeBatchId: string | null;
+  setActiveBatchId: (id: string | null) => void;
+  batchError: string | null;
+  setBatchError: (error: string | null) => void;
+  isBatchScoring: boolean;
+  processBatchFiles: (files: File[]) => void;
+  removeBatchEntry: (id: string) => void;
+  runSampleBatch: (navigateToVerify?: boolean) => void;
 }
 
 const SocContext = createContext<SocContextValue | null>(null);
@@ -63,6 +84,7 @@ function screenLabelFromPath(pathname: string): string {
 
 export function SocProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [data, setData] = useState<DashboardData | null>(null);
   const [dataLoading, setDataLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -77,6 +99,27 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
   const [copilotSelectedTxId, setCopilotSelectedTxId] = useState<string | null>(null);
 
   const [tourOpen, setTourOpen] = useState(false);
+  const [testCsvOpen, setTestCsvOpen] = useState(false);
+
+  const [batchEntries, setBatchEntries] = useState<ScoredBatchEntry[]>([]);
+  const [activeBatchId, setActiveBatchId] = useState<string | null>(null);
+  const [batchError, setBatchError] = useState<string | null>(null);
+
+  const isBatchScoring = batchEntries.some((item) => item.status === "uploading");
+
+  useEffect(() => {
+    if (!isBatchScoring) return;
+    const timer = setInterval(() => {
+      setBatchEntries((prev) =>
+        prev.map((item) =>
+          item.status === "uploading"
+            ? { ...item, progress: Math.min(88, item.progress + 12) }
+            : item
+        )
+      );
+    }, 200);
+    return () => clearInterval(timer);
+  }, [isBatchScoring]);
 
   useEffect(() => {
     let active = true;
@@ -231,6 +274,91 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
     setCopilotMessages([]);
   }, []);
 
+  const scoreSingleFile = useCallback(async (file: File) => {
+    const id = `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const newItem: ScoredBatchEntry = {
+      id,
+      file,
+      progress: 18,
+      status: "uploading",
+    };
+
+    setBatchError(null);
+    setBatchEntries((prev) => [newItem, ...prev]);
+    setActiveBatchId(id);
+
+    try {
+      const res = await scoreCsvFile(file);
+      setBackendOnline(true);
+      const summaryText = `${res.summary.rows_scored.toLocaleString()} rows • ${res.summary.flagged_count.toLocaleString()} flagged (${fmtPct(res.summary.flagged_rate)})`;
+      setBatchEntries((prev) =>
+        prev.map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                progress: 100,
+                status: "completed",
+                summaryText,
+                result: res,
+              }
+            : item
+        )
+      );
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to score uploaded CSV.";
+      setBatchError(msg);
+      setBatchEntries((prev) =>
+        prev.map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                progress: 100,
+                status: "error",
+                errorText: msg,
+              }
+            : item
+        )
+      );
+    }
+  }, []);
+
+  const processBatchFiles = useCallback(
+    (files: File[]) => {
+      for (const file of files) {
+        void scoreSingleFile(file);
+      }
+    },
+    [scoreSingleFile]
+  );
+
+  const removeBatchEntry = useCallback(
+    (id: string) => {
+      const remaining = batchEntries.filter((item) => item.id !== id);
+      setBatchEntries(remaining);
+      if (activeBatchId === id) {
+        const nextCompleted = remaining.find((item) => item.status === "completed");
+        setActiveBatchId(nextCompleted?.id ?? null);
+      }
+    },
+    [activeBatchId, batchEntries]
+  );
+
+  const runSampleBatch = useCallback(
+    (navigateToVerify = false) => {
+      if (!data) return;
+      if (navigateToVerify && pathname !== "/verify") {
+        router.push("/verify");
+      }
+      if (isBatchScoring) return;
+      const csvStr = buildStressBatchCsv(data.test_transactions);
+      const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
+      const file = new File([blob], "stress_batch_25.csv", { type: "text/csv" });
+      void scoreSingleFile(file);
+    },
+    [data, isBatchScoring, pathname, router, scoreSingleFile]
+  );
+
   const value = useMemo<SocContextValue>(
     () => ({
       data,
@@ -251,6 +379,17 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
       clearCopilotChat,
       tourOpen,
       setTourOpen,
+      testCsvOpen,
+      setTestCsvOpen,
+      batchEntries,
+      activeBatchId,
+      setActiveBatchId,
+      batchError,
+      setBatchError,
+      isBatchScoring,
+      processBatchFiles,
+      removeBatchEntry,
+      runSampleBatch,
     }),
     [
       data,
@@ -268,6 +407,14 @@ export function SocProvider({ children }: { children: React.ReactNode }) {
       sendCopilotMessage,
       clearCopilotChat,
       tourOpen,
+      testCsvOpen,
+      batchEntries,
+      activeBatchId,
+      batchError,
+      isBatchScoring,
+      processBatchFiles,
+      removeBatchEntry,
+      runSampleBatch,
     ]
   );
 
