@@ -151,9 +151,10 @@ export function FileUploadCard({
         {/* Uploaded / Scored Files List */}
         {files.length > 0 && (
           <div className="mt-4 space-y-2.5">
-            <div className="flex items-center justify-between text-[11px] font-bold tracking-wider text-[#646464] uppercase">
-              <span>Scoring Queue ({files.length})</span>
-              <span>Click any completed batch to inspect</span>
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-bold tracking-wider text-[#646464] uppercase">
+              <span className="whitespace-nowrap">Scoring Queue ({files.length})</span>
+              <span className="hidden sm:inline">Click any completed batch to inspect</span>
+              <span className="sm:hidden">Tap batch to inspect</span>
             </div>
 
             {files.map((item) => {
@@ -193,9 +194,9 @@ export function FileUploadCard({
                             </span>
                           )}
                         </div>
-                        <div className="tabular-mono mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[#646464]">
+                        <div className="tabular-mono mt-0.5 flex flex-col gap-0.5 text-[11px] text-[#646464] sm:flex-row sm:flex-wrap sm:items-center sm:gap-1.5">
                           <span>{formatFileSize(item.file.size)}</span>
-                          <span>•</span>
+                          <span className="hidden sm:inline">•</span>
                           {isUploading && (
                             <span className="font-medium text-[#E85002]">
                               Scoring with ensemble...

@@ -246,29 +246,30 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Mobile Left: Menu Trigger */}
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              className="-ml-2 inline-flex h-11 w-11 shrink-0 select-none items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
-              aria-label="Open menu"
-            >
-              <Menu className="h-6 w-6" />
-            </button>
-
-            {/* Mobile Center: Symmetrical Brand */}
-            <Link
-              href="/"
-              className="absolute left-1/2 flex -translate-x-1/2 select-none items-center gap-2.5 lg:hidden"
-            >
-              <BrandLogo size="md" />
-              <span
-                className="text-[17px] tracking-wider text-[#000000]"
-                style={{ fontFamily: "var(--font-righteous), sans-serif" }}
+            {/* Mobile & Tablet Left: Menu Trigger + Brand */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                className="-ml-2 inline-flex h-11 w-11 shrink-0 select-none items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6]"
+                aria-label="Open menu"
               >
-                FINSHEILD
-              </span>
-            </Link>
+                <Menu className="h-6 w-6" />
+              </button>
+
+              <Link
+                href="/"
+                className="absolute left-1/2 flex -translate-x-1/2 select-none items-center gap-2 sm:static sm:translate-x-0"
+              >
+                <BrandLogo size="md" />
+                <span
+                  className="text-[17px] tracking-wider text-[#000000]"
+                  style={{ fontFamily: "var(--font-righteous), sans-serif" }}
+                >
+                  FINSHEILD
+                </span>
+              </Link>
+            </div>
 
             {/* Right Controls */}
             <div className="flex shrink-0 items-center gap-2">
@@ -323,12 +324,12 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                   disabled={isBatchScoring || !data}
                   onClick={() => runSampleBatch(true)}
                   title="Score the 25-row stress batch against POST /api/score-csv"
-                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-3 text-xs font-semibold text-[#C10801] transition hover:border-[#F88F22] hover:bg-[#FFE3B3]/80 active:scale-[0.98] disabled:opacity-50"
+                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full bg-[#141414] px-3 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#000000] active:scale-[0.98] disabled:opacity-50"
                 >
                   {isBatchScoring ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E85002]" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F88F22]" />
                   ) : (
-                    <Play className="h-3.5 w-3.5 fill-[#E85002] text-[#E85002]" />
+                    <Play className="h-3.5 w-3.5 fill-[#F88F22] text-[#F88F22]" />
                   )}
                   <span>
                     {isBatchScoring
