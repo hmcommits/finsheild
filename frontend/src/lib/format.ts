@@ -125,6 +125,163 @@ export const SANDBOX_PRESETS: SandboxPreset[] = [
   },
 ];
 
+export const RAW_TEST_CSV_HEADERS = [
+  "transaction_id",
+  "amount",
+  "transaction_hour",
+  "transaction_type",
+  "device_type",
+  "new_device",
+  "failed_attempts",
+  "location_risk",
+  "merchant_risk",
+  "account_age_days",
+  "previous_transactions",
+  "average_transaction_amount",
+  "transactions_last_1h",
+  "international_transaction",
+] as const;
+
+export interface ParsedTestCsvRow {
+  rowIndex: number;
+  transaction_id: string;
+  amount: number | null;
+  transaction_hour: number | null;
+  transaction_type: string;
+  device_type: string | null;
+  new_device: number;
+  failed_attempts: number;
+  location_risk: number | null;
+  merchant_risk: number | null;
+  account_age_days: number;
+  previous_transactions: number;
+  average_transaction_amount: number | null;
+  transactions_last_1h: number;
+  international_transaction: number;
+  missingCount: number;
+}
+
+export function serializeTransactionsToCsv(
+  transactions: TestTransaction[]
+): string {
+  const header = RAW_TEST_CSV_HEADERS.join(",");
+  const rows = transactions.map((t) => {
+    const dev = t.device_type === "Missing" ? "" : t.device_type;
+    return [
+      t.transaction_id,
+      t.amount ?? "",
+      t.transaction_hour,
+      t.transaction_type,
+      dev,
+      t.new_device,
+      t.failed_attempts,
+      t.location_risk ?? "",
+      t.merchant_risk ?? "",
+      t.account_age_days,
+      t.previous_transactions,
+      t.average_transaction_amount ?? "",
+      t.transactions_last_1h,
+      t.international_transaction,
+    ].join(",");
+  });
+  return [header, ...rows].join("\n");
+}
+
+function parseNullableNum(raw: string | undefined): number | null {
+  if (raw === undefined) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const num = Number(trimmed);
+  return Number.isFinite(num) ? num : null;
+}
+
+/**
+ * Parses raw data/test.csv text into typed rows while tracking MCAR missing fields.
+ */
+export function parseRawTestCsvText(csvText: string): ParsedTestCsvRow[] {
+  const lines = csvText
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .filter((line) => line.trim().length > 0);
+  if (lines.length <= 1) return [];
+
+  const headerCells = lines[0].split(",").map((h) => h.trim());
+  const colIdx = new Map<string, number>();
+  headerCells.forEach((h, idx) => colIdx.set(h, idx));
+  const cell = (cols: string[], name: string): string => {
+    const idx = colIdx.get(name);
+    return idx !== undefined ? (cols[idx] ?? "").trim() : "";
+  };
+
+  return lines.slice(1).map((line, i) => {
+    const cols = line.split(",");
+    const amount = parseNullableNum(cell(cols, "amount"));
+    const hour = parseNullableNum(cell(cols, "transaction_hour"));
+    const rawDev = cell(cols, "device_type");
+    const deviceType = rawDev || null;
+    const locRisk = parseNullableNum(cell(cols, "location_risk"));
+    const merchRisk = parseNullableNum(cell(cols, "merchant_risk"));
+    const avgAmt = parseNullableNum(cell(cols, "average_transaction_amount"));
+
+    const missingCount = [deviceType, locRisk, merchRisk, avgAmt].filter(
+      (v) => v === null
+    ).length;
+
+    return {
+      rowIndex: i + 1,
+      transaction_id: cell(cols, "transaction_id"),
+      amount,
+      transaction_hour: hour,
+      transaction_type: cell(cols, "transaction_type") || "Unknown",
+      device_type: deviceType,
+      new_device: Number(cell(cols, "new_device")) || 0,
+      failed_attempts: Number(cell(cols, "failed_attempts")) || 0,
+      location_risk: locRisk,
+      merchant_risk: merchRisk,
+      account_age_days: Number(cell(cols, "account_age_days")) || 0,
+      previous_transactions: Number(cell(cols, "previous_transactions")) || 0,
+      average_transaction_amount: avgAmt,
+      transactions_last_1h: Number(cell(cols, "transactions_last_1h")) || 0,
+      international_transaction:
+        Number(cell(cols, "international_transaction")) || 0,
+      missingCount,
+    };
+  });
+}
+
+export function transactionsToParsedCsvRows(
+  transactions: TestTransaction[]
+): ParsedTestCsvRow[] {
+  return transactions.map((t, idx) => {
+    const dev =
+      t.device_type && t.device_type !== "Missing" ? t.device_type : null;
+    const missingCount = [
+      dev,
+      t.location_risk,
+      t.merchant_risk,
+      t.average_transaction_amount,
+    ].filter((v) => v === null).length;
+    return {
+      rowIndex: idx + 1,
+      transaction_id: t.transaction_id,
+      amount: t.amount,
+      transaction_hour: t.transaction_hour,
+      transaction_type: t.transaction_type,
+      device_type: dev,
+      new_device: t.new_device,
+      failed_attempts: t.failed_attempts,
+      location_risk: t.location_risk,
+      merchant_risk: t.merchant_risk,
+      account_age_days: t.account_age_days,
+      previous_transactions: t.previous_transactions,
+      average_transaction_amount: t.average_transaction_amount,
+      transactions_last_1h: t.transactions_last_1h,
+      international_transaction: t.international_transaction,
+      missingCount,
+    };
+  });
+}
+
 export function buildStressBatchCsv(transactions: TestTransaction[]): string {
   // Build a representative 25-row stress batch (~16% flagged: top risks, borderline edge, and safe rows)
   const sorted = [...transactions].sort((a, b) => a.rank - b.rank);
@@ -153,42 +310,5 @@ export function buildStressBatchCsv(transactions: TestTransaction[]): string {
     if (batch.length >= 25) break;
   }
 
-  const header = [
-    "transaction_id",
-    "amount",
-    "transaction_hour",
-    "transaction_type",
-    "device_type",
-    "new_device",
-    "failed_attempts",
-    "location_risk",
-    "merchant_risk",
-    "account_age_days",
-    "previous_transactions",
-    "average_transaction_amount",
-    "transactions_last_1h",
-    "international_transaction",
-  ].join(",");
-
-  const rows = batch.map((t) => {
-    const dev = t.device_type === "Missing" ? "" : t.device_type;
-    return [
-      t.transaction_id,
-      t.amount ?? "",
-      t.transaction_hour,
-      t.transaction_type,
-      dev,
-      t.new_device,
-      t.failed_attempts,
-      t.location_risk ?? "",
-      t.merchant_risk ?? "",
-      t.account_age_days,
-      t.previous_transactions,
-      t.average_transaction_amount ?? "",
-      t.transactions_last_1h,
-      t.international_transaction,
-    ].join(",");
-  });
-
-  return [header, ...rows].join("\n");
+  return serializeTransactionsToCsv(batch);
 }
