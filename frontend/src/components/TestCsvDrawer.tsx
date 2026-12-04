@@ -1,9 +1,13 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
+  ChevronLeft,
+  ChevronRight,
   FileCode2,
   FileSpreadsheet,
+  FlaskConical,
   Search,
   Table2,
   X,
@@ -11,6 +15,8 @@ import {
 import { useSoc } from "./SocContext";
 import { fetchRawTestCsvText } from "@/lib/api";
 import {
+  fmtCurrency,
+  fmtHour,
   parseRawTestCsvText,
   serializeTransactionsToCsv,
   transactionsToParsedCsvRows,
@@ -18,8 +24,10 @@ import {
 
 type DrawerViewMode = "table" | "raw";
 type CsvFilterMode = "all" | "missing" | "night" | "device_intl";
+const CSV_PAGE_SIZE = 50;
 
 export function TestCsvDrawer() {
+  const router = useRouter();
   const { data, backendOnline, testCsvOpen, setTestCsvOpen } = useSoc();
   const [viewMode, setViewMode] = useState<DrawerViewMode>("table");
   const [liveCsvText, setLiveCsvText] = useState<string | null>(null);
@@ -130,6 +138,22 @@ export function TestCsvDrawer() {
   const isFetchingLive =
     testCsvOpen && backendOnline && !liveCsvText && !attemptedLive;
   const isLiveSource = Boolean(liveCsvText);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / CSV_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageRows = useMemo(
+    () =>
+      filteredRows.slice(
+        (safePage - 1) * CSV_PAGE_SIZE,
+        safePage * CSV_PAGE_SIZE
+      ),
+    [filteredRows, safePage]
+  );
+
+  const inspectInSandbox = (txId: string) => {
+    setTestCsvOpen(false);
+    router.push(`/sandbox?tx=${encodeURIComponent(txId)}`);
+  };
 
   if (!testCsvOpen) return null;
 
@@ -327,10 +351,214 @@ export function TestCsvDrawer() {
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-          <div className="rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-4 text-xs text-[#646464]">
-            Showing page {page} — {filteredRows.length.toLocaleString()} matching rows ({rawCsvText.length.toLocaleString()} bytes) in{" "}
-            <strong className="text-[#111111]">{viewMode}</strong> mode.
-          </div>
+          {viewMode === "table" ? (
+            <div className="overflow-hidden rounded-2xl border border-[#D4D4D8] bg-white">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="sticky top-0 bg-[#F9F9F9]">
+                    <tr className="border-b border-[#D4D4D8] text-[10px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
+                      <th className="py-2.5 pr-2 pl-3.5">#</th>
+                      <th className="px-2.5 py-2.5">Tx ID</th>
+                      <th className="px-2.5 py-2.5">Amount</th>
+                      <th className="px-2.5 py-2.5">Avg Spend</th>
+                      <th className="px-2.5 py-2.5">Hour</th>
+                      <th className="px-2.5 py-2.5">Channel</th>
+                      <th className="px-2.5 py-2.5">Device</th>
+                      <th className="px-2.5 py-2.5">New Dev</th>
+                      <th className="px-2.5 py-2.5">Failed</th>
+                      <th className="px-2.5 py-2.5">Loc Risk</th>
+                      <th className="px-2.5 py-2.5">Merch Risk</th>
+                      <th className="px-2.5 py-2.5">Acct Age</th>
+                      <th className="px-2.5 py-2.5">Prior Tx</th>
+                      <th className="px-2.5 py-2.5">1h Vel</th>
+                      <th className="px-2.5 py-2.5">Intl</th>
+                      <th className="py-2.5 pr-3.5 pl-2.5 text-right">Sandbox</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#EAECEF]">
+                    {pageRows.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={16}
+                          className="py-10 text-center text-xs text-[#646464]"
+                        >
+                          No rows in test.csv match your filter.
+                        </td>
+                      </tr>
+                    ) : (
+                      pageRows.map((row) => {
+                        const isNight =
+                          row.transaction_hour !== null &&
+                          (row.transaction_hour <= 4 ||
+                            row.transaction_hour >= 23);
+                        return (
+                          <tr
+                            key={`${row.rowIndex}-${row.transaction_id}`}
+                            onClick={() => inspectInSandbox(row.transaction_id)}
+                            className="cursor-pointer transition hover:bg-[#FFF3E8]/45"
+                          >
+                            <td className="tabular-mono py-2 pr-2 pl-3.5 whitespace-nowrap text-[#737373]">
+                              {row.rowIndex}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap font-bold text-[#000000]">
+                              {row.transaction_id}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap font-semibold text-[#111111]">
+                              {fmtCurrency(row.amount)}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap">
+                              {row.average_transaction_amount !== null ? (
+                                <span className="text-[#333333]">
+                                  {fmtCurrency(row.average_transaction_amount)}
+                                </span>
+                              ) : (
+                                <span className="rounded bg-[#FFF7EB] px-1.5 py-0.5 text-[10px] font-semibold text-[#EA6113]">
+                                  Missing
+                                </span>
+                              )}
+                            </td>
+                            <td
+                              className={`tabular-mono px-2.5 py-2 whitespace-nowrap ${
+                                isNight
+                                  ? "font-bold text-[#C10801]"
+                                  : "text-[#333333]"
+                              }`}
+                            >
+                              {fmtHour(row.transaction_hour)}
+                            </td>
+                            <td className="px-2.5 py-2 whitespace-nowrap text-[#333333]">
+                              {row.transaction_type}
+                            </td>
+                            <td className="px-2.5 py-2 whitespace-nowrap">
+                              {row.device_type ? (
+                                <span className="text-[#333333]">
+                                  {row.device_type}
+                                </span>
+                              ) : (
+                                <span className="rounded bg-[#FFF7EB] px-1.5 py-0.5 text-[10px] font-semibold text-[#EA6113]">
+                                  Missing
+                                </span>
+                              )}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap">
+                              {row.new_device === 1 ? (
+                                <span className="rounded-full bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-bold text-[#C10801]">
+                                  1
+                                </span>
+                              ) : (
+                                <span className="text-[#737373]">0</span>
+                              )}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap text-[#333333]">
+                              {row.failed_attempts}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap">
+                              {row.location_risk !== null ? (
+                                <span
+                                  className={
+                                    row.location_risk >= 75
+                                      ? "font-bold text-[#C10801]"
+                                      : "text-[#333333]"
+                                  }
+                                >
+                                  {row.location_risk}
+                                </span>
+                              ) : (
+                                <span className="rounded bg-[#FFF7EB] px-1.5 py-0.5 text-[10px] font-semibold text-[#EA6113]">
+                                  Missing
+                                </span>
+                              )}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap">
+                              {row.merchant_risk !== null ? (
+                                <span
+                                  className={
+                                    row.merchant_risk >= 75
+                                      ? "font-bold text-[#C10801]"
+                                      : "text-[#333333]"
+                                  }
+                                >
+                                  {row.merchant_risk}
+                                </span>
+                              ) : (
+                                <span className="rounded bg-[#FFF7EB] px-1.5 py-0.5 text-[10px] font-semibold text-[#EA6113]">
+                                  Missing
+                                </span>
+                              )}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap text-[#646464]">
+                              {row.account_age_days.toLocaleString()}d
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap text-[#646464]">
+                              {row.previous_transactions.toLocaleString()}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap text-[#333333]">
+                              {row.transactions_last_1h}
+                            </td>
+                            <td className="tabular-mono px-2.5 py-2 whitespace-nowrap">
+                              {row.international_transaction === 1 ? (
+                                <span className="rounded-full bg-[#FFF1EC] px-2 py-0.5 text-[10px] font-bold text-[#C10801]">
+                                  1
+                                </span>
+                              ) : (
+                                <span className="text-[#737373]">0</span>
+                              )}
+                            </td>
+                            <td className="py-2 pr-3.5 pl-2.5 text-right whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E85002]">
+                                <FlaskConical className="h-3 w-3" />
+                                Simulate
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Pagination */}
+              <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#D4D4D8] bg-[#F9F9F9] px-4 py-3 text-xs text-[#646464] sm:flex-row">
+                <div className="tabular-mono">
+                  Showing{" "}
+                  {filteredRows.length === 0
+                    ? 0
+                    : (safePage - 1) * CSV_PAGE_SIZE + 1}
+                  –
+                  {Math.min(safePage * CSV_PAGE_SIZE, filteredRows.length)} of{" "}
+                  {filteredRows.length.toLocaleString()} rows
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="inline-flex select-none items-center gap-1 rounded-full border border-[#D4D4D8] bg-white px-3 py-1 font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Prev
+                  </button>
+                  <span className="tabular-mono px-2 font-semibold text-[#111111]">
+                    Page {safePage} / {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    className="inline-flex select-none items-center gap-1 rounded-full border border-[#D4D4D8] bg-white px-3 py-1 font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-4 text-xs text-[#646464]">
+              Raw CSV mode ({rawCsvText.length.toLocaleString()} bytes) ready.
+            </div>
+          )}
         </div>
       </aside>
     </div>
