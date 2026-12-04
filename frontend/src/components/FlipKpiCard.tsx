@@ -43,17 +43,17 @@ export function FlipKpiCard({
     : "soc-card text-[#111111]";
 
   const infoBtnTone = isBrand
-    ? "text-white/35 hover:text-white/95 focus-visible:text-white/95"
-    : "text-[#9CA3AF]/45 hover:text-[#4B5563] focus-visible:text-[#4B5563]";
+    ? "bg-white/20 text-white ring-1 ring-white/35 group-hover:bg-white/30 hover:scale-105 focus-visible:ring-2 focus-visible:ring-white"
+    : "border border-[#D4D4D8] bg-[#F9F9F9] text-[#52525B] group-hover:border-[#E85002]/50 group-hover:bg-[#FFF3E8] group-hover:text-[#E85002] hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#E85002]";
 
   const backFlipTone = isBrand
-    ? "text-white/55 hover:text-white"
-    : "text-[#9CA3AF]/75 hover:text-[#111111]";
+    ? "bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+    : "border border-[#D4D4D8] bg-[#F9F9F9] text-[#333333] hover:border-[#E85002]/50 hover:text-[#E85002]";
 
   return (
     <div
       ref={cardRef}
-      className="relative h-full"
+      className="group relative h-full"
       style={{
         perspective: "1200px",
         zIndex: flipped ? 20 : "auto",
@@ -69,7 +69,8 @@ export function FlipKpiCard({
       >
         {/* Front Face */}
         <div
-          className={`${cardSurface} relative h-full min-h-[132px] p-4 sm:min-h-[140px] sm:p-5 ${
+          onClick={() => setFlipped(true)}
+          className={`${cardSurface} relative h-full min-h-[146px] cursor-pointer select-none p-4 transition-shadow duration-200 hover:shadow-md sm:min-h-[164px] sm:p-5 ${
             flipped ? "pointer-events-none" : ""
           }`}
           style={{
@@ -87,7 +88,8 @@ export function FlipKpiCard({
             }}
             aria-label={`Explain ${backTitle}`}
             aria-expanded={flipped}
-            className={`absolute right-1.5 bottom-1.5 z-10 flex h-7 w-7 cursor-pointer select-none items-center justify-center rounded-full transition-all duration-200 hover:scale-110 focus:outline-none ${infoBtnTone}`}
+            title={`Click card or i icon to explain ${backTitle}`}
+            className={`absolute right-2.5 bottom-2.5 z-10 flex h-7 w-7 cursor-pointer select-none items-center justify-center rounded-full transition-all duration-200 focus:outline-none ${infoBtnTone}`}
           >
             <Info className="h-3.5 w-3.5" />
           </button>
@@ -105,7 +107,7 @@ export function FlipKpiCard({
             }
           }}
           aria-label={`Flip ${backTitle} card back`}
-          className={`${cardSurface} absolute inset-0 flex h-full cursor-pointer flex-col justify-between gap-1.5 overflow-hidden p-3.5 select-none sm:p-5 ${
+          className={`${cardSurface} absolute inset-0 flex h-full min-h-[146px] cursor-pointer flex-col justify-between gap-2 overflow-y-auto p-3.5 select-none sm:min-h-[164px] sm:p-4 ${
             flipped ? "" : "pointer-events-none"
           }`}
           style={{
@@ -117,24 +119,24 @@ export function FlipKpiCard({
           }}
         >
           <span
-            className={`truncate text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${
-              isBrand ? "text-white/80" : "text-[#E85002]"
+            className={`shrink-0 text-[10px] leading-tight font-bold tracking-wider uppercase sm:text-[11px] ${
+              isBrand ? "text-white/85" : "text-[#E85002]"
             }`}
           >
             {backTitle}
           </span>
 
           <p
-            className={`my-auto text-[11px] leading-snug font-medium sm:text-xs sm:leading-relaxed ${
+            className={`text-[11px] leading-[1.45] font-medium sm:text-xs sm:leading-[1.45] ${
               isBrand ? "text-white/95" : "text-[#333333]"
             }`}
           >
             {backDescription}
           </p>
 
-          <div className="flex items-center justify-end">
+          <div className="flex shrink-0 items-center justify-end">
             <span
-              className={`inline-flex items-center gap-1 text-[10px] font-semibold transition-colors ${backFlipTone}`}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-colors ${backFlipTone}`}
             >
               <RotateCcw className="h-3 w-3" />
               Back
