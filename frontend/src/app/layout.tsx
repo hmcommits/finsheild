@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 const righteous = Righteous({ variable: "--font-righteous", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: "FINSHEILD — Fraud Intelligence Platform",
+  title: "FINSHEILD",
   description:
     "FINSHEILD AI/ML Fraud Transaction Detection Platform — XGBoost + CatBoost + ExtraTrees Ensemble & TreeSHAP Explainability",
 };

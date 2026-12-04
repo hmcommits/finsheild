@@ -55,18 +55,18 @@ export function SocShell({ children }: { children: React.ReactNode }) {
     <div className="flex h-full flex-col justify-between p-4">
       <div>
         {/* Brand */}
-        <Link href="/" className="mb-6 flex select-none items-center gap-3 px-2 pt-1">
-          <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
-          <div>
+        <Link href="/" className="mb-6 block select-none px-2 pt-1">
+          <div className="flex items-center gap-2.5">
+            <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
             <div
-              className="text-base tracking-wider text-[#000000]"
+              className="text-lg leading-none tracking-wider text-[#000000]"
               style={{ fontFamily: "var(--font-righteous), sans-serif" }}
             >
               FINSHEILD
             </div>
-            <div className="tabular-mono text-[10px] font-bold tracking-wider text-[#E85002] uppercase">
-              Fraud Intelligence
-            </div>
+          </div>
+          <div className="mt-1.5 pl-0.5 text-[10px] font-bold tracking-[0.12em] text-[#E85002] uppercase">
+            Fraud Intelligence Platform
           </div>
         </Link>
 
@@ -259,14 +259,19 @@ export function SocShell({ children }: { children: React.ReactNode }) {
 
               <Link
                 href="/"
-                className="absolute left-1/2 flex -translate-x-1/2 select-none items-center gap-2 sm:static sm:translate-x-0"
+                className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center select-none sm:static sm:translate-x-0 sm:items-start"
               >
-                <BrandLogo size="md" />
-                <span
-                  className="text-[17px] tracking-wider text-[#000000]"
-                  style={{ fontFamily: "var(--font-righteous), sans-serif" }}
-                >
-                  FINSHEILD
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <BrandLogo size="sm" />
+                  <span
+                    className="text-[16px] leading-none tracking-wider text-[#000000] sm:text-[17px]"
+                    style={{ fontFamily: "var(--font-righteous), sans-serif" }}
+                  >
+                    FINSHEILD
+                  </span>
+                </div>
+                <span className="mt-0.5 text-[8px] leading-none font-bold tracking-[0.09em] whitespace-nowrap text-[#E85002] uppercase sm:text-[9px]">
+                  Fraud Intelligence Platform
                 </span>
               </Link>
             </div>
