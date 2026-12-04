@@ -25,6 +25,7 @@ function VerifyContent() {
     processBatchFiles,
     removeBatchEntry,
     runSampleBatch,
+    setTestCsvOpen,
   } = useSoc();
 
   const activeEntry = batchEntries.find((item) => item.id === activeBatchId) ?? null;
@@ -83,14 +84,25 @@ function VerifyContent() {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
-          <FileCheck2 className="h-5 w-5 shrink-0 text-[#E85002]" />
-          Batch CSV Scorer &amp; Contract Verifier
-        </h1>
-        <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-          Upload any transaction CSV to score rows in real time with the FINSHEILD ensemble, verify schema rules, and export predictions.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#000000] sm:text-2xl">
+            <FileCheck2 className="h-5 w-5 shrink-0 text-[#E85002]" />
+            Batch CSV Scorer &amp; Contract Verifier
+          </h1>
+          <p className="mt-1 text-xs text-[#646464] sm:text-sm">
+            Upload any transaction CSV to score rows in real time with the FINSHEILD ensemble, verify schema rules, and export predictions.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setTestCsvOpen(true)}
+          className="inline-flex w-full select-none items-center justify-center gap-1.5 rounded-full border border-[#D4D4D8] bg-white px-4 py-2 text-xs font-semibold text-[#111111] shadow-2xs transition hover:border-[#000000] hover:bg-[#F9F9F9] sm:w-auto"
+        >
+          <FileSpreadsheet className="h-3.5 w-3.5 text-[#E85002]" />
+          Inspect Raw test.csv (2,000 rows)
+        </button>
       </div>
 
       {/* Personalized File Upload Card */}
