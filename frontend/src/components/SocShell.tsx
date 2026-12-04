@@ -36,7 +36,6 @@ export function SocShell({ children }: { children: React.ReactNode }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const {
     data,
-    health,
     backendOnline,
     healthChecked,
     copilotOpen,
@@ -278,27 +277,13 @@ export function SocShell({ children }: { children: React.ReactNode }) {
 
             {/* Right Controls */}
             <div className="flex shrink-0 items-center gap-2">
-              {healthChecked && (
+              {healthChecked && !backendOnline && (
                 <div
-                  title={
-                    backendOnline
-                      ? `Backend API Online (${health?.llm_provider || "ready"})`
-                      : "Backend API Offline — live sandbox & CSV scoring unavailable"
-                  }
-                  className={`hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold xl:inline-flex ${
-                    backendOnline
-                      ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#15803D]"
-                      : "border-[#FFE3B3] bg-[#FFF7EB] text-[#EA6113]"
-                  }`}
+                  title="Backend API Offline — live sandbox & CSV scoring unavailable"
+                  className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 text-[11px] font-semibold text-[#EA6113] sm:inline-flex"
                 >
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${
-                      backendOnline ? "bg-[#10B981]" : "bg-[#F88F22]"
-                    }`}
-                  />
-                  {backendOnline
-                    ? `Live API · ${health?.llm_provider || "ready"}`
-                    : "API Offline"}
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F88F22]" />
+                  API Offline
                 </div>
               )}
 
