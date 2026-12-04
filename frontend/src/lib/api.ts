@@ -114,3 +114,15 @@ export async function askCopilot(
 export function getDownloadPredictionsUrl(): string {
   return `${API_BASE}/api/download-predictions`;
 }
+
+export function getDownloadTestCsvUrl(): string {
+  return `${API_BASE}/api/download-test-csv`;
+}
+
+export async function fetchRawTestCsvText(): Promise<string> {
+  const res = await fetch(getDownloadTestCsvUrl(), { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error(`Failed to load test.csv (${res.status})`);
+  }
+  return res.text();
+}
