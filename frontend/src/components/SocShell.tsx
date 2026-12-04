@@ -7,10 +7,13 @@ import {
   Bot,
   Download,
   FileCheck2,
+  FileSpreadsheet,
   FlaskConical,
   LayoutDashboard,
   ListFilter,
+  Loader2,
   Menu,
+  Play,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -31,7 +34,17 @@ const NAV_ITEMS = [
 export function SocShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { data, backendOnline, healthChecked, copilotOpen, openCopilot } = useSoc();
+  const {
+    data,
+    health,
+    backendOnline,
+    healthChecked,
+    copilotOpen,
+    openCopilot,
+    setTestCsvOpen,
+    runSampleBatch,
+    isBatchScoring,
+  } = useSoc();
   const currentNav =
     NAV_ITEMS.find((item) => item.href === pathname) ?? NAV_ITEMS[0];
 
@@ -226,25 +239,71 @@ export function SocShell({ children }: { children: React.ReactNode }) {
 
             {/* Right Controls */}
             <div className="flex shrink-0 items-center gap-2">
-              {healthChecked && !backendOnline && (
+              {healthChecked && (
                 <div
-                  title="Backend API Offline — live sandbox & CSV scoring unavailable"
-                  className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF7EB] px-2.5 text-[11px] font-semibold text-[#EA6113] sm:inline-flex"
+                  title={
+                    backendOnline
+                      ? `Backend API Online (${health?.llm_provider || "ready"})`
+                      : "Backend API Offline — live sandbox & CSV scoring unavailable"
+                  }
+                  className={`hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold xl:inline-flex ${
+                    backendOnline
+                      ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#15803D]"
+                      : "border-[#FFE3B3] bg-[#FFF7EB] text-[#EA6113]"
+                  }`}
                 >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F88F22]" />
-                  API Offline
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${
+                      backendOnline ? "bg-[#10B981]" : "bg-[#F88F22]"
+                    }`}
+                  />
+                  {backendOnline
+                    ? `Live API · ${health?.llm_provider || "ready"}`
+                    : "API Offline"}
                 </div>
               )}
 
-              {/* Export CSV on Tablet/Desktop (lives inside mobile drawer on phones) */}
-              <a
-                href={getDownloadPredictionsUrl()}
-                download="predictions.csv"
-                className="hidden h-9 select-none items-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:inline-flex"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Export CSV
-              </a>
+              {/* Tablet/Desktop Fintech Action Dock */}
+              <div className="hidden items-center gap-1.5 rounded-full border border-[#D4D4D8] bg-[#F9F9F9] p-1 shadow-xs sm:inline-flex">
+                <button
+                  type="button"
+                  onClick={() => setTestCsvOpen(true)}
+                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4D4D8] bg-white px-3 text-xs font-semibold text-[#111111] shadow-2xs transition hover:border-[#000000] hover:bg-[#F3F4F6]"
+                >
+                  <FileSpreadsheet className="h-3.5 w-3.5 text-[#E85002]" />
+                  <span>View test.csv</span>
+                  {data && (
+                    <span className="tabular-mono hidden rounded-full bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-bold text-[#646464] md:inline">
+                      {data.meta.test_rows.toLocaleString()}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isBatchScoring || !data}
+                  onClick={() => runSampleBatch(true)}
+                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-3 text-xs font-semibold text-[#C10801] transition hover:border-[#F88F22] hover:bg-[#FFE3B3]/80 disabled:opacity-50"
+                >
+                  {isBatchScoring ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E85002]" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5 fill-[#E85002] text-[#E85002]" />
+                  )}
+                  <span>
+                    {isBatchScoring ? "Scoring 25..." : "Run 25-Row Batch"}
+                  </span>
+                </button>
+
+                <a
+                  href={getDownloadPredictionsUrl()}
+                  download="predictions.csv"
+                  className="inline-flex h-8 select-none items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#E85002] to-[#C10801] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-110"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Export CSV
+                </a>
+              </div>
             </div>
           </div>
 
