@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -10,110 +10,25 @@ import {
   XCircle,
 } from "lucide-react";
 import { DataGuard } from "@/components/DataGuard";
-import { FileUploadCard, type UploadedCsvItem } from "@/components/FileUploadCard";
-import { scoreCsvFile } from "@/lib/api";
-import { buildStressBatchCsv, fmtCurrency, fmtHour, fmtPct } from "@/lib/format";
-import type { DashboardData, ScoreCsvResponse } from "@/lib/types";
+import { FileUploadCard } from "@/components/FileUploadCard";
+import { useSoc } from "@/components/SocContext";
+import { fmtCurrency, fmtHour, fmtPct } from "@/lib/format";
 
-interface ScoredFileEntry extends UploadedCsvItem {
-  result?: ScoreCsvResponse;
-}
+function VerifyContent() {
+  const {
+    batchEntries,
+    activeBatchId,
+    setActiveBatchId,
+    batchError,
+    setBatchError,
+    isBatchScoring,
+    processBatchFiles,
+    removeBatchEntry,
+    runSampleBatch,
+  } = useSoc();
 
-function VerifyContent({ data }: { data: DashboardData }) {
-  const [entries, setEntries] = useState<ScoredFileEntry[]>([]);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const isScoring = entries.some((item) => item.status === "uploading");
-  const activeEntry = entries.find((item) => item.id === activeId) ?? null;
+  const activeEntry = batchEntries.find((item) => item.id === activeBatchId) ?? null;
   const result = activeEntry?.result ?? null;
-
-  // Smoothly advance active upload progress toward 88% while awaiting API scoring
-  useEffect(() => {
-    if (!isScoring) return;
-    const timer = setInterval(() => {
-      setEntries((prev) =>
-        prev.map((item) =>
-          item.status === "uploading"
-            ? { ...item, progress: Math.min(88, item.progress + 12) }
-            : item
-        )
-      );
-    }, 200);
-    return () => clearInterval(timer);
-  }, [isScoring]);
-
-  const processFile = async (file: File) => {
-    const id = `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    const newItem: ScoredFileEntry = {
-      id,
-      file,
-      progress: 18,
-      status: "uploading",
-    };
-
-    setError(null);
-    setEntries((prev) => [newItem, ...prev]);
-    setActiveId(id);
-
-    try {
-      const res = await scoreCsvFile(file);
-      const summaryText = `${res.summary.rows_scored.toLocaleString()} rows • ${res.summary.flagged_count.toLocaleString()} flagged (${fmtPct(res.summary.flagged_rate)})`;
-      setEntries((prev) =>
-        prev.map((item) =>
-          item.id === id
-            ? {
-                ...item,
-                progress: 100,
-                status: "completed",
-                summaryText,
-                result: res,
-              }
-            : item
-        )
-      );
-    } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : "Failed to score uploaded CSV.";
-      setError(msg);
-      setEntries((prev) =>
-        prev.map((item) =>
-          item.id === id
-            ? {
-                ...item,
-                progress: 100,
-                status: "error",
-                errorText: msg,
-              }
-            : item
-        )
-      );
-    }
-  };
-
-  const handleFilesAdded = (newFiles: File[]) => {
-    for (const file of newFiles) {
-      void processFile(file);
-    }
-  };
-
-  const handleFileRemove = (id: string) => {
-    setEntries((prev) => {
-      const next = prev.filter((item) => item.id !== id);
-      if (activeId === id) {
-        const nextCompleted = next.find((item) => item.status === "completed");
-        setActiveId(nextCompleted?.id ?? null);
-      }
-      return next;
-    });
-  };
-
-  const handleStressBatch = () => {
-    const csvStr = buildStressBatchCsv(data.test_transactions);
-    const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
-    const file = new File([blob], "stress_batch_25.csv", { type: "text/csv" });
-    void processFile(file);
-  };
 
   const handleDownloadScoredCsv = () => {
     if (!result) return;
@@ -180,25 +95,25 @@ function VerifyContent({ data }: { data: DashboardData }) {
 
       {/* Personalized File Upload Card */}
       <FileUploadCard
-        files={entries}
-        activeFileId={activeId}
-        disabled={isScoring}
-        onFilesAdded={handleFilesAdded}
+        files={batchEntries}
+        activeFileId={activeBatchId}
+        disabled={isBatchScoring}
+        onFilesAdded={processBatchFiles}
         onFileSelect={(id) => {
-          setError(null);
-          setActiveId(id);
+          setBatchError(null);
+          setActiveBatchId(id);
         }}
-        onFileRemove={handleFileRemove}
-        onRunSampleBatch={handleStressBatch}
+        onFileRemove={removeBatchEntry}
+        onRunSampleBatch={() => runSampleBatch(false)}
       />
 
       {/* Error Message */}
-      {error && (
+      {batchError && (
         <div className="flex items-start gap-2.5 rounded-2xl border border-[#FBCFC2] bg-[#FFF1EC] p-4 text-xs text-[#C10801]">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#C10801]" />
           <div>
             <div className="font-bold">CSV Scoring / Validation Error</div>
-            <p className="mt-1 text-[#333333]">{error}</p>
+            <p className="mt-1 text-[#333333]">{batchError}</p>
           </div>
         </div>
       )}
@@ -408,7 +323,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
 export default function VerifyPage() {
   return (
     <DataGuard>
-      {(data) => <VerifyContent data={data} />}
+      {() => <VerifyContent />}
     </DataGuard>
   );
 }

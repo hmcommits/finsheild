@@ -11,16 +11,10 @@ import {
   UploadCloud,
 } from "lucide-react";
 
-export type UploadStatus = "uploading" | "completed" | "error";
+import type { BatchUploadStatus, ScoredBatchEntry } from "@/lib/types";
 
-export interface UploadedCsvItem {
-  id: string;
-  file: File;
-  progress: number;
-  status: UploadStatus;
-  summaryText?: string;
-  errorText?: string;
-}
+export type UploadStatus = BatchUploadStatus;
+export type UploadedCsvItem = ScoredBatchEntry;
 
 interface FileUploadCardProps {
   files: UploadedCsvItem[];
