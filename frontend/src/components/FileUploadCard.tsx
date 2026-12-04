@@ -84,10 +84,19 @@ export function FileUploadCard({
           type="button"
           disabled={disabled}
           onClick={onRunSampleBatch}
-          className="inline-flex w-full shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] disabled:opacity-50 sm:w-auto sm:py-1.5"
+          className="soc-btn-primary inline-flex w-full shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold text-white transition active:scale-[0.98] disabled:opacity-50 sm:w-auto sm:py-1.5"
         >
-          <Play className="h-3.5 w-3.5" />
-          Run 25-Row Sample Batch
+          {disabled ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              Scoring 25-Row Batch...
+            </>
+          ) : (
+            <>
+              <Play className="h-3.5 w-3.5 fill-white" />
+              Run 25-Row Sample Batch
+            </>
+          )}
         </button>
       </div>
 
