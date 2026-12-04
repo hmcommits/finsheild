@@ -57,6 +57,7 @@ load_dotenv(BACKEND_DIR / ".env")
 BUNDLE_PATH = BACKEND_DIR / "model_bundle.joblib"
 DASHBOARD_JSON_PATH = PROJECT_ROOT / "frontend" / "public" / "data" / "dashboard_data.json"
 PREDICTIONS_CSV_PATH = PROJECT_ROOT / "data" / "predictions.csv"
+TEST_CSV_PATH = PROJECT_ROOT / "data" / "test.csv"
 SAMPLE_SUB_CSV_PATH = PROJECT_ROOT / "data" / "sample_submission.csv"
 
 REQUIRED_RAW_FEATURE_COLS = [
@@ -678,6 +679,18 @@ def download_predictions() -> FileResponse:
         media_type="text/csv",
         filename="predictions.csv",
         headers={"Content-Disposition": 'attachment; filename="predictions.csv"'},
+    )
+
+
+@app.get("/api/download-test-csv")
+def download_test_csv() -> FileResponse:
+    if not TEST_CSV_PATH.exists():
+        raise HTTPException(status_code=404, detail="Input test.csv not found in data/.")
+    return FileResponse(
+        path=TEST_CSV_PATH,
+        media_type="text/csv",
+        filename="test.csv",
+        headers={"Content-Disposition": 'attachment; filename="test.csv"'},
     )
 
 
