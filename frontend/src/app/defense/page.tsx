@@ -96,11 +96,11 @@ function DefenseContent({ data }: { data: DashboardData }) {
             Threshold Lab, Model Showdown &amp; Data Forensics
           </h1>
           <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-            Out-of-fold validation evidence computed directly from training and{" "}
-            <span className="tabular-mono font-mono font-semibold text-[#111111]">
-              train.csv
+            Out-of-fold validation evidence computed directly from the{" "}
+            <span className="tabular-mono font-semibold text-[#111111]">
+              8,000-transaction
             </span>{" "}
-            (8,000 rows).
+            historical baseline.
           </p>
         </div>
       </div>
@@ -131,7 +131,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(0.5)}
-              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
+              className={`select-none rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 isTrap
                   ? "border-[#C10801] bg-[#C10801] text-white"
                   : "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801] hover:bg-[#FFE3D8]"
@@ -142,7 +142,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={() => setSelectedThr(meta.chosen_threshold)}
-              className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
+              className={`select-none rounded-full border px-3 py-1.5 text-center text-[11px] font-bold transition sm:whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 isOptimal
                   ? "border-[#E85002] bg-[#E85002] text-white shadow-xs"
                   : "border-[#FFE3B3] bg-[#FFF3E8] text-[#E85002] hover:bg-[#FFE3B3]"
@@ -154,7 +154,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Slider Control + Live KPI Readout */}
-        <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 sm:p-4">
+        <div className="rounded-2xl border border-[#D4D4D8] bg-[#F9F9F9] p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="text-xs font-semibold text-[#646464]">
@@ -338,7 +338,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
           </div>
 
           {/* 2x2 Confusion Matrix */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-4">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#D4D4D8] bg-[#F9F9F9] p-4">
             <div>
               <h3 className="text-xs font-bold tracking-wider text-[#646464] uppercase">
                 Live OOF 2×2 Confusion Matrix
@@ -384,7 +384,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#EAECEF] bg-white p-3">
+                <div className="rounded-xl border border-[#D4D4D8] bg-white p-3">
                   <div className="text-[10px] font-bold text-[#646464] uppercase">
                     True Negative (TN)
                   </div>
@@ -396,7 +396,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
               </div>
             </div>
 
-            <div className="tabular-mono mt-4 flex flex-wrap justify-between gap-2 border-t border-[#EAECEF] pt-3 text-[11px] font-medium text-[#646464]">
+            <div className="tabular-mono mt-4 flex flex-wrap justify-between gap-2 border-t border-[#D4D4D8] pt-3 text-[11px] font-medium text-[#646464]">
               <span>OOF Flag Rate: {fmtPct(activePoint.oof_flag_rate)}</span>
               <span>Test Flagged: {activePoint.test_flagged}</span>
             </div>
@@ -603,12 +603,12 @@ function DefenseContent({ data }: { data: DashboardData }) {
         </div>
       </section>
 
-      {/* Section 3: train.csv Data Forensics (3 Real Charts) */}
+      {/* Section 3: Historical Baseline Data Forensics (3 Real Charts) */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-sm font-bold tracking-wider text-[#333333] uppercase">
             <TrendingUp className="h-4 w-4 text-[#E85002]" />
-            train.csv Forensic Discoveries (Baseline Fraud Rate:{" "}
+            Historical Baseline Forensic Discoveries (Baseline Fraud Rate:{" "}
             <span className="tabular-mono text-[#E85002]">
               {eda_forensics.baseline_fraud_rate}%
             </span>
@@ -807,8 +807,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                 3. Location Risk × Merchant Risk 4×4 Heatmap
               </h3>
               <p className="text-xs text-[#646464]">
-                Additive compound risk across quartiles in{" "}
-                <span className="tabular-mono font-mono">train.csv</span>
+                Additive compound risk across historical baseline quartiles
                 <span className="ml-1.5 text-[11px] text-[#EA6113] sm:hidden">
                   (Tap cell · swipe →)
                 </span>
@@ -854,7 +853,7 @@ function DefenseContent({ data }: { data: DashboardData }) {
                         return (
                           <td
                             key={mBin}
-                            className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-2 text-[#A7A7A7] sm:p-3"
+                            className="rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-2 text-[#A7A7A7] sm:p-3"
                           >
                             —
                           </td>

@@ -30,7 +30,7 @@ export function XaiWaterfallChart({
   if (!contributions || contributions.length === 0) {
     return (
       <div
-        className={`${heightClass} flex items-center justify-center rounded-xl border border-[#EAECEF] bg-[#F9F9F9] text-xs text-[#646464]`}
+        className={`${heightClass} flex items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] text-xs text-[#646464]`}
       >
         No XAI contributions available.
       </div>

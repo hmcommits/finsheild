@@ -64,7 +64,7 @@ export function JudgeTourBar() {
 
   return (
     <div className="fixed right-3 bottom-3 left-3 z-40 mx-auto max-w-4xl sm:right-4 sm:bottom-4 sm:left-4 lg:left-[272px]">
-      <div className="rounded-2xl border border-[#EAECEF] bg-[#FFFFFF] px-3.5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:px-4 sm:py-3">
+      <div className="rounded-2xl border border-[#D4D4D8] bg-[#FFFFFF] px-3.5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:px-4 sm:py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE3B3] bg-[#FFF3E8] px-2.5 py-0.5 text-[11px] font-bold text-[#E85002]">
@@ -81,7 +81,7 @@ export function JudgeTourBar() {
                   key={stop.route}
                   type="button"
                   onClick={() => goTo(idx)}
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                  className={`select-none rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
                     idx === activeIdx
                       ? "bg-[#000000] text-white"
                       : "text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
@@ -98,7 +98,7 @@ export function JudgeTourBar() {
               type="button"
               disabled={activeIdx === 0}
               onClick={() => goTo(activeIdx - 1)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-[#F9F9F9] px-3 py-1 text-xs font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
+              className="inline-flex select-none items-center gap-1 rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-3 py-1 text-xs font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Prev
@@ -110,7 +110,7 @@ export function JudgeTourBar() {
                   ? goTo(activeIdx + 1)
                   : setTourOpen(false)
               }
-              className="inline-flex items-center gap-1 rounded-full bg-[#E85002] px-3.5 py-1 text-xs font-semibold text-white transition hover:bg-[#C10801]"
+              className="inline-flex select-none items-center gap-1 rounded-full bg-[#E85002] px-3.5 py-1 text-xs font-semibold text-white transition hover:bg-[#C10801]"
             >
               {activeIdx < TOUR_STOPS.length - 1 ? (
                 <>
@@ -124,7 +124,7 @@ export function JudgeTourBar() {
             <button
               type="button"
               onClick={() => setTourOpen(false)}
-              className="rounded-lg p-1 text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
+              className="select-none rounded-lg p-1 text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
               aria-label="Close Judge Tour"
             >
               <X className="h-4 w-4" />

@@ -87,7 +87,7 @@ export function FlipKpiCard({
             }}
             aria-label={`Explain ${backTitle}`}
             aria-expanded={flipped}
-            className={`absolute right-1.5 bottom-1.5 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:scale-110 focus:outline-none ${infoBtnTone}`}
+            className={`absolute right-1.5 bottom-1.5 z-10 flex h-7 w-7 cursor-pointer select-none items-center justify-center rounded-full transition-all duration-200 hover:scale-110 focus:outline-none ${infoBtnTone}`}
           >
             <Info className="h-3.5 w-3.5" />
           </button>

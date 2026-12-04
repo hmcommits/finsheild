@@ -150,11 +150,11 @@ function SandboxWorkspace({
             Live Fraud Sandbox &amp; Counterfactual Flip Engine
           </h1>
           <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-            Adjust any of the 13 raw features to call{" "}
-            <span className="tabular-mono font-mono font-semibold text-[#E85002]">
-              POST /api/predict
+            Adjust any of the 13 raw features{" "}
+            <span className="font-semibold text-[#E85002]">
+              to simulate real-time ensemble scoring
             </span>{" "}
-            in real time and test minimal counterfactual flips.
+            and test minimal counterfactual flips.
           </p>
         </div>
 
@@ -164,7 +164,7 @@ function SandboxWorkspace({
               Pre-loaded: {loadedFromTx}
             </span>
           )}
-          <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full border border-[#EAECEF] bg-white px-3 py-1 text-xs text-[#646464]">
+          <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full border border-[#D4D4D8] bg-white px-3 py-1 text-xs text-[#646464]">
             Profile: <strong className="truncate text-[#000000]">{activePresetLabel}</strong>
           </span>
         </div>
@@ -197,7 +197,7 @@ function SandboxWorkspace({
               <button
                 type="button"
                 onClick={() => applyPreset("borderline_edge")}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E85002] hover:text-[#C10801]"
+                className="inline-flex select-none items-center gap-1 text-[11px] font-semibold text-[#E85002] hover:text-[#C10801]"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset Borderline
@@ -216,7 +216,7 @@ function SandboxWorkspace({
                     key={preset.id}
                     type="button"
                     onClick={() => applyPreset(preset.id)}
-                    className={`flex flex-col justify-start rounded-xl border p-3 text-left transition hover:shadow-xs ${badgeClass}`}
+                    className={`flex select-none flex-col justify-start rounded-xl border p-3 text-left transition hover:shadow-xs ${badgeClass}`}
                   >
                     <div className="text-xs font-bold text-[#000000]">
                       {preset.label}
@@ -236,7 +236,7 @@ function SandboxWorkspace({
               className={`tabular-mono inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${
                 spendRatio !== null && spendRatio > 3
                   ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
-                  : "border-[#EAECEF] bg-white text-[#333333]"
+                  : "border-[#D4D4D8] bg-white text-[#333333]"
               }`}
             >
               Spend Ratio:{" "}
@@ -246,7 +246,7 @@ function SandboxWorkspace({
               className={`tabular-mono inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${
                 isNightWindow
                   ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
-                  : "border-[#EAECEF] bg-white text-[#333333]"
+                  : "border-[#D4D4D8] bg-white text-[#333333]"
               }`}
             >
               <Moon className="h-3 w-3" />
@@ -291,7 +291,7 @@ function SandboxWorkspace({
                     onChange={(e) =>
                       updateField("amount", Math.max(0, Number(e.target.value) || 0))
                     }
-                    className="tabular-mono mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:bg-white focus:outline-none"
+                    className="tabular-mono mt-1.5 w-full rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -308,7 +308,7 @@ function SandboxWorkspace({
                           form.average_transaction_amount === null ? 295.87 : null
                         )
                       }
-                      className={`tabular-mono inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      className={`tabular-mono inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         form.average_transaction_amount === null
                           ? "bg-[#FFF7EB] text-[#EA6113] border border-[#FFE3B3]"
                           : "bg-[#F3F4F6] text-[#646464] hover:text-[#111111]"
@@ -353,14 +353,14 @@ function SandboxWorkspace({
                           : Math.max(1, Number(e.target.value))
                       )
                     }
-                    className="tabular-mono mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:bg-white focus:outline-none disabled:opacity-50"
+                    className="tabular-mono mt-1.5 w-full rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:bg-white focus:outline-none disabled:opacity-50"
                   />
                 </div>
               </div>
             </div>
 
             {/* Group B: Context & Channel */}
-            <div className="border-t border-[#EAECEF] pt-4">
+            <div className="border-t border-[#D4D4D8] pt-4">
               <h2 className="mb-3 text-xs font-bold tracking-wider text-[#E85002] uppercase">
                 Timing, Channel &amp; Device
               </h2>
@@ -401,7 +401,7 @@ function SandboxWorkspace({
                     onChange={(e) =>
                       updateField("transaction_type", e.target.value)
                     }
-                    className="w-full rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:outline-none"
                   >
                     {TRANSACTION_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -427,7 +427,7 @@ function SandboxWorkspace({
                         e.target.value === "" ? null : e.target.value
                       )
                     }
-                    className="w-full rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:border-[#E85002] focus:outline-none"
                   >
                     {DEVICE_TYPES.map((d) => (
                       <option key={d} value={d}>
@@ -446,10 +446,10 @@ function SandboxWorkspace({
                   onClick={() =>
                     updateField("new_device", form.new_device === 1 ? 0 : 1)
                   }
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex select-none items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     form.new_device === 1
                       ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
-                      : "border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
+                      : "border-[#D4D4D8] bg-[#F9F9F9] text-[#333333]"
                   }`}
                 >
                   <span className="truncate">New Device Login</span>
@@ -466,10 +466,10 @@ function SandboxWorkspace({
                       form.international_transaction === 1 ? 0 : 1
                     )
                   }
-                  className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex select-none items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     form.international_transaction === 1
                       ? "border-[#FBCFC2] bg-[#FFF1EC] text-[#C10801]"
-                      : "border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
+                      : "border-[#D4D4D8] bg-[#F9F9F9] text-[#333333]"
                   }`}
                 >
                   <span className="truncate">International Tx</span>
@@ -481,7 +481,7 @@ function SandboxWorkspace({
             </div>
 
             {/* Group C: Risk Scores & Velocity */}
-            <div className="border-t border-[#EAECEF] pt-4">
+            <div className="border-t border-[#D4D4D8] pt-4">
               <h2 className="mb-3 text-xs font-bold tracking-wider text-[#E85002] uppercase">
                 Risk Telemetry &amp; Account History
               </h2>
@@ -505,7 +505,7 @@ function SandboxWorkspace({
                             form.location_risk === null ? 49 : null
                           )
                         }
-                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
+                        className="inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
                       >
                         {form.location_risk === null ? "Set" : "Null"}
                       </button>
@@ -545,7 +545,7 @@ function SandboxWorkspace({
                             form.merchant_risk === null ? 50 : null
                           )
                         }
-                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
+                        className="inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-semibold text-[#646464] hover:text-[#111111]"
                       >
                         {form.merchant_risk === null ? "Set" : "Null"}
                       </button>
@@ -777,14 +777,14 @@ function SandboxWorkspace({
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#EAECEF] bg-[#F9F9F9] px-3 py-2 text-xs text-[#333333]">
+                <div className="rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-3 py-2 text-xs text-[#333333]">
                   {prediction?.risk_memo || "Waiting for live score..."}
                 </div>
               </div>
             </div>
 
             {prediction && prediction.triggers.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#EAECEF] pt-3">
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#D4D4D8] pt-3">
                 {prediction.triggers.map((trig) => (
                   <span
                     key={trig}
@@ -832,7 +832,7 @@ function SandboxWorkspace({
             </div>
 
             {!prediction || prediction.counterfactuals.length === 0 ? (
-              <div className="flex items-center gap-2 rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3 text-xs text-[#646464]">
+              <div className="flex items-center gap-2 rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-3 text-xs text-[#646464]">
                 <AlertTriangle className="h-4 w-4 text-[#A7A7A7]" />
                 No minimal counterfactual flips returned for this extreme input.
               </div>
@@ -843,7 +843,7 @@ function SandboxWorkspace({
                   return (
                     <div
                       key={`${cf.title}-${idx}`}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 transition hover:border-[#F88F22]"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] p-3.5 transition hover:border-[#F88F22]"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-bold text-[#000000]">
@@ -879,7 +879,7 @@ function SandboxWorkspace({
                         onClick={() =>
                           applyCounterfactualPatch(cf.title, cf.patch)
                         }
-                        className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:w-auto sm:py-1.5"
+                        className="inline-flex w-full shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:w-auto sm:py-1.5"
                       >
                         Apply Patch &amp; Flip Verdict
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -901,8 +901,8 @@ export default function SandboxPage() {
     <Suspense
       fallback={
         <div className="space-y-4">
-          <div className="h-24 animate-pulse rounded-2xl border border-[#EAECEF] bg-white" />
-          <div className="h-96 animate-pulse rounded-2xl border border-[#EAECEF] bg-white" />
+          <div className="h-24 animate-pulse rounded-2xl border border-[#D4D4D8] bg-white" />
+          <div className="h-96 animate-pulse rounded-2xl border border-[#D4D4D8] bg-white" />
         </div>
       }
     >

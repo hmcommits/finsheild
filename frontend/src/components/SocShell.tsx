@@ -36,7 +36,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
     <div className="flex h-full flex-col justify-between p-4">
       <div>
         {/* Brand */}
-        <Link href="/" className="mb-6 flex items-center gap-3 px-2 pt-1">
+        <Link href="/" className="mb-6 flex select-none items-center gap-3 px-2 pt-1">
           <BrandLogo size="md" className="shadow-md shadow-[#E85002]/15" />
           <div>
             <div
@@ -61,7 +61,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                className={`flex select-none items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                   active
                     ? "bg-[#000000] text-white shadow-sm"
                     : "text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
@@ -80,7 +80,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
                     className={`tabular-mono rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
                       active
                         ? "bg-white/15 text-white"
-                        : "border border-[#EAECEF] bg-[#F9F9F9] text-[#333333]"
+                        : "border border-[#D4D4D8] bg-[#F9F9F9] text-[#333333]"
                     }`}
                   >
                     {data ? data.meta.test_rows.toLocaleString() : item.badge}
@@ -98,14 +98,14 @@ export function SocShell({ children }: { children: React.ReactNode }) {
           href={getDownloadPredictionsUrl()}
           download="predictions.csv"
           onClick={() => setMobileNavOpen(false)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E85002] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] lg:hidden"
+          className="flex w-full select-none items-center justify-center gap-2 rounded-xl bg-[#E85002] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] lg:hidden"
         >
           <Download className="h-3.5 w-3.5" />
-          Export predictions.csv
+          Export CSV
         </a>
 
         {/* Model Signature Footer */}
-        <div className="rounded-2xl border border-[#EAECEF] bg-[#F9F9F9] p-3.5 text-xs">
+        <div className="rounded-2xl border border-[#D4D4D8] bg-[#F9F9F9] p-3.5 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold tracking-wider text-[#646464] uppercase">
             Active Model
@@ -149,7 +149,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="soc-ambient-bg min-h-screen overflow-x-clip text-[#111111]">
       {/* Desktop Left Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-[#EAECEF] bg-[#FFFFFF] lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-[#D4D4D8] bg-[#FFFFFF] lg:block">
         {activeNav}
       </aside>
 
@@ -160,11 +160,11 @@ export function SocShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-black/30 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-[#EAECEF] bg-[#FFFFFF]">
+          <aside className="relative z-10 h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-[#D4D4D8] bg-[#FFFFFF]">
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
-              className="absolute top-3.5 right-3.5 rounded-lg p-1.5 text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
+              className="absolute top-3.5 right-3.5 select-none rounded-lg p-1.5 text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -177,13 +177,13 @@ export function SocShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-[#FFFFFF]/95 backdrop-blur-md">
+        <header className="sticky top-0 z-20 border-b border-[#D4D4D8] bg-[#FFFFFF]/95 backdrop-blur-md">
           <div className="relative flex h-16 items-center justify-between px-4 sm:px-6 lg:h-14 lg:justify-end">
             {/* Mobile Left: Menu Trigger */}
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="-ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
+              className="-ml-2 inline-flex h-11 w-11 shrink-0 select-none items-center justify-center rounded-xl text-[#111111] transition hover:bg-[#F3F4F6] lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-6 w-6" />
@@ -192,7 +192,7 @@ export function SocShell({ children }: { children: React.ReactNode }) {
             {/* Mobile Center: Symmetrical Brand */}
             <Link
               href="/"
-              className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2.5 lg:hidden"
+              className="absolute left-1/2 flex -translate-x-1/2 select-none items-center gap-2.5 lg:hidden"
             >
               <BrandLogo size="md" />
               <span
@@ -219,23 +219,11 @@ export function SocShell({ children }: { children: React.ReactNode }) {
               <a
                 href={getDownloadPredictionsUrl()}
                 download="predictions.csv"
-                className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:inline-flex"
+                className="hidden h-9 select-none items-center gap-1.5 whitespace-nowrap rounded-full bg-[#E85002] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C10801] sm:inline-flex"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV
               </a>
-
-              {/* Primary Action: AI Copilot (Tablet/Desktop top bar; floating FAB on Mobile) */}
-              <button
-                type="button"
-                onClick={() => openCopilot()}
-                aria-label="Open AI Copilot"
-                title="Open AI Copilot"
-                className="hidden h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111111] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#000000] sm:inline-flex"
-              >
-                <Bot className="h-3.5 w-3.5 text-[#F88F22]" />
-                AI Copilot
-              </button>
             </div>
           </div>
 
@@ -252,16 +240,17 @@ export function SocShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 p-3.5 pb-24 sm:p-6 sm:pb-10">{children}</main>
       </div>
 
-      {/* Mobile Floating Copilot FAB (bottom-right thumb zone) */}
+      {/* Persistent Floating Bottom-Right AI Copilot Button */}
       {!copilotOpen && (
         <button
           type="button"
           onClick={() => openCopilot()}
           aria-label="Open AI Copilot"
-          title="Ask AI Copilot"
-          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#111111] text-white shadow-[0_10px_28px_rgba(0,0,0,0.24)] ring-1 ring-white/15 transition-all duration-200 hover:scale-105 hover:bg-[#000000] active:scale-95 sm:hidden"
+          title="Open AI Copilot"
+          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex h-[52px] w-[52px] select-none items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#111111] text-xs font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#000000] hover:shadow-xl active:scale-95 sm:right-6 sm:bottom-6 sm:h-auto sm:w-auto sm:px-4 sm:py-3"
         >
-          <Bot className="h-6 w-6 text-[#F88F22]" />
+          <Bot className="h-6 w-6 text-[#F88F22] sm:h-4 sm:w-4" />
+          <span className="hidden sm:inline">AI Copilot</span>
         </button>
       )}
 

@@ -111,11 +111,8 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
           2,000-Row Fraud Triage &amp; Audit Queue
         </h1>
         <p className="mt-1 text-xs text-[#646464] sm:text-sm">
-          Search, filter, and inspect every scored transaction in{" "}
-          <span className="tabular-mono font-mono font-semibold text-[#111111]">
-            test.csv
-          </span>
-          . Click any row for its native TreeSHAP XAI waterfall.
+          Search, filter, and inspect every scored transaction in the active
+          evaluation batch. Click any row for its native TreeSHAP XAI waterfall.
         </p>
       </div>
 
@@ -132,7 +129,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                 setPage(1);
               }}
               placeholder="Search transaction_id (e.g. ZD00811)..."
-              className="tabular-mono w-full rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] py-2 pr-3 pl-9 text-xs text-[#111111] placeholder-[#A7A7A7] focus:border-[#E85002] focus:bg-white focus:outline-none"
+              className="tabular-mono w-full rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] py-2 pr-3 pl-9 text-xs text-[#111111] placeholder-[#A7A7A7] focus:border-[#E85002] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -148,7 +145,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                 setSortBy(e.target.value as SortMode);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-3 py-1.5 text-xs font-medium text-[#111111] focus:border-[#E85002] focus:outline-none sm:w-auto"
+              className="w-full rounded-xl border border-[#D4D4D8] bg-[#F9F9F9] px-3 py-1.5 text-xs font-medium text-[#111111] focus:border-[#E85002] focus:outline-none sm:w-auto"
             >
               <option value="highest_risk">Highest Risk</option>
               <option value="lowest_risk">Lowest Risk</option>
@@ -169,10 +166,10 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                 key={pill.key}
                 type="button"
                 onClick={() => handleFilterChange(pill.key)}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
+                className={`inline-flex select-none items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
                   active
                     ? "border-[#000000] bg-[#000000] text-white"
-                    : "border-[#EAECEF] bg-[#F9F9F9] text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
+                    : "border-[#D4D4D8] bg-[#F9F9F9] text-[#646464] hover:bg-[#F3F4F6] hover:text-[#111111]"
                 }`}
               >
                 <span>{pill.label}</span>
@@ -180,7 +177,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                   className={`tabular-mono rounded-full px-1.5 py-0.5 text-[10px] ${
                     active
                       ? "bg-white/20 text-white"
-                      : "bg-white text-[#333333] border border-[#EAECEF]"
+                      : "bg-white text-[#333333] border border-[#D4D4D8]"
                   }`}
                 >
                   {pill.count.toLocaleString()}
@@ -220,14 +217,14 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                   key={tx.transaction_id}
                   type="button"
                   onClick={() => setSelectedTx(tx)}
-                  className="w-full px-4 py-3.5 text-left transition hover:bg-[#F5F5F7]"
+                  className="w-full select-none px-4 py-3.5 text-left transition hover:bg-[#F5F5F7]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="tabular-mono text-xs font-semibold text-[#646464]">
                         #{tx.rank}
                       </span>
-                      <span className="tabular-mono text-sm font-extrabold text-[#000000]">
+                      <span className="tabular-mono select-text text-sm font-extrabold text-[#000000]">
                         {tx.transaction_id}
                       </span>
                     </div>
@@ -261,7 +258,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                       <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#FFE3B3] bg-[#FFF3E8] px-1.5 py-0.5 font-semibold text-[#C10801]">
                         X {fmtPct(tx.p_xgb, 0)}
                       </span>
-                      <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#EAECEF] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
+                      <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#D4D4D8] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
                         C {fmtPct(tx.p_cat, 0)}
                       </span>
                       <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#15803D]">
@@ -285,7 +282,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                       {tx.triggers.slice(0, 3).map((trig) => (
                         <span
                           key={trig}
-                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                         >
                           {trig}
                         </span>
@@ -302,7 +299,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F9F9F9]">
-              <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
+              <tr className="border-b border-[#D4D4D8] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
                 <th className="py-3 pr-2 pl-4">Rank</th>
                 <th className="px-2.5 py-3">Tx ID</th>
                 <th className="px-2.5 py-3">Risk %</th>
@@ -372,7 +369,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                           <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#FFE3B3] bg-[#FFF3E8] px-1.5 py-0.5 font-semibold text-[#C10801]">
                             X {fmtPct(tx.p_xgb, 0)}
                           </span>
-                          <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#EAECEF] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
+                          <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#D4D4D8] bg-[#F3F4F6] px-1.5 py-0.5 font-semibold text-[#111111]">
                             C {fmtPct(tx.p_cat, 0)}
                           </span>
                           <span className="inline-flex items-center whitespace-nowrap rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#15803D]">
@@ -418,7 +415,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
                             tx.triggers.slice(0, 3).map((trig) => (
                               <span
                                 key={trig}
-                                className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                                className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                               >
                                 {trig}
                               </span>
@@ -435,7 +432,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Pagination Footer */}
-        <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#EAECEF] bg-[#F9F9F9] px-4 py-3 text-xs text-[#646464] sm:flex-row sm:gap-3">
+        <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#D4D4D8] bg-[#F9F9F9] px-4 py-3 text-xs text-[#646464] sm:flex-row sm:gap-3">
           <div className="tabular-mono">
             Showing{" "}
             {filteredAndSorted.length === 0
@@ -451,7 +448,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
+              className="inline-flex select-none items-center gap-1 rounded-full border border-[#D4D4D8] bg-white px-3 py-1 font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               Prev
@@ -463,7 +460,7 @@ function AuditQueueContent({ data }: { data: DashboardData }) {
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
+              className="inline-flex select-none items-center gap-1 rounded-full border border-[#D4D4D8] bg-white px-3 py-1 font-semibold text-[#111111] transition hover:bg-[#F3F4F6] disabled:opacity-40"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" />

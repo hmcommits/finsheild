@@ -246,7 +246,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
             <button
               type="button"
               onClick={handleDownloadScoredCsv}
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold text-[#15803D] transition hover:bg-[#D1FAE5] sm:w-auto"
+              className="inline-flex w-full shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold text-[#15803D] transition hover:bg-[#D1FAE5] sm:w-auto"
             >
               <Download className="h-4 w-4" />
               Download Scored CSV
@@ -276,7 +276,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
 
           {/* Top 50 Preview Table */}
           <div className="soc-card overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAECEF] px-4 py-3.5 sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4D4D8] px-4 py-3.5 sm:px-5">
               <div className="flex items-center gap-2 text-sm font-bold text-[#000000]">
                 <FileSpreadsheet className="h-4 w-4 text-[#E85002]" />
                 Scored Preview (Top {result.preview_rows.length} Ranked Rows)
@@ -323,7 +323,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
                       {row.triggers.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                          className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                         >
                           {t}
                         </span>
@@ -337,7 +337,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#F9F9F9]">
-                  <tr className="border-b border-[#EAECEF] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
+                  <tr className="border-b border-[#D4D4D8] text-[11px] font-bold tracking-wider whitespace-nowrap text-[#646464] uppercase">
                     <th className="py-2.5 pr-3 pl-4">Rank</th>
                     <th className="px-3 py-2.5">Tx ID</th>
                     <th className="px-3 py-2.5">Blended Risk</th>
@@ -386,7 +386,7 @@ function VerifyContent({ data }: { data: DashboardData }) {
                           {row.triggers.slice(0, 3).map((t) => (
                             <span
                               key={t}
-                              className="inline-flex items-center whitespace-nowrap rounded-full border border-[#EAECEF] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
+                              className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D4D4D8] bg-[#F9F9F9] px-2 py-0.5 text-[10px] font-medium text-[#333333]"
                             >
                               {t}
                             </span>
